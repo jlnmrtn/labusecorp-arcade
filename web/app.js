@@ -202,8 +202,8 @@
     state.modulePromise = window.createVelvetEngine({
       canvas: el.canvas,
       locateFile: (path) => path,
-      print: (txt) => console.log('[velvet]', txt),
-      printErr: (txt) => console.warn('[velvet]', txt),
+      print: (txt) => console.log('[labusecorp]', txt),
+      printErr: (txt) => console.warn('[labusecorp]', txt),
     }).then((mod) => {
       state.module = mod;
       return mod;
@@ -310,7 +310,7 @@
         throw new Error(`Engine failed to initialize game pack "${game.id}".`);
       }
 
-      document.title = `${game.title} — Velvet Engine`;
+      document.title = `${game.title} — LabuseCorp`;
       el.loadingOverlay.classList.add('hidden');
       resumeWebAudio();
       el.canvas.focus();
@@ -336,7 +336,7 @@
     state.activeGame = null;
     state.mode = -1;
     setUrlGameParam(null);
-    document.title = 'Velvet Engine — Point & Click Adventures';
+    document.title = 'LabuseCorp — Point & Click Adventures';
     el.playerView.classList.add('hidden');
     el.launcherView.classList.remove('hidden');
     renderCatalog();

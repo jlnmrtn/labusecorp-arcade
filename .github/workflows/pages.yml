@@ -1,4 +1,4 @@
-name: Deploy Velvet Adventure Arcade to GitHub Pages
+name: Deploy LabuseCorp Adventure Arcade to GitHub Pages
 
 on:
   push:
