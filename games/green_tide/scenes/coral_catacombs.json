@@ -1,0 +1,405 @@
+{
+  "id": "coral_catacombs",
+  "title": "Catacombes de Corail Chantant",
+  "music": "voodoo",
+  "background": "bg_gt_catacombs.vimg",
+  "walkBounds": {
+    "minX": 38,
+    "maxX": 392,
+    "minY": 146,
+    "maxY": 171
+  },
+  "scaleTop": 1.24,
+  "scaleBottom": 1.42,
+  "walkPoly": [
+    [
+      38,
+      158
+    ],
+    [
+      104,
+      146
+    ],
+    [
+      176,
+      146
+    ],
+    [
+      178,
+      164
+    ],
+    [
+      258,
+      164
+    ],
+    [
+      262,
+      146
+    ],
+    [
+      344,
+      146
+    ],
+    [
+      392,
+      166
+    ],
+    [
+      392,
+      171
+    ],
+    [
+      38,
+      171
+    ]
+  ],
+  "navWaypoints": [
+    [
+      96,
+      160
+    ],
+    [
+      164,
+      168
+    ],
+    [
+      272,
+      168
+    ],
+    [
+      348,
+      162
+    ]
+  ],
+  "lights": [
+    {
+      "x": 148,
+      "y": 76,
+      "radius": 52,
+      "color": [
+        102,
+        240,
+        236
+      ],
+      "flickerAmp": 0.16,
+      "phase": 0.4
+    },
+    {
+      "x": 218,
+      "y": 116,
+      "radius": 48,
+      "color": [
+        96,
+        255,
+        192
+      ],
+      "flickerAmp": 0.18,
+      "phase": 1.4
+    },
+    {
+      "x": 382,
+      "y": 96,
+      "radius": 50,
+      "color": [
+        126,
+        248,
+        255
+      ],
+      "flickerAmp": 0.2,
+      "phase": 2.2
+    }
+  ],
+  "particles": {
+    "count": 20,
+    "rise": true,
+    "colors": [
+      [
+        108,
+        255,
+        224
+      ],
+      [
+        192,
+        168,
+        255
+      ]
+    ]
+  },
+  "props": [
+    {
+      "type": "sparkle_ring",
+      "center": [
+        218,
+        118
+      ],
+      "radiusX": 26,
+      "radiusY": 8,
+      "count": 6,
+      "speed": 2.4,
+      "color": [
+        108,
+        255,
+        192,
+        210
+      ],
+      "when": [
+        {
+          "flag": "unlocked_catacombs"
+        }
+      ]
+    },
+    {
+      "type": "sparkle_ring",
+      "center": [
+        382,
+        108
+      ],
+      "radiusX": 14,
+      "radiusY": 10,
+      "count": 5,
+      "speed": 2.8,
+      "color": [
+        132,
+        255,
+        246,
+        220
+      ],
+      "when": [
+        {
+          "flag": "unlocked_catacombs"
+        },
+        {
+          "notFlag": "got_coral_key"
+        }
+      ]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "to_sanctuary_c",
+      "name": "Tunnel vers le Sanctuaire",
+      "box": [
+        14,
+        34,
+        74,
+        126
+      ],
+      "walkTo": [
+        68,
+        162
+      ],
+      "defaultVerb": "walk_to",
+      "isExit": true,
+      "faceDir": -1,
+      "exit": {
+        "targetScene": "kelp_sanctuary",
+        "spawn": [
+          318,
+          160
+        ],
+        "facingLeft": true,
+        "lookText": "Le tunnel tapissé d'algues qui ramène au Sanctuaire d'Oracla Nyx."
+      }
+    },
+    {
+      "id": "reef_cradle",
+      "name": "Berceau de Corail Ancien",
+      "box": [
+        178,
+        108,
+        80,
+        56
+      ],
+      "walkTo": [
+        162,
+        160
+      ],
+      "defaultVerb": "use",
+      "faceDir": 1,
+      "interactions": [
+        {
+          "when": [
+            {
+              "flag": "unlocked_catacombs"
+            }
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "La Graine de Mangrove Sacrée rayonne au cœur du Berceau ! Tous les tuyaux de corail chantent en chœur."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use",
+            "give",
+            "open"
+          ],
+          "items": [
+            "mangrove_seed"
+          ],
+          "actions": [
+            {
+              "removeItem": "mangrove_seed"
+            },
+            {
+              "setFlag": "unlocked_catacombs"
+            },
+            {
+              "playSfx": "fanfare"
+            },
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "WHOA ! Dès que la Graine de Mangrove touche la mousse, les orgues de corail s'éveillent dans une harmonie incroyable !"
+              }
+            },
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Le sceau de cristal sur la niche de droite vient de se dissiper ! Je peux prendre la Clé de Corail Ancienne !"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use"
+          ],
+          "when": [
+            {
+              "hasItem": "mangrove_seed"
+            }
+          ],
+          "actions": [
+            {
+              "triggerHotspot": {
+                "hotspot": "reef_cradle",
+                "verb": "use",
+                "item": "mangrove_seed"
+              }
+            }
+          ]
+        },
+        {
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Un autel circulaire en corail rempli d'humus marin vivant. Il attend une graine sacrée — peut-être du côté du Lagon des Mangroves sur l'Atoll de l'Épave !"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coral_key_niche",
+      "name": "Niche de la Clé de Corail",
+      "box": [
+        356,
+        54,
+        52,
+        74
+      ],
+      "walkTo": [
+        356,
+        162
+      ],
+      "defaultVerb": "pick_up",
+      "faceDir": 1,
+      "interactions": [
+        {
+          "when": [
+            {
+              "flag": "got_coral_key"
+            }
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "La niche en corail est vide. Sa Clé de Corail Ancienne est en sécurité dans ma poche !"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "pick_up",
+            "use",
+            "open"
+          ],
+          "when": [
+            {
+              "flag": "unlocked_catacombs"
+            }
+          ],
+          "actions": [
+            {
+              "setFlag": "got_coral_key"
+            },
+            {
+              "addItem": "coral_key"
+            },
+            {
+              "playSfx": "pickup"
+            },
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Magnifique ! Une Clé de Corail Ancienne sculptée à la perfection. Elle doit ouvrir le coffre scellé du Galion Englouti !"
+              }
+            }
+          ]
+        },
+        {
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Une clé en corail turquoise repose dans cette niche, protégée par un champ harmonique ! Il faut d'abord réveiller le Berceau de Corail au centre."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "organ_pipes",
+      "name": "Orgues de Corail Chantant",
+      "box": [
+        118,
+        28,
+        60,
+        84
+      ],
+      "walkTo": [
+        142,
+        156
+      ],
+      "defaultVerb": "look_at",
+      "faceDir": 0,
+      "interactions": [
+        {
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Des tuyaux de corail géants qui bourdonnent au rythme de la houle caraïbe. Mieux que n'importe quel orchestre de taverne !"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "backgroundColor": [
+    16,
+    20,
+    46
+  ]
+}

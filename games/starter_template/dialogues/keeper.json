@@ -1,0 +1,71 @@
+{
+  "id": "keeper",
+  "speaker": "keeper",
+  "rootNode": "root",
+  "onStart": [
+    {
+      "when": [{ "notFlag": "met_keeper" }],
+      "actions": [
+        { "setFlag": "met_keeper" },
+        { "say": { "speaker": "keeper", "text": "Ahoy, traveler! Welcome to Lantern Isle — built entirely from modular JSON & 16x16 tiles!" } },
+        { "say": { "speaker": "hero", "text": "Nice! What happened to the lighthouse beacon?" } }
+      ],
+      "openNode": "root"
+    }
+  ],
+  "nodes": {
+    "root": {
+      "choices": [
+        {
+          "label": "Where can I find the Lighthouse Key?",
+          "nextNode": "root",
+          "actions": [
+            { "say": { "speaker": "hero", "text": "Where can I find the Lighthouse Key?" } },
+            { "say": { "speaker": "keeper", "text": "Check the wooden supply crate on the left side of the dock. I tucked it there before the storm." } }
+          ]
+        },
+        {
+          "label": "Tell me how to customize this game engine.",
+          "nextNode": "modding_info",
+          "actions": [
+            { "say": { "speaker": "hero", "text": "Tell me how to customize this game engine." } },
+            { "say": { "speaker": "keeper", "text": "Just copy games/starter_template/ into a new folder and edit the JSON files!" } }
+          ]
+        },
+        {
+          "label": "Got a lucky charm for a fellow adventurer?",
+          "when": [{ "notFlag": "got_sea_charm" }],
+          "nextNode": "root",
+          "actions": [
+            { "setFlag": "got_sea_charm" },
+            { "addItem": "sea_charm" },
+            { "say": { "speaker": "keeper", "text": "Take this Sea Charm! It proves dialogues can grant items and set custom story flags." } }
+          ]
+        },
+        {
+          "label": "I'll go relight that beacon!",
+          "actions": [
+            { "say": { "speaker": "hero", "text": "I'll go relight that beacon!" } },
+            { "say": { "speaker": "keeper", "text": "Fair winds and crisp pixels to you!" } }
+          ]
+        }
+      ]
+    },
+    "modding_info": {
+      "choices": [
+        {
+          "label": "How do custom tiles work?",
+          "nextNode": "modding_info",
+          "actions": [
+            { "say": { "speaker": "keeper", "text": "Define a tileset in tilesets.json and paint tile grids in any scene's tileLayers array — with solid collision and animation!" } }
+          ]
+        },
+        {
+          "label": "Back to other questions.",
+          "nextNode": "root",
+          "actions": []
+        }
+      ]
+    }
+  }
+}

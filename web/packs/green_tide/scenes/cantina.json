@@ -1,0 +1,520 @@
+{
+  "id": "cantina",
+  "title": "La Taverne du Bernacle Rouillé",
+  "music": "tavern",
+  "background": "bg_gt_cantina.vimg",
+  "walkBounds": {
+    "minX": 28,
+    "maxX": 394,
+    "minY": 136,
+    "maxY": 168
+  },
+  "scaleTop": 1.38,
+  "scaleBottom": 1.62,
+  "walkPoly": [
+    [
+      28,
+      168
+    ],
+    [
+      74,
+      142
+    ],
+    [
+      152,
+      144
+    ],
+    [
+      158,
+      136
+    ],
+    [
+      256,
+      136
+    ],
+    [
+      262,
+      144
+    ],
+    [
+      348,
+      144
+    ],
+    [
+      394,
+      168
+    ]
+  ],
+  "navWaypoints": [
+    [
+      108,
+      156
+    ],
+    [
+      206,
+      156
+    ],
+    [
+      322,
+      156
+    ]
+  ],
+  "lights": [
+    {
+      "x": 148,
+      "y": 24,
+      "radius": 52,
+      "color": [
+        255,
+        198,
+        108
+      ],
+      "flickerAmp": 0.14,
+      "phase": 0.5
+    },
+    {
+      "x": 286,
+      "y": 24,
+      "radius": 52,
+      "color": [
+        255,
+        198,
+        108
+      ],
+      "flickerAmp": 0.14,
+      "phase": 1.8
+    },
+    {
+      "x": 314,
+      "y": 92,
+      "radius": 40,
+      "color": [
+        255,
+        214,
+        128
+      ],
+      "flickerAmp": 0.16,
+      "phase": 2.6
+    }
+  ],
+  "particles": {
+    "count": 12,
+    "rise": true,
+    "colors": [
+      [
+        255,
+        214,
+        128
+      ],
+      [
+        255,
+        152,
+        112
+      ]
+    ]
+  },
+  "actors": [
+    {
+      "actor": "mira",
+      "x": 252,
+      "y": 152,
+      "flipH": true,
+      "shadow": true
+    },
+    {
+      "actor": "pip",
+      "x": 84,
+      "y": 78,
+      "flipH": false,
+      "shadow": false,
+      "scaleOverride": 1.15
+    }
+  ],
+  "props": [
+    {
+      "type": "sparkle_ring",
+      "center": [
+        122,
+        112
+      ],
+      "radiusX": 14,
+      "radiusY": 7,
+      "count": 4,
+      "speed": 2.4,
+      "color": [
+        255,
+        212,
+        112,
+        190
+      ],
+      "when": [
+        {
+          "hasItem": "copper_canteen"
+        }
+      ]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "to_overlook_c",
+      "name": "Porte vers le Belvédère",
+      "box": [
+        12,
+        30,
+        56,
+        126
+      ],
+      "walkTo": [
+        56,
+        158
+      ],
+      "defaultVerb": "walk_to",
+      "isExit": true,
+      "faceDir": -1,
+      "exit": {
+        "targetScene": "harbor_overlook",
+        "spawn": [
+          344,
+          158
+        ],
+        "facingLeft": true,
+        "lookText": "Retour sur le ponton du Belvédère de Cendre."
+      }
+    },
+    {
+      "id": "to_pier_c",
+      "name": "Porte vers le Quai du Smog",
+      "box": [
+        362,
+        32,
+        52,
+        126
+      ],
+      "walkTo": [
+        364,
+        158
+      ],
+      "defaultVerb": "walk_to",
+      "isExit": true,
+      "faceDir": 1,
+      "exit": {
+        "targetScene": "smog_pier",
+        "spawn": [
+          58,
+          164
+        ],
+        "facingLeft": false,
+        "lookText": "La porte salée par les embruns qui donne directement sur le Quai du Smog de l'amiral Vane."
+      }
+    },
+    {
+      "id": "grog_barrel",
+      "name": "Tonneau de Grog Solaire",
+      "box": [
+        86,
+        80,
+        68,
+        56
+      ],
+      "walkTo": [
+        130,
+        154
+      ],
+      "defaultVerb": "use",
+      "faceDir": 0,
+      "interactions": [
+        {
+          "verbs": [
+            "use",
+            "open",
+            "pick_up"
+          ],
+          "items": [
+            "copper_canteen"
+          ],
+          "actions": [
+            {
+              "removeItem": "copper_canteen"
+            },
+            {
+              "addItem": "spiced_grog"
+            },
+            {
+              "playSfx": "splash"
+            },
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Glou-glou ! Du Grog Épicé Solaire tout frais — gingembre, citron vert et rayons de soleil en bouteille."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use",
+            "open"
+          ],
+          "when": [
+            {
+              "hasItem": "copper_canteen"
+            }
+          ],
+          "actions": [
+            {
+              "triggerHotspot": {
+                "hotspot": "grog_barrel",
+                "verb": "use",
+                "item": "copper_canteen"
+              }
+            }
+          ]
+        },
+        {
+          "when": [
+            {
+              "hasItem": "spiced_grog"
+            }
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Ma gourde déborde déjà de Grog Épicé Solaire !"
+              }
+            }
+          ]
+        },
+        {
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Un tonneau en cèdre rempli du célèbre Grog Épicé Solaire du capitaine Mira. Il me faudrait une gourde pour en emporter."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pip_parrot",
+      "name": "Pip le Perroquet Vigie",
+      "box": [
+        68,
+        46,
+        32,
+        36
+      ],
+      "walkTo": [
+        96,
+        152
+      ],
+      "defaultVerb": "talk_to",
+      "isNpc": true,
+      "faceDir": -1,
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "C'est Pip — sauvé d'une nappe de pétrole l'an dernier. Il a gardé une rancune plus affûtée qu'un sabre d'abordage."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "give",
+            "use"
+          ],
+          "items": [
+            "spiced_grog"
+          ],
+          "when": [
+            {
+              "notFlag": "bribed_pip"
+            }
+          ],
+          "actions": [
+            {
+              "removeItem": "spiced_grog"
+            },
+            {
+              "addItem": "copper_canteen"
+            },
+            {
+              "setFlag": "bribed_pip"
+            },
+            {
+              "setFlag": "learned_comeback_pip"
+            },
+            {
+              "addItem": "bio_oil"
+            },
+            {
+              "playSfx": "rimshot"
+            },
+            {
+              "say": {
+                "speaker": "pip",
+                "text": "CRÔA ! Du soleil liquide ! *GLOUP* Reprends ta jolie gourde — et attrape cette fiole d'Huile Bio-Algue que j'avais planquée !"
+              }
+            },
+            {
+              "say": {
+                "speaker": "pip",
+                "text": "Et si l'amiral Vane se vante de sa crinière dorée, dis-lui que sa perruque tient au goudron et à l'optimisme ! CRÔA !"
+              }
+            },
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "De l'Huile Bio-Algue, ma gourde vide à remplir ET une répartie fatale ! Meilleur perroquet des Caraïbes."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "give",
+            "use"
+          ],
+          "items": [
+            "spiced_grog"
+          ],
+          "when": [
+            {
+              "flag": "bribed_pip"
+            }
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "pip",
+                "text": "CRÔA ! Une rasade, c'est ma limite de vol ! Garde le reste pour le chaudron d'Oracla Nyx !"
+              }
+            }
+          ]
+        },
+        {
+          "items": [
+            "any_item"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "pip",
+                "text": "CRÔA ! Ça ne se boit pas ! Apporte-moi du Grog Épicé Solaire !"
+              }
+            }
+          ]
+        },
+        {
+          "actions": [
+            {
+              "startDialogue": "pip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mira_npc",
+      "name": "Capitaine Mira Solis",
+      "box": [
+        232,
+        78,
+        42,
+        76
+      ],
+      "walkTo": [
+        204,
+        154
+      ],
+      "defaultVerb": "talk_to",
+      "isNpc": true,
+      "faceDir": 1,
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Le capitaine Mira Solis — la plus fine navigatrice à voiles solaires d'Aurélia, et l'âme des Corsaires d'Émeraude."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "give",
+            "use"
+          ],
+          "items": [
+            "living_serum",
+            "override_ring"
+          ],
+          "actions": [
+            {
+              "startDialogue": "mira"
+            }
+          ]
+        },
+        {
+          "actions": [
+            {
+              "startDialogue": "mira"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chart_table",
+      "name": "Table des Cartes de l'Archipel",
+      "box": [
+        260,
+        86,
+        86,
+        54
+      ],
+      "walkTo": [
+        302,
+        154
+      ],
+      "defaultVerb": "look_at",
+      "faceDir": 0,
+      "interactions": [
+        {
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Les cartes de Mira relient tout l'archipel : Port-Cendre, l'Atoll de l'Épave Solaire (mangroves & galion englouti) et le Rocher du Phare Solaire !"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "backgroundColor": [
+    16,
+    20,
+    46
+  ]
+}

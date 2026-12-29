@@ -1,0 +1,328 @@
+{
+  "id": "green_tide",
+  "windowTitle": "La Marée de Demain  -  Custom Adventure",
+  "playerActor": "jules",
+  "startScene": "harbor_overlook",
+  "startSpawn": [
+    216,
+    156
+  ],
+  "startFacingLeft": false,
+  "titleMusic": "title",
+  "victoryMusic": "victory",
+  "actorsFile": "actors.json",
+  "itemsFile": "items.json",
+  "tilesetsFile": "tilesets.json",
+  "scenes": [
+    "scenes/harbor_overlook.json",
+    "scenes/emerald_cove.json",
+    "scenes/cantina.json",
+    "scenes/kelp_sanctuary.json",
+    "scenes/coral_catacombs.json",
+    "scenes/shipwreck_beach.json",
+    "scenes/galleon_hold.json",
+    "scenes/mangrove_lagoon.json",
+    "scenes/lighthouse_cliff.json",
+    "scenes/lighthouse_lantern.json",
+    "scenes/smog_pier.json",
+    "scenes/dredger_core.json"
+  ],
+  "dialogues": [
+    "dialogues/sailing_map.json",
+    "dialogues/mira.json",
+    "dialogues/nyx.json",
+    "dialogues/pip.json",
+    "dialogues/vane.json"
+  ],
+  "titleScreen": {
+    "background": "bg_gt_title.vimg",
+    "eyebrow": "LES CARAÏBES D'AURÉLIA",
+    "title": "LA MARÉE DE DEMAIN",
+    "subtitle": "UNE GRANDE ODYSSÉE ÉCO-PIRATE SUR L'ARCHIPEL D'AURÉLIA",
+    "tagline": "4 ÎLES - 12 SCÈNES - SAUVEZ LES OCÉANS !",
+    "prompt": "APPUYEZ SUR [A] OU CLIQUEZ POUR JOUER",
+    "controlsHint": "SWITCH : STICK + A/B/X/Y + TACTILE  |  MAC : SOURIS + F2 CRT + M MUET",
+    "onStartActions": [
+      {
+        "say": {
+          "speaker": "jules",
+          "text": "Le Belvédère de Cendre... Sous cette lune caraïbe, le S.S. Léviathan de l'amiral Vane fait bouillir la Mer d'Azur et étouffe le Cœur-des-Marées planétaire."
+        }
+      },
+      {
+        "say": {
+          "speaker": "jules",
+          "text": "J'ai longtemps pillé de l'or, c'est vrai... mais on ne dépense pas de doublons sur une planète cuite à la vapeur ! Mon sloop L'Émeraude m'attend en bas dans la crique : cap sur tout l'archipel !"
+        }
+      }
+    ],
+    "waterShimmerYStart": 172,
+    "waterShimmerYEnd": 212
+  },
+  "endingScreen": {
+    "background": "bg_gt_title.vimg",
+    "leftPortrait": "jules",
+    "rightPortrait": "mira",
+    "centerSymbol": "*",
+    "title": "PLANÈTE AURÉLIA SAUVÉE !",
+    "body": "Le Phare Solaire balaie les flots d'un faisceau d'émeraude, les mangroves respirent, et les pompes du Léviathan se taisent enfin ! Du Cœur-des-Marées réveillé jaillit une vague bioluminescente qui purifie tout l'archipel — Jules et Mira hissent les voiles vertes d'une aube nouvelle !",
+    "prompt": "APPUYEZ SUR [A] OU CLIQUEZ POUR LE TITRE"
+  },
+  "ui": {
+    "verbs": {
+      "walk_to": "Aller à",
+      "give": "Donner",
+      "open": "Ouvrir",
+      "close": "Fermer",
+      "pick_up": "Prendre",
+      "look_at": "Regarder",
+      "talk_to": "Parler à",
+      "use": "Utiliser",
+      "push": "Pousser",
+      "pull": "Tirer"
+    },
+    "prepGive": " à ",
+    "prepUse": " avec ",
+    "progressLabel": "DÉFIS",
+    "progressTotal": 8,
+    "progressFlags": [
+      "saved_mangroves",
+      "unlocked_catacombs",
+      "lit_lighthouse",
+      "brewed_serum",
+      "opened_strongbox",
+      "won_duel",
+      "got_charter",
+      "saved_planet"
+    ],
+    "hintButtonLabel": "AIDE",
+    "hintHoverText": "Demander un indice",
+    "dialoguePrompt": "Choisissez votre réplique (Croix / Clic / 1-4)",
+    "duelPromptChoose": "DUEL D'INSULTES ! Choisissez votre meilleure répartie !",
+    "duelPromptWait": "En garde ! L'acier et l'esprit s'entrechoquent !",
+    "duelContinuePrompt": "Cliquez / Appuyez sur [A] ou Espace pour continuer...",
+    "duelHeader": "DUEL D'INSULTES",
+    "pauseTitle": "PAUSE - LA MARÉE DE DEMAIN",
+    "pauseResume": "REPRENDRE",
+    "pauseQuit": "QUITTER"
+  },
+  "defaults": {
+    "defaultAction": "Rien ne se passe.",
+    "defaultCombine": "Ces objets ne se combinent pas ensemble.",
+    "defaultExitItem": "Je peux simplement marcher par là.",
+    "defaultExitClose": "Mieux vaut laisser ça ouvert.",
+    "defaultExitPickup": "Un peu trop lourd pour mes poches de pirate.",
+    "defaultExitTalk": "Ça ne répond pas, même avec mon plus bel accent des îles.",
+    "defaultHint": "Explore tout l'archipel à bord de L'Émeraude et parle à chaque personnage !"
+  },
+  "hints": [
+    {
+      "when": [
+        {
+          "notFlag": "got_canteen"
+        }
+      ],
+      "speaker": "jules",
+      "text": "Indice : Fouille la Caisse en Bois Flotté sur le Belvédère de Cendre pour trouver une Gourde en Cuivre !"
+    },
+    {
+      "when": [
+        {
+          "notFlag": "picked_kelp"
+        }
+      ],
+      "speaker": "jules",
+      "text": "Indice : Cueille l'Algue-Soleil Brillante qui luit près du lampadaire sur le Belvédère !"
+    },
+    {
+      "when": [
+        {
+          "notFlag": "got_mirror"
+        }
+      ],
+      "speaker": "jules",
+      "text": "Indice : Entre dans la Taverne du Bernacle Rouillé et demande au capitaine Mira son Miroir de Signalisation !"
+    },
+    {
+      "when": [
+        {
+          "notFlag": "bribed_pip"
+        },
+        {
+          "hasItem": "copper_canteen"
+        }
+      ],
+      "speaker": "jules",
+      "text": "Indice : Remplis ta Gourde en Cuivre au Tonneau de Grog Solaire dans la taverne, puis offre-le à Pip !"
+    },
+    {
+      "when": [
+        {
+          "notFlag": "bribed_pip"
+        },
+        {
+          "hasItem": "spiced_grog"
+        }
+      ],
+      "speaker": "jules",
+      "text": "Indice : Donne ton Grog Épicé Solaire à Pip sur son perchoir pour obtenir son Huile Bio-Algue !"
+    },
+    {
+      "when": [
+        {
+          "notFlag": "brewed_serum"
+        },
+        {
+          "hasItem": "copper_canteen"
+        }
+      ],
+      "speaker": "jules",
+      "text": "Indice : Remplis ta Gourde au Tonneau de Grog, puis va à l'ouest du Belvédère voir Oracla Nyx !"
+    },
+    {
+      "when": [
+        {
+          "notFlag": "brewed_serum"
+        }
+      ],
+      "speaker": "jules",
+      "text": "Indice : Verse l'Algue-Soleil et le Grog Épicé Solaire dans le Chaudron Vivant d'Oracla Nyx !"
+    },
+    {
+      "when": [
+        {
+          "notFlag": "saved_mangroves"
+        }
+      ],
+      "speaker": "jules",
+      "text": "Indice : Descends à la Crique de la Voile Verte, navigue à bord de L'Émeraude vers l'Atoll de l'Épave Solaire, puis ferme la vanne polluante du Lagon des Mangroves !"
+    },
+    {
+      "when": [
+        {
+          "notFlag": "got_mangrove_seed"
+        }
+      ],
+      "speaker": "jules",
+      "text": "Indice : Cueille la Graine de Mangrove Sacrée sur l'autel lumineux du Lagon des Mangroves !"
+    },
+    {
+      "when": [
+        {
+          "notFlag": "unlocked_catacombs"
+        }
+      ],
+      "speaker": "jules",
+      "text": "Indice : Passe par l'arche du Sanctuaire d'Oracla Nyx vers les Catacombes de Corail et plante la Graine de Mangrove dans le Berceau central !"
+    },
+    {
+      "when": [
+        {
+          "notFlag": "got_coral_key"
+        }
+      ],
+      "speaker": "jules",
+      "text": "Indice : Récupère la Clé de Corail Ancienne dans la niche lumineuse à droite des Catacombes !"
+    },
+    {
+      "when": [
+        {
+          "notFlag": "found_crystal"
+        }
+      ],
+      "speaker": "jules",
+      "text": "Indice : Navigue vers l'Atoll de l'Épave Solaire, entre dans la Cale du Galion Englouti et ouvre le Coffre-Astrolabe avec la Clé de Corail !"
+    },
+    {
+      "when": [
+        {
+          "notFlag": "lit_lighthouse"
+        }
+      ],
+      "speaker": "jules",
+      "text": "Indice : Mets le cap sur le Rocher du Phare Solaire, monte au Sommet et insère le Cristal de Marée + le Miroir de Mira dans la Lentille de Fresnel !"
+    },
+    {
+      "when": [
+        {
+          "notFlag": "opened_strongbox"
+        },
+        {
+          "notHasItem": "rusty_passkey"
+        },
+        {
+          "notHasItem": "oiled_passkey"
+        }
+      ],
+      "speaker": "jules",
+      "text": "Indice : Va sur le Quai du Smog à l'est de la Taverne et utilise le Miroir de Mira sur l'amiral Vane !"
+    },
+    {
+      "when": [
+        {
+          "hasItem": "rusty_passkey"
+        },
+        {
+          "hasItem": "bio_oil"
+        }
+      ],
+      "speaker": "jules",
+      "text": "Indice : Combine le Passe-Partout Rouillé avec l'Huile Bio-Algue dans ton inventaire !"
+    },
+    {
+      "when": [
+        {
+          "hasItem": "oiled_passkey"
+        }
+      ],
+      "speaker": "jules",
+      "text": "Indice : Utilise le Passe-Partout Huilé sur le Coffre-Fort de Vane pour découvrir ses secrets de duel !"
+    },
+    {
+      "when": [
+        {
+          "notFlag": "won_duel"
+        }
+      ],
+      "speaker": "jules",
+      "text": "Indice : Défie l'amiral Vane en duel d'insultes sur le Quai du Smog pour gagner sa Chevalière !"
+    },
+    {
+      "when": [
+        {
+          "notFlag": "got_charter"
+        }
+      ],
+      "speaker": "jules",
+      "text": "Indice : Retourne voir le capitaine Mira à la Taverne — avec le Sérum, le Phare rallumé et Vane vaincu, elle te confiera la Charte Solaire !"
+    },
+    {
+      "when": [
+        {
+          "notFlag": "pumps_halted"
+        }
+      ],
+      "speaker": "jules",
+      "text": "Indice : Entre dans le Dragueur Léviathan depuis le Quai et utilise la Chevalière sur la Vanne de Boue Noire !"
+    },
+    {
+      "when": [
+        {
+          "notFlag": "harmonics_aligned"
+        }
+      ],
+      "speaker": "jules",
+      "text": "Indice : Dans le Cœur du Dragueur, insère la Charte Solaire des Marées dans la Console Harmonique !"
+    },
+    {
+      "when": [
+        {
+          "notFlag": "saved_planet"
+        }
+      ],
+      "speaker": "jules",
+      "text": "Indice : Verse le Sérum d'Algues Vivantes dans le Cœur-des-Marées Planétaire pour sauver Aurélia !"
+    }
+  ],
+  "duelFile": "duel.json"
+}

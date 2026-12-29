@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Velvet Engine — Point &amp; Click Adventures</title>
+  <meta name="description" content="Play classic SCUMM-style point-and-click adventures directly in your browser via WebAssembly." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-ambient" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       LAUNCHER VIEW (Multi-Game Library)
+  ========================================================= -->
+  <div id="launcher-view" class="view view--active">
+    <header class="hero">
+      <div class="hero__badge">SCUMM-STYLE VGA ENGINE · WEBASSEMBLY</div>
+      <h1 class="hero__title">Velvet Adventure Arcade</h1>
+      <p class="hero__subtitle">
+        Classic point-and-click mysteries with synthesized FM soundtracks, branching dialogues &amp; instant browser saves.
+      </p>
+    </header>
+
+    <main class="library-wrap">
+      <div id="launcher-error" class="alert alert--error hidden" role="alert"></div>
+      <div id="game-grid" class="game-grid" aria-live="polite">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+    </main>
+
+    <footer class="launcher-footer">
+      <span>Mouse, Touch, Keyboard &amp; Gamepad supported</span>
+      <span class="dot">•</span>
+      <span>Saves stored locally in your browser</span>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       PLAYER VIEW (Game Stage + HUD + Touch Bar)
+  ========================================================= -->
+  <div id="player-view" class="view hidden">
+    <header class="player-bar">
+      <div class="player-bar__left">
+        <button id="btn-back" class="btn btn--ghost" title="Return to game library">
+          <span class="icon">←</span>
+          <span class="label">Library</span>
+        </button>
+        <div class="game-meta">
+          <span id="active-game-title" class="game-meta__title">Loading…</span>
+          <span id="active-mode-pill" class="pill pill--mode">TITLE</span>
+        </div>
+      </div>
+
+      <div class="player-bar__actions">
+        <button id="btn-save" class="btn btn--subtle" title="Quick Save (F5)" disabled>
+          <span class="icon">💾</span><span class="label">Save</span>
+        </button>
+        <button id="btn-load" class="btn btn--subtle" title="Load Saved Game (F9)" disabled>
+          <span class="icon">📂</span><span class="label">Load</span>
+        </button>
+        <button id="btn-save-io" class="btn btn--subtle" title="Backup / Restore Save (.json)">
+          <span class="icon">⇄</span><span class="label hide-sm">Backup</span>
+        </button>
+        <span class="bar-divider"></span>
+        <button id="btn-hint" class="btn btn--subtle" title="Hint (H)">
+          <span class="icon">💡</span><span class="label hide-sm">Hint</span>
+        </button>
+        <button id="btn-crt" class="btn btn--toggle" title="Toggle CRT Scanlines (F2)">
+          <span class="icon">📺</span><span class="label hide-sm">CRT</span>
+        </button>
+        <button id="btn-mute" class="btn btn--toggle" title="Mute / Unmute Audio (M)">
+          <span id="mute-icon" class="icon">🔊</span><span class="label hide-sm">Audio</span>
+        </button>
+        <button id="btn-touch-toggle" class="btn btn--toggle" title="Show/Hide Quick Touch Controls">
+          <span class="icon">📱</span>
+        </button>
+        <button id="btn-controls" class="btn btn--subtle" title="Controls & Shortcuts">
+          <span class="icon">?</span>
+        </button>
+        <button id="btn-fullscreen" class="btn btn--subtle" title="Fullscreen">
+          <span class="icon">⛶</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="stage-container" class="stage-container">
+      <div class="canvas-frame">
+        <canvas id="canvas" width="1280" height="720" tabindex="0" aria-label="Game screen"></canvas>
+      </div>
+
+      <!-- Loading Progress Overlay -->
+      <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="loading-card">
+          <img id="loading-cover" class="loading-card__cover" alt="" />
+          <div class="loading-card__body">
+            <div class="loading-card__eyebrow">LOADING ADVENTURE PACK</div>
+            <h2 id="loading-title" class="loading-card__title">Loading…</h2>
+            <div class="progress-track">
+              <div id="loading-bar" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <div class="loading-stats">
+              <span id="loading-status">Initializing WebAssembly engine…</span>
+              <span id="loading-percent">0%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Web Toast -->
+      <div id="web-toast" class="web-toast hidden" role="status"></div>
+    </main>
+
+    <!-- Touch / Mobile Quick Controls Bar -->
+    <div id="touch-bar" class="touch-bar hidden">
+      <button class="tbtn tbtn--accent" data-action="secondary" title="Smart Action / Right-Click / Cancel">
+        Right-Click / Cancel
+      </button>
+      <button class="tbtn" data-action="skip" title="Skip speech or advance">
+        Skip / Next
+      </button>
+      <button class="tbtn" data-verb="5">Look</button>
+      <button class="tbtn" data-verb="6">Talk</button>
+      <button class="tbtn" data-verb="4">Pick Up</button>
+      <button class="tbtn" data-verb="7">Use</button>
+      <button class="tbtn" data-action="pause">Pause</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CONTROLS MODAL
+  ========================================================= -->
+  <div id="modal-controls" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="controls-title">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__card">
+      <div class="modal__header">
+        <h2 id="controls-title">Controls &amp; Shortcuts</h2>
+        <button class="btn btn--ghost" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <div class="modal__body controls-grid">
+        <section>
+          <h3>Mouse &amp; Touch</h3>
+          <dl>
+            <dt>Left Click / Tap</dt><dd>Walk, interact with active verb, choose dialogue</dd>
+            <dt>Right Click</dt><dd>Smart default action or cancel selected verb/item</dd>
+            <dt>Touch Drag</dt><dd>Hover hotspots to read object names</dd>
+          </dl>
+        </section>
+        <section>
+          <h3>Keyboard</h3>
+          <dl>
+            <dt>Space / Enter</dt><dd>Start, skip speech line, confirm choice</dd>
+            <dt>↑ / ↓ / 1–4</dt><dd>Select dialogue or duel response</dd>
+            <dt>L / T / P / U / O / G</dt><dd>Look, Talk, Pick up, Use, Open, Give</dd>
+            <dt>F5 / F9</dt><dd>Quick Save / Load Save</dd>
+            <dt>H / M / F2 / Esc</dt><dd>Hint / Mute / CRT Scanlines / Pause</dd>
+          </dl>
+        </section>
+        <section>
+          <h3>Gamepad (Web Gamepad API)</h3>
+          <dl>
+            <dt>Left / Right Stick</dt><dd>Move / fine-tune cursor</dd>
+            <dt>A / B</dt><dd>Primary action / Smart action &amp; cancel</dd>
+            <dt>X / Y / D-Pad</dt><dd>Look / Talk / Cycle verbs</dd>
+            <dt>L / R / Start</dt><dd>Cycle inventory / Pause</dd>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SAVE BACKUP / RESTORE MODAL
+  ========================================================= -->
+  <div id="modal-save" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="save-modal-title">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__card modal__card--sm">
+      <div class="modal__header">
+        <h2 id="save-modal-title">Browser Save Data</h2>
+        <button class="btn btn--ghost" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <div class="modal__body">
+        <p id="save-modal-status" class="muted">Checking saved data…</p>
+        <div class="save-actions">
+          <button id="btn-export-save" class="btn btn--primary">Download Save (.json)</button>
+          <label class="btn btn--subtle file-btn">
+            Import Save (.json)
+            <input id="input-import-save" type="file" accept=".json,application/json" hidden />
+          </label>
+          <button id="btn-delete-save" class="btn btn--danger">Delete Local Save</button>
+        </div>
+        <p class="muted small">
+          Save files are 100% compatible with the macOS and Nintendo Switch versions of the engine.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

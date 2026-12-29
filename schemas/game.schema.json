@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://velvet-engine.local/schemas/game.schema.json",
+  "title": "Game Manifest (game.json)",
+  "type": "object",
+  "required": ["id", "startScene", "scenes"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+    "windowTitle": { "type": "string" },
+    "playerActor": { "type": "string", "default": "hero" },
+    "startScene": { "type": "string" },
+    "startSpawn": { "$ref": "common.schema.json#/$defs/point" },
+    "startFacingLeft": { "type": "boolean" },
+    "titleMusic": { "$ref": "common.schema.json#/$defs/music" },
+    "victoryMusic": { "$ref": "common.schema.json#/$defs/music" },
+    "actorsFile": { "type": "string", "default": "actors.json" },
+    "itemsFile": { "type": "string", "default": "items.json" },
+    "tilesetsFile": { "type": "string", "default": "tilesets.json" },
+    "duelFile": { "type": "string" },
+    "scenes": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "dialogues": { "type": "array", "items": { "type": "string" } },
+    "titleScreen": {
+      "type": "object",
+      "properties": {
+        "background": { "type": "string" },
+        "waterShimmerYStart": { "type": "integer" },
+        "waterShimmerYEnd": { "type": "integer" },
+        "eyebrow": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "tagline": { "type": "string" },
+        "prompt": { "type": "string" },
+        "controlsHint": { "type": "string" },
+        "onStartActions": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/action" } }
+      }
+    },
+    "endingScreen": {
+      "type": "object",
+      "properties": {
+        "background": { "type": "string" },
+        "leftPortrait": { "type": "string" },
+        "rightPortrait": { "type": "string" },
+        "centerSymbol": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "prompt": { "type": "string" }
+      }
+    },
+    "ui": {
+      "type": "object",
+      "properties": {
+        "verbs": { "type": "object", "additionalProperties": { "type": "string" } },
+        "prepGive": { "type": "string" },
+        "prepUse": { "type": "string" },
+        "progressLabel": { "type": "string" },
+        "progressTotal": { "type": "integer" },
+        "progressFlags": { "type": "array", "items": { "type": "string" } },
+        "hintButtonLabel": { "type": "string" },
+        "hintHoverText": { "type": "string" },
+        "dialoguePrompt": { "type": "string" },
+        "duelPromptChoose": { "type": "string" },
+        "duelPromptWait": { "type": "string" },
+        "duelContinuePrompt": { "type": "string" },
+        "duelHeader": { "type": "string" },
+        "pauseTitle": { "type": "string" },
+        "pauseResume": { "type": "string" },
+        "pauseQuit": { "type": "string" }
+      }
+    },
+    "defaults": {
+      "type": "object",
+      "properties": {
+        "defaultAction": { "type": "string" },
+        "defaultCombine": { "type": "string" },
+        "defaultExitItem": { "type": "string" },
+        "defaultExitClose": { "type": "string" },
+        "defaultExitPickup": { "type": "string" },
+        "defaultExitTalk": { "type": "string" },
+        "defaultHint": { "type": "string" }
+      }
+    },
+    "hints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["text"],
+        "properties": {
+          "when": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/condition" } },
+          "speaker": { "type": "string" },
+          "text": { "type": "string" }
+        }
+      }
+    }
+  }
+}

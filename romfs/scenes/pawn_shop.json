@@ -1,0 +1,529 @@
+{
+  "id": "pawn_shop",
+  "title": "Tic-Tac Brocante & Curiosités",
+  "music": "noir_bureau",
+  "background": "bg_cs_pawn.vimg",
+  "backgroundColor": [
+    24,
+    18,
+    12
+  ],
+  "walkBounds": {
+    "minX": 78,
+    "maxX": 392,
+    "minY": 138,
+    "maxY": 168
+  },
+  "walkPoly": [
+    [
+      78,
+      144
+    ],
+    [
+      162,
+      138
+    ],
+    [
+      168,
+      156
+    ],
+    [
+      192,
+      158
+    ],
+    [
+      332,
+      144
+    ],
+    [
+      356,
+      144
+    ],
+    [
+      392,
+      156
+    ],
+    [
+      392,
+      168
+    ],
+    [
+      78,
+      168
+    ]
+  ],
+  "scaleTop": 1.22,
+  "scaleBottom": 1.42,
+  "navWaypoints": [
+    [
+      112,
+      158
+    ],
+    [
+      196,
+      162
+    ],
+    [
+      290,
+      158
+    ],
+    [
+      364,
+      160
+    ]
+  ],
+  "lights": [
+    {
+      "x": 110,
+      "y": 72,
+      "radius": 64,
+      "color": [
+        255,
+        206,
+        114
+      ],
+      "flickerAmp": 0.08,
+      "phase": 0.3
+    },
+    {
+      "x": 232,
+      "y": 98,
+      "radius": 52,
+      "color": [
+        128,
+        240,
+        198
+      ],
+      "flickerAmp": 0.06,
+      "phase": 1.9
+    }
+  ],
+  "particles": {
+    "count": 16,
+    "rise": true,
+    "colors": [
+      [
+        255,
+        224,
+        134
+      ],
+      [
+        244,
+        186,
+        98
+      ]
+    ]
+  },
+  "actors": [
+    {
+      "actor": "grigori",
+      "x": 292,
+      "y": 156,
+      "flipH": true
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "copper_rack",
+      "name": "Rouleaux de Toile Faraday",
+      "box": [
+        6,
+        70,
+        62,
+        76
+      ],
+      "walkTo": [
+        94,
+        154
+      ],
+      "defaultVerb": "look_at",
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Des rouleaux de vieille toile de cuivre Faraday. Grigori doit en tapisser sa chambre pour empêcher son grille-pain de lire ses pensées."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "pick_up"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "flag": "grigori_inspected_parcel"
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Grigori m'en a déjà donné un morceau bien découpé."
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "say": {
+                      "speaker": "grigori",
+                      "text": "Eh ! Pas touche à mon cuivre sans qu'on ait discuté d'abord, jeune homme !"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clock_wall",
+      "name": "Mur des 47 Horloges",
+      "box": [
+        78,
+        24,
+        116,
+        84
+      ],
+      "walkTo": [
+        134,
+        148
+      ],
+      "defaultVerb": "look_at",
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Quarante-sept comtoises, coucous et chronomètres de marine. Aucune n'indique la même minute, zéro Wi-Fi. On dirait l'intérieur d'un cœur nerveux."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Si j'en touche une, Grigori me démonte avec un tournevis d'horloger."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "display_case",
+      "name": "Vitrine (Boîte à Musique)",
+      "box": [
+        222,
+        94,
+        42,
+        42
+      ],
+      "walkTo": [
+        238,
+        160
+      ],
+      "defaultVerb": "look_at",
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "flag": "got_music_box"
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Il ne reste plus que la lampe à lave poussiéreuse et une photo dédicacée d'un fax de 1994."
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "À l'intérieur trône une superbe Boîte à Musique en laiton : « BERCEUSE DE GENÈVE — 432 Hz SÉRÉNITÉ PURE — SANS ABONNEMENT ». Plus une lampe à lave poussiéreuse."
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "pick_up"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "flag": "got_music_box"
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "La boîte à musique est déjà avec moi."
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "say": {
+                      "speaker": "grigori",
+                      "text": "C'est fermé à clé ! Parle-moi si tu veux emprunter un joyau genevois."
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grigori_hs",
+      "name": "Vieux Grigori",
+      "box": [
+        272,
+        76,
+        40,
+        82
+      ],
+      "walkTo": [
+        248,
+        160
+      ],
+      "defaultVerb": "talk_to",
+      "isNpc": true,
+      "interactions": [
+        {
+          "verbs": [
+            "use",
+            "give"
+          ],
+          "items": [
+            "parcel_zero"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "flag": "grigori_inspected_parcel"
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "grigori",
+                      "text": "Prends bien soin de ce Balancier Maître de 1924, mon garçon — et surtout, ne le complimente pas !"
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "setFlag": "grigori_inspected_parcel"
+                  },
+                  {
+                    "addItem": "faraday_wrap"
+                  },
+                  {
+                    "playSfx": "pickup"
+                  },
+                  {
+                    "say": {
+                      "speaker": "grigori",
+                      "text": "*OH !* Par tous les rouages ! C'est le Sceau de Cire de la Guilde Horlogère de Genève de 1924 !"
+                    }
+                  },
+                  {
+                    "say": {
+                      "speaker": "grigori",
+                      "text": "Tu tiens le Régulateur à Balancier Maître de Néo-Verveine ! Le Maire Vane a coupé le budget de la Baronne, alors elle se l'est fait envoyer de Suisse par OmniPoste !"
+                    }
+                  },
+                  {
+                    "say": {
+                      "speaker": "grigori",
+                      "text": "Pendant son absence, Vane a truqué le clocher sur son serveur Wi-Fi ! Tiens : prends cette Toile de Cuivre Faraday pour sauver la marmite de Mako !"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use",
+            "give"
+          ],
+          "items": [
+            "wiretap_clamp"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "flag": "got_music_box"
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "grigori",
+                      "text": "Garde bien cette pince pour la jeter au visage de Viktor Crumb !"
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "setFlag": "got_music_box"
+                  },
+                  {
+                    "addItem": "music_box"
+                  },
+                  {
+                    "playSfx": "pickup"
+                  },
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Regardez ce que j'ai arraché du Sous-Sol B2 : la pince d'écoute illégale gravée au nom du cabinet Viktor Crumb !"
+                    }
+                  },
+                  {
+                    "say": {
+                      "speaker": "grigori",
+                      "text": "*SIFFLEMENT !* Un délit en plein cuivre plaqué ! Prends ma Boîte à Musique Suisse 432 Hz ! Associe-la à un arôme de camomille et A.U.R.A. va fondre comme du beurre !"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Le Vieux Grigori. Horloger analogique, brocanteur et ennemi juré du Bluetooth depuis 1999."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "talk_to"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "startDialogue": "dlg_grigori"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exit_noodle_from_pawn",
+      "name": "Porte vers le Bar à Ramen",
+      "box": [
+        364,
+        52,
+        58,
+        104
+      ],
+      "walkTo": [
+        366,
+        160
+      ],
+      "defaultVerb": "walk_to",
+      "isExit": true,
+      "exit": {
+        "targetScene": "noodle_bar",
+        "spawn": [
+          64,
+          154
+        ],
+        "facingLeft": false,
+        "lookText": "Retour vers les vapeurs de bouillon de Chef Mako."
+      },
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Retour vers les vapeurs de bouillon de Chef Mako."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

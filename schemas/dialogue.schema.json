@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://velvet-engine.local/schemas/dialogue.schema.json",
+  "title": "Dialogue Tree (dialogues/<id>.json)",
+  "type": "object",
+  "required": ["id", "speaker", "nodes"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+    "speaker": { "type": "string" },
+    "rootNode": { "type": "string", "default": "root" },
+    "onStart": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "when": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/condition" } },
+          "actions": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/action" } },
+          "openNode": { "type": "string" }
+        }
+      }
+    },
+    "nodes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["choices"],
+        "properties": {
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["label"],
+              "properties": {
+                "label": { "type": "string" },
+                "nextNode": { "type": "string" },
+                "when": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/condition" } },
+                "actions": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/action" } }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

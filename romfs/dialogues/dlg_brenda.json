@@ -1,0 +1,183 @@
+{
+  "id": "dlg_brenda",
+  "speaker": "brenda",
+  "rootNode": "root",
+  "onStart": [
+    {
+      "when": [
+        {
+          "flag": "got_valid_badge"
+        }
+      ],
+      "actions": [
+        {
+          "say": {
+            "speaker": "brenda",
+            "text": "Votre badge est valide jusqu'à 05h00, Arthur. Allez décrocher cette signature — je serais navrée de vous voir manger de la NutriPâte Beige."
+          }
+        }
+      ],
+      "openNode": "root"
+    },
+    {
+      "actions": [
+        {
+          "say": {
+            "speaker": "brenda",
+            "text": "Bienvenue au Dépôt OmniPoste ! Rappel : soupirer de façon audible compte comme une pause non déclarée. Nous appelons le Ticket Zéro-Zéro-Quarante-Deux."
+          }
+        }
+      ],
+      "openNode": "root"
+    }
+  ],
+  "nodes": {
+    "root": {
+      "choices": [
+        {
+          "label": "Brenda, je suis seul dans la pièce ! Tamponnez mon badge !",
+          "when": [
+            {
+              "notFlag": "got_valid_badge"
+            }
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "brenda",
+                "text": "Arthur, abandonner la file sous prétexte qu'il n'y a personne dans la file, c'est ouvrir la porte à l'anarchie. Je sers le Ticket #0042."
+              }
+            },
+            {
+              "say": {
+                "speaker": "brenda",
+                "text": "De plus, la Circulaire 44-A exige une preuve écrite d'anomalie horaire municipale pour annuler une expiration."
+              }
+            },
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Vous êtes 100 % humaine, Brenda. M.A.R.V.-9 a plus de chaleur humaine que vous."
+              }
+            },
+            {
+              "say": {
+                "speaker": "brenda",
+                "text": "Merci ! J'ai beaucoup travaillé pour mon Étoile d'Efficacité du T3."
+              }
+            }
+          ],
+          "nextNode": "root"
+        },
+        {
+          "label": "[Présenter le Ticket #0042 et le PV Impossible]",
+          "when": [
+            {
+              "hasItem": "ticket_002"
+            },
+            {
+              "hasItem": "parking_ticket"
+            },
+            {
+              "notFlag": "got_valid_badge"
+            }
+          ],
+          "actions": [
+            {
+              "removeItem": "ticket_002"
+            },
+            {
+              "removeItem": "parking_ticket"
+            },
+            {
+              "removeItem": "expired_badge"
+            },
+            {
+              "addItem": "valid_badge"
+            },
+            {
+              "setFlag": "got_valid_badge"
+            },
+            {
+              "setFlag": "learned_bylaw_brenda"
+            },
+            {
+              "playSfx": "fanfare"
+            },
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Voici le Ticket #0042 — ET un PV émis à 01h02 pour une infraction constatée à 01h15 !"
+              }
+            },
+            {
+              "say": {
+                "speaker": "brenda",
+                "text": "*GASP !* Émis treize minutes AVANT l'infraction ?! Un Paradoxe Administratif Temporel d'École ! Je n'avais pas frissonné ainsi depuis l'Audit de 2023 !"
+              }
+            },
+            {
+              "say": {
+                "speaker": "brenda",
+                "text": "*KA-TCHONK !* Votre Badge Classe 4 est revalidé ! Et si un avocat municipal saisit votre colis sans Formulaire 99-Z en triple, citez le Règlement OmniPoste 77-B !"
+              }
+            }
+          ],
+          "nextNode": "root"
+        },
+        {
+          "label": "[Présenter le Ticket #0042 seul]",
+          "when": [
+            {
+              "hasItem": "ticket_002"
+            },
+            {
+              "notHasItem": "parking_ticket"
+            },
+            {
+              "notFlag": "got_valid_badge"
+            }
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "brenda",
+                "text": "Magnifique, Ticket #0042 ! Il ne me manque qu'une preuve écrite d'anomalie horaire — un document officiel à l'horodatage impossible (vérifiez votre scooter !)."
+              }
+            }
+          ],
+          "nextNode": "root"
+        },
+        {
+          "label": "Que se passe-t-il si je n'ai pas la signature avant 06h00 ?",
+          "actions": [
+            {
+              "say": {
+                "speaker": "brenda",
+                "text": "Vos douze années de retraite sont converties en 4 200 tubes de NutriPâte Saveur Neutre. Techniquement nutritif ! Légalement comestible !"
+              }
+            },
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Vous savez vraiment fédérer les troupes, Brenda."
+              }
+            }
+          ],
+          "nextNode": "root"
+        },
+        {
+          "label": "Retour au charbon.",
+          "actions": [
+            {
+              "say": {
+                "speaker": "brenda",
+                "text": "N'oubliez pas de sourire de façon contractuelle, Arthur !"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

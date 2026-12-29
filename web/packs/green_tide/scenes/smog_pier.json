@@ -1,0 +1,599 @@
+{
+  "id": "smog_pier",
+  "title": "Quai du Smog du Syndicat",
+  "music": "pier",
+  "background": "bg_gt_pier.vimg",
+  "walkBounds": {
+    "minX": 44,
+    "maxX": 364,
+    "minY": 142,
+    "maxY": 170
+  },
+  "scaleTop": 1.2,
+  "scaleBottom": 1.38,
+  "walkPoly": [
+    [
+      44,
+      160
+    ],
+    [
+      92,
+      156
+    ],
+    [
+      96,
+      142
+    ],
+    [
+      286,
+      142
+    ],
+    [
+      318,
+      150
+    ],
+    [
+      344,
+      160
+    ],
+    [
+      364,
+      170
+    ],
+    [
+      44,
+      170
+    ]
+  ],
+  "navWaypoints": [
+    [
+      106,
+      160
+    ],
+    [
+      206,
+      158
+    ],
+    [
+      312,
+      160
+    ]
+  ],
+  "waterRects": [
+    [
+      120,
+      94,
+      104,
+      28
+    ]
+  ],
+  "lights": [
+    {
+      "x": 108,
+      "y": 108,
+      "radius": 44,
+      "color": [
+        255,
+        198,
+        102
+      ],
+      "flickerAmp": 0.14,
+      "phase": 0.4
+    },
+    {
+      "x": 240,
+      "y": 108,
+      "radius": 44,
+      "color": [
+        255,
+        186,
+        98
+      ],
+      "flickerAmp": 0.16,
+      "phase": 1.6
+    },
+    {
+      "x": 324,
+      "y": 64,
+      "radius": 52,
+      "color": [
+        255,
+        128,
+        76
+      ],
+      "flickerAmp": 0.18,
+      "phase": 2.8
+    }
+  ],
+  "particles": {
+    "count": 18,
+    "rise": true,
+    "colors": [
+      [
+        255,
+        178,
+        96
+      ],
+      [
+        196,
+        196,
+        212
+      ]
+    ]
+  },
+  "obstacles": [
+    {
+      "rect": [
+        250,
+        148,
+        32,
+        16
+      ],
+      "when": [
+        {
+          "notInMode": "duel"
+        }
+      ]
+    }
+  ],
+  "actors": [
+    {
+      "actor": "vane",
+      "x": 266,
+      "y": 158,
+      "flipH": true,
+      "shadow": true,
+      "isDuelOpponent": true,
+      "duelBaseX": 266,
+      "duelY": 158
+    }
+  ],
+  "props": [
+    {
+      "type": "sparkle_ring",
+      "center": [
+        66,
+        130
+      ],
+      "radiusX": 14,
+      "radiusY": 7,
+      "count": 5,
+      "speed": 2.6,
+      "color": [
+        255,
+        224,
+        118,
+        200
+      ],
+      "when": [
+        {
+          "flag": "opened_strongbox"
+        }
+      ]
+    },
+    {
+      "type": "sparkle_ring",
+      "center": [
+        346,
+        112
+      ],
+      "radiusX": 16,
+      "radiusY": 12,
+      "count": 5,
+      "speed": 3.0,
+      "color": [
+        108,
+        255,
+        206,
+        205
+      ],
+      "when": [
+        {
+          "flag": "won_duel"
+        }
+      ]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "to_cantina_p",
+      "name": "Retour à la Taverne",
+      "box": [
+        0,
+        118,
+        44,
+        54
+      ],
+      "walkTo": [
+        54,
+        164
+      ],
+      "defaultVerb": "walk_to",
+      "isExit": true,
+      "faceDir": -1,
+      "exit": {
+        "targetScene": "cantina",
+        "spawn": [
+          354,
+          158
+        ],
+        "facingLeft": true,
+        "lookText": "Retour au chaud dans la Taverne du Bernacle Rouillé."
+      }
+    },
+    {
+      "id": "dredger_hatch_locked",
+      "name": "Écoutille du Dragueur Léviathan",
+      "box": [
+        326,
+        80,
+        42,
+        72
+      ],
+      "walkTo": [
+        332,
+        162
+      ],
+      "defaultVerb": "open",
+      "faceDir": 1,
+      "visibleWhen": [
+        {
+          "notFlag": "won_duel"
+        }
+      ],
+      "interactions": [
+        {
+          "actions": [
+            {
+              "say": {
+                "speaker": "vane",
+                "text": "HALTE, mangeur d'algues ! Nul ne monte à bord de mon S.S. Léviathan sans m'avoir vaincu en duel de pirates !"
+              }
+            },
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Je crois qu'il va falloir remettre l'amiral Vane à sa place d'abord."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "to_dredger",
+      "name": "Entrer dans le Léviathan",
+      "box": [
+        326,
+        80,
+        42,
+        72
+      ],
+      "walkTo": [
+        332,
+        162
+      ],
+      "defaultVerb": "walk_to",
+      "isExit": true,
+      "faceDir": 1,
+      "visibleWhen": [
+        {
+          "flag": "won_duel"
+        }
+      ],
+      "exit": {
+        "targetScene": "dredger_core",
+        "spawn": [
+          72,
+          162
+        ],
+        "facingLeft": false,
+        "lookText": "L'écoutille blindée menant droit dans les entrailles du S.S. Léviathan — grande ouverte !"
+      }
+    },
+    {
+      "id": "vane_strongbox",
+      "name": "Coffre-Fort de l'Amiral Vane",
+      "box": [
+        42,
+        120,
+        48,
+        42
+      ],
+      "walkTo": [
+        106,
+        158
+      ],
+      "defaultVerb": "open",
+      "faceDir": -1,
+      "interactions": [
+        {
+          "when": [
+            {
+              "flag": "opened_strongbox"
+            }
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "J'ai déjà mémorisé tout le faux registre carbone de Vane. Il ne va pas faire un pli en duel !"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use",
+            "open"
+          ],
+          "items": [
+            "oiled_passkey"
+          ],
+          "actions": [
+            {
+              "removeItem": "oiled_passkey"
+            },
+            {
+              "setFlag": "opened_strongbox"
+            },
+            {
+              "setFlag": "learned_comeback_mira"
+            },
+            {
+              "setFlag": "learned_comeback_nyx"
+            },
+            {
+              "setFlag": "learned_comeback_pip"
+            },
+            {
+              "playSfx": "fanfare"
+            },
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "CLIC ! Dedans, le registre secret du « Charbon Artisanal Éco-Chic » de Vane... avec ses faux permis de pollution et ses factures de colle à perruque !"
+              }
+            },
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "JACKPOT ! Avec ces dossiers brûlants, je connais toutes les réparties fatales pour écraser l'amiral Vane en duel d'insultes !"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use",
+            "open"
+          ],
+          "items": [
+            "rusty_passkey"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Le Passe-Partout Rouillé rentre, mais le sel marin a tout grippé ! Il me faut une huile bien glissante d'abord."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "open",
+            "use"
+          ],
+          "when": [
+            {
+              "hasItem": "oiled_passkey"
+            }
+          ],
+          "actions": [
+            {
+              "triggerHotspot": {
+                "hotspot": "vane_strongbox",
+                "verb": "use",
+                "item": "oiled_passkey"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "open",
+            "use"
+          ],
+          "when": [
+            {
+              "hasItem": "rusty_passkey"
+            }
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Trop rouillé ! Essayons de combiner le Passe-Partout Rouillé avec l'Huile Bio-Algue dans mon inventaire."
+              }
+            }
+          ]
+        },
+        {
+          "items": [
+            "any_item"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Ça ne fera pas ciller le gros cadenas en laiton de l'amiral Vane."
+              }
+            }
+          ]
+        },
+        {
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Un coffre-fort cerclé de fer gravé « AMIRAL VANE — ABSOLUMENT PAS DE FRAUDE CARBONE ». Fermé à double tour !"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vane_npc",
+      "name": "Amiral Vane Poumon-de-Fer",
+      "box": [
+        244,
+        88,
+        44,
+        72
+      ],
+      "walkTo": [
+        206,
+        158
+      ],
+      "defaultVerb": "talk_to",
+      "isNpc": true,
+      "faceDir": 1,
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "L'amiral Vane Poumon-de-Fer. Cinquante pour cent baron du charbon, cinquante pour cent brillantine, cent pour cent catastrophe écologique."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use",
+            "give"
+          ],
+          "items": [
+            "signal_mirror"
+          ],
+          "actions": [
+            {
+              "setFlag": "met_vane"
+            },
+            {
+              "if": {
+                "when": [
+                  {
+                    "notHasItem": "rusty_passkey"
+                  },
+                  {
+                    "notHasItem": "oiled_passkey"
+                  },
+                  {
+                    "notFlag": "opened_strongbox"
+                  }
+                ],
+                "then": [
+                  {
+                    "playSfx": "rimshot"
+                  },
+                  {
+                    "say": {
+                      "speaker": "vane",
+                      "text": "PAR TOUS LES FOURNEAUX ! Est-ce un miroir en argent ?! Ne bouge plus — admire ce clair de lune sur ma moustache aristocratique !"
+                    }
+                  },
+                  {
+                    "say": {
+                      "speaker": "vane",
+                      "text": "Oh Vane, quel magnifique titan industriel tu fais... *CLING*"
+                    }
+                  },
+                  {
+                    "addItem": "rusty_passkey"
+                  },
+                  {
+                    "say": {
+                      "speaker": "jules",
+                      "text": "Pendant qu'il se pâme devant son reflet, son Passe-Partout Rouillé vient de glisser de sa ceinture ! Hop, dans la poche !"
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "say": {
+                      "speaker": "vane",
+                      "text": "Range donc ce miroir, flibustier ! Ma propre splendeur est déjà aveuglante !"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "items": [
+            "any_item"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "vane",
+                "text": "Éloigne tes babioles vertes de mon manteau en soie ! Dégaine le fer ou déguerpis !"
+              }
+            }
+          ]
+        },
+        {
+          "actions": [
+            {
+              "startDialogue": "vane"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dredger_hull",
+      "name": "Coque du S.S. Léviathan",
+      "box": [
+        256,
+        4,
+        166,
+        72
+      ],
+      "walkTo": [
+        316,
+        158
+      ],
+      "defaultVerb": "look_at",
+      "faceDir": 1,
+      "interactions": [
+        {
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Un monstre de fer riveté qui crache une fumée noire sur les récifs. Ses machines sont directement arrimées au Cœur-des-Marées !"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "backgroundColor": [
+    16,
+    20,
+    46
+  ]
+}

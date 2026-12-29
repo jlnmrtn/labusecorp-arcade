@@ -1,0 +1,92 @@
+{
+  "id": "starter_template",
+  "windowTitle": "Lantern Isle  -  Modular Adventure Template",
+  "playerActor": "hero",
+  "startScene": "harbor_dock",
+  "startSpawn": [120, 144],
+  "startFacingLeft": false,
+  "titleMusic": "title",
+  "victoryMusic": "victory",
+  "actorsFile": "actors.json",
+  "itemsFile": "items.json",
+  "tilesetsFile": "tilesets.json",
+  "scenes": [
+    "scenes/harbor_dock.json",
+    "scenes/lighthouse_interior.json"
+  ],
+  "dialogues": [
+    "dialogues/keeper.json"
+  ],
+  "titleScreen": {
+    "background": "",
+    "eyebrow": "MODULAR TEMPLATE GAME",
+    "title": "LANTERN ISLE",
+    "subtitle": "CUSTOM TILES, SCENES, OBJECTS & DIALOGUE",
+    "tagline": "CLONE games/starter_template TO BUILD YOUR OWN GAME",
+    "prompt": "PRESS [A] OR CLICK TO PLAY",
+    "controlsHint": "SWITCH: L-STICK + A/B/X/Y + TOUCH  |  MAC: MOUSE + F2 CRT + M MUTE",
+    "onStartActions": [
+      {
+        "say": {
+          "speaker": "hero",
+          "text": "The Lantern Isle lighthouse has gone dark! Let's talk to the keeper and find a way to relight it."
+        }
+      }
+    ]
+  },
+  "endingScreen": {
+    "background": "",
+    "leftPortrait": "hero",
+    "rightPortrait": "keeper",
+    "centerSymbol": "*",
+    "title": "BEACON LIT!",
+    "body": "The golden beam sweeps across the tile-built bay! You just completed the modular starter template — customize games/starter_template/ to craft your own adventure.",
+    "prompt": "PRESS [A] OR CLICK FOR TITLE"
+  },
+  "ui": {
+    "verbs": {
+      "walk_to": "Walk to",
+      "give": "Give",
+      "open": "Open",
+      "close": "Close",
+      "pick_up": "Pick up",
+      "look_at": "Look at",
+      "talk_to": "Talk to",
+      "use": "Use",
+      "push": "Push",
+      "pull": "Pull"
+    },
+    "prepGive": " to ",
+    "prepUse": " with ",
+    "progressLabel": "GOALS",
+    "progressTotal": 2,
+    "progressFlags": ["found_key", "beacon_lit"],
+    "hintButtonLabel": "HINT",
+    "hintHoverText": "Ask for a hint",
+    "dialoguePrompt": "Choose a reply (D-Pad / Click / 1-4)",
+    "pauseTitle": "PAUSED - LANTERN ISLE",
+    "pauseResume": "RESUME",
+    "pauseQuit": "QUIT"
+  },
+  "defaults": {
+    "defaultAction": "Nothing happens.",
+    "defaultCombine": "Those items don't combine.",
+    "defaultExitItem": "I can just walk through there.",
+    "defaultExitClose": "No need to shut it.",
+    "defaultExitPickup": "A bit too heavy for my pockets.",
+    "defaultExitTalk": "It doesn't answer back.",
+    "defaultHint": "Search the dock crate for a key, chat with the Keeper, then step inside the lighthouse."
+  },
+  "hints": [
+    {
+      "when": [{ "notHasItem": "brass_key" }],
+      "speaker": "hero",
+      "text": "Hint: Check the wooden crate on the dock — something shiny is tucked inside!"
+    },
+    {
+      "when": [{ "notFlag": "beacon_lit" }],
+      "speaker": "hero",
+      "text": "Hint: Enter the lighthouse door on the right and use the Brass Key on the Beacon Console!"
+    }
+  ]
+}

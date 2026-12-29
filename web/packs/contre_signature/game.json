@@ -1,0 +1,251 @@
+{
+  "id": "contre_signature",
+  "windowTitle": "Contre Signature  -  Néo-Verveine (Secteur 9)",
+  "playerActor": "artie",
+  "startScene": "raindrop_alley",
+  "startSpawn": [
+    204,
+    154
+  ],
+  "startFacingLeft": false,
+  "titleMusic": "noir_title",
+  "victoryMusic": "noir_victory",
+  "actorsFile": "actors.json",
+  "itemsFile": "items.json",
+  "tilesetsFile": "tilesets.json",
+  "scenes": [
+    "scenes/raindrop_alley.json",
+    "scenes/spire_lobby.json",
+    "scenes/noodle_bar.json",
+    "scenes/pawn_shop.json",
+    "scenes/subway_concourse.json",
+    "scenes/omnipost_depot.json",
+    "scenes/server_basement.json",
+    "scenes/penthouse_foyer.json",
+    "scenes/rooftop_clocktower.json"
+  ],
+  "dialogues": [
+    "dialogues/dlg_marv.json",
+    "dialogues/dlg_mako.json",
+    "dialogues/dlg_grigori.json",
+    "dialogues/dlg_trixie.json",
+    "dialogues/dlg_brenda.json",
+    "dialogues/dlg_crumb.json",
+    "dialogues/dlg_vexia.json"
+  ],
+  "titleScreen": {
+    "background": "bg_cs_title.vimg",
+    "eyebrow": "SECTEUR 9 - NÉO-VERVEINE",
+    "title": "CONTRE SIGNATURE",
+    "subtitle": "UNE COMÉDIE CYBERPUNK-NOIRE & BUREAUCRATIQUE",
+    "tagline": "9 LIEUX - 14 MINUTES VOLÉES - UN COLIS QUI RONRONNE",
+    "prompt": "APPUYEZ SUR [A] OU CLIQUEZ POUR JOUER",
+    "controlsHint": "SWITCH: L-STICK + A/B/X/Y + TOUCH  |  MAC: MOUSE + F2 CRT + M MUTE",
+    "onStartActions": [
+      {
+        "addItem": "parcel_zero"
+      },
+      {
+        "addItem": "clipboard"
+      },
+      {
+        "addItem": "expired_badge"
+      },
+      {
+        "say": {
+          "speaker": "artie",
+          "text": "01h15 sur Ruelle Pluie-Fine. Dix mètres de la Flèche de Verre. Un dernier colis sur mon bordereau, et je rentre oublier que mon patron est un algorithme."
+        }
+      },
+      {
+        "say": {
+          "speaker": "artie",
+          "text": "OmniPoste vient de me prévenir : sans la signature physique à l'encre de la Baronne Vexia avant 06h00, ma retraite est convertie en bons d'achat de NutriPâte Saveur Neutre."
+        }
+      },
+      {
+        "say": {
+          "speaker": "artie",
+          "text": "Et cette boîte sous mon manteau ronronne en si bémol. Entrons, récupérons ce paraphe, et ne posons aucune question."
+        }
+      }
+    ]
+  },
+  "endingScreen": {
+    "background": "bg_cs_title.vimg",
+    "leftPortrait": "artie",
+    "rightPortrait": "vexia",
+    "centerSymbol": "*",
+    "title": "CONTRAT REMPLI !",
+    "body": "Le Balancier de 1924 rétablit l'heure juste sur Néo-Verveine ! L'arnaque de Vane s'effondre, la retraite d'Artie est sauvée — et avec 4,50 crédits de pourboire, cap vers une aube ponctuelle !",
+    "prompt": "APPUYEZ SUR [A] OU CLIQUEZ POUR LE TITRE"
+  },
+  "ui": {
+    "verbs": {
+      "walk_to": "Aller à",
+      "give": "Donner",
+      "open": "Ouvrir",
+      "close": "Fermer",
+      "pick_up": "Prendre",
+      "look_at": "Regarder",
+      "talk_to": "Parler à",
+      "use": "Utiliser",
+      "push": "Pousser",
+      "pull": "Tirer"
+    },
+    "prepGive": " à ",
+    "prepUse": " avec ",
+    "progressLabel": "ÉTAPES",
+    "progressTotal": 6,
+    "progressFlags": [
+      "fixed_kettle",
+      "got_valid_badge",
+      "elevator_powered",
+      "won_duel",
+      "got_signature",
+      "restored_city_time"
+    ],
+    "hintButtonLabel": "AIDE",
+    "hintHoverText": "Demander un indice pragmatique à Artie",
+    "dialoguePrompt": "Choisissez votre réplique (Croix / Clic / 1-4)",
+    "duelPromptChoose": "DUEL JURIDIQUE ! Choisissez votre meilleure répartie !",
+    "duelPromptWait": "Objection ! Les articles de loi s'entrechoquent !",
+    "duelContinuePrompt": "Cliquez / Appuyez sur [A] ou Espace pour continuer...",
+    "duelHeader": "DUEL JURIDIQUE : CLAUSE & EFFET",
+    "pauseTitle": "PAUSE - CONTRE SIGNATURE",
+    "pauseResume": "REPRENDRE",
+    "pauseQuit": "QUITTER"
+  },
+  "defaults": {
+    "defaultAction": "Belle initiative. Tragiquement, il ne se passe rien.",
+    "defaultCombine": "J'ai déjà tenté des bricolages douteux sur mon scooter, mais ces deux-là ne vont pas ensemble.",
+    "defaultExitItem": "Pas besoin d'équiper mon inventaire sur l'encadrement, je peux juste passer par là.",
+    "defaultExitClose": "Laissons-la ouverte : j'ai déjà assez d'obstacles administratifs cette nuit.",
+    "defaultExitPickup": "Mon contrat OmniPoste m'interdit formellement d'empocher les murs porteurs.",
+    "defaultExitTalk": "J'ai déjà essayé de négocier avec une porte. Elle était mieux syndiquée que moi.",
+    "defaultHint": "Explore tout le Secteur 9, inspecte chaque objet et parle à tous les habitants !"
+  },
+  "hints": [
+    {
+      "when": [
+        {
+          "notFlag": "looted_scooter"
+        }
+      ],
+      "text": "Commence par inspecter et fouiller ton Scooter OmniPoste sur Ruelle Pluie-Fine : il cache un PV à l'horodatage impossible et ta clé à molette !"
+    },
+    {
+      "when": [
+        {
+          "notFlag": "grigori_inspected_parcel"
+        }
+      ],
+      "text": "Passe par le Bar à Ramen à gauche de la ruelle, puis entre dans Tic-Tac Brocante au fond et montre le Colis Zéro au Vieux Grigori !"
+    },
+    {
+      "when": [
+        {
+          "notFlag": "fixed_kettle"
+        }
+      ],
+      "text": "Utilise la Toile Faraday de Grigori sur la Marmite Connectée de Chef Mako pour récupérer son Ticket #0042 et le Bouillon Piment-Fantôme !"
+    },
+    {
+      "when": [
+        {
+          "notFlag": "got_valid_badge"
+        }
+      ],
+      "text": "Descends dans le Hall du Métro puis prends le tunnel est vers le Dépôt OmniPoste : donne le Ticket #0042 et ton PV Impossible à Superviseuse Brenda !"
+    },
+    {
+      "when": [
+        {
+          "notFlag": "badge_verified"
+        }
+      ],
+      "text": "Présente ton Badge Validé à M.A.R.V.-9 dans le Hall de la Flèche de Verre pour accéder à l'ascenseur VIP."
+    },
+    {
+      "when": [
+        {
+          "notFlag": "opened_locker"
+        }
+      ],
+      "text": "Dans le Hall du Métro, verse le Bouillon Piment-Fantôme de Chef Mako sur le Casier #19 gelé — et n'oublie pas les Gants Isolants sur le chariot et le Jeton dans la borne !"
+    },
+    {
+      "when": [
+        {
+          "notFlag": "learned_charter_trixie"
+        }
+      ],
+      "text": "Rends le Dossier Vane à Trixie dans le Hall du Métro : elle t'apprendra la faille de la Charte Municipale et le secret d'A.U.R.A. !"
+    },
+    {
+      "when": [
+        {
+          "notFlag": "elevator_powered"
+        }
+      ],
+      "text": "Combine ta Clé à Molette avec les Gants Isolants du métro, descends par la Trappe B2 du hall avec le Pass Maintenance, et arrache la Pince d'Écoute du disjoncteur !"
+    },
+    {
+      "when": [
+        {
+          "notFlag": "won_duel"
+        }
+      ],
+      "text": "Prends l'Ascenseur VIP jusqu'au Penthouse 99 et affronte Maître Viktor Crumb au Duel Juridique ! (Lis aussi le Classeur RH de Brenda si tu veux toutes les failles.)"
+    },
+    {
+      "when": [
+        {
+          "notFlag": "got_music_box"
+        }
+      ],
+      "text": "Montre la Pince d'Écoute de Crumb au Vieux Grigori dans sa brocante pour emprunter sa Boîte à Musique 432 Hz !"
+    },
+    {
+      "when": [
+        {
+          "notFlag": "bought_zen_mist"
+        }
+      ],
+      "text": "Utilise le Jeton de Métro (trouvé dans la borne du métro) sur le Distributeur NutriPâte dans Ruelle Pluie-Fine pour obtenir la Brume Camomille bio !"
+    },
+    {
+      "when": [
+        {
+          "notFlag": "freed_vexia"
+        }
+      ],
+      "text": "Combine la Boîte à Musique 432 Hz avec la Brume Camomille pour créer le Kit Spa de Fortune, puis utilise-le sur le Capteur Bio A.U.R.A. au Penthouse 99 !"
+    },
+    {
+      "when": [
+        {
+          "notFlag": "got_signature"
+        }
+      ],
+      "text": "Remets le Colis Zéro à la Baronne Vexia libérée pour décrocher sa signature à l'encre et récupérer le Balancier Maître de 1924 !"
+    },
+    {
+      "when": [
+        {
+          "notFlag": "removed_overclock_chip"
+        }
+      ],
+      "text": "Ouvre la Porte Blindée du Toit avec le Badge du Toit, puis utilise ta Clé Isolée sur le Chronomètre Civique pour arracher la puce truquée du Maire !"
+    },
+    {
+      "when": [
+        {
+          "notFlag": "restored_city_time"
+        }
+      ],
+      "text": "Insère le Balancier Maître de 1924 dans la Console du Chronomètre Civique sur le toit pour rétablir l'heure juste sur Néo-Verveine !"
+    }
+  ],
+  "duelFile": "duel.json"
+}

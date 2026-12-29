@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://velvet-engine.local/schemas/common.schema.json",
+  "title": "Common Engine Primitives (Conditions, Actions, Enums)",
+  "$defs": {
+    "verb": {
+      "type": "string",
+      "enum": ["walk_to", "give", "open", "close", "pick_up", "look_at", "talk_to", "use", "push", "pull"]
+    },
+    "music": {
+      "type": "string",
+      "enum": [
+        "title", "overlook", "tavern", "voodoo", "pier", "duel", "victory",
+        "noir_title", "noir_alley", "noir_lounge", "noir_bureau", "noir_cyber", "noir_duel", "noir_victory"
+      ]
+    },
+    "sfx": {
+      "type": "string",
+      "enum": ["hover", "click", "step", "pickup", "talk", "potion", "door", "sword_clash", "sword_win", "sword_lose", "fanfare", "rimshot", "splash"]
+    },
+    "rgb": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 0, "maximum": 255 },
+      "minItems": 3,
+      "maxItems": 4
+    },
+    "point": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "rect": {
+      "type": "array",
+      "description": "[x, y, width, height] in virtual 426x174 scene coordinates",
+      "items": { "type": "integer" },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "condition": {
+      "type": "object",
+      "description": "Single boolean predicate evaluated against runtime flags, inventory, counters, or screen mode.",
+      "properties": {
+        "flag": { "type": "string" },
+        "notFlag": { "type": "string" },
+        "hasItem": { "type": "string" },
+        "notHasItem": { "type": "string" },
+        "hasAllItems": { "type": "array", "items": { "type": "string" } },
+        "hasAnyItem": { "type": "array", "items": { "type": "string" } },
+        "counterMod": {
+          "type": "object",
+          "required": ["name", "mod", "eq"],
+          "properties": {
+            "name": { "type": "string" },
+            "mod": { "type": "integer", "minimum": 1 },
+            "eq": { "type": "integer" }
+          }
+        },
+        "counterEq": {
+          "type": "object",
+          "required": ["name", "value"],
+          "properties": { "name": { "type": "string" }, "value": { "type": "integer" } }
+        },
+        "counterGte": {
+          "type": "object",
+          "required": ["name", "value"],
+          "properties": { "name": { "type": "string" }, "value": { "type": "integer" } }
+        },
+        "counterLte": {
+          "type": "object",
+          "required": ["name", "value"],
+          "properties": { "name": { "type": "string" }, "value": { "type": "integer" } }
+        },
+        "inMode": { "type": "string", "enum": ["title", "playing", "dialogue", "duel", "pause", "ending"] },
+        "notInMode": { "type": "string", "enum": ["title", "playing", "dialogue", "duel", "pause", "ending"] }
+      },
+      "additionalProperties": false
+    },
+    "action": {
+      "type": "object",
+      "description": "Single imperative script action executed sequentially.",
+      "properties": {
+        "say": {
+          "oneOf": [
+            { "type": "string" },
+            {
+              "type": "object",
+              "required": ["text"],
+              "properties": {
+                "speaker": { "type": "string" },
+                "text": { "type": "string" },
+                "x": { "type": "number" },
+                "y": { "type": "number" },
+                "duration": { "type": "number" }
+              }
+            }
+          ]
+        },
+        "sayMissingItems": {
+          "type": "object",
+          "required": ["prefix", "items"],
+          "properties": {
+            "speaker": { "type": "string" },
+            "prefix": { "type": "string" },
+            "suffix": { "type": "string" },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["id", "label"],
+                "properties": { "id": { "type": "string" }, "label": { "type": "string" } }
+              }
+            }
+          }
+        },
+        "addItem": { "type": "string" },
+        "removeItem": { "type": "string" },
+        "setFlag": {
+          "oneOf": [
+            { "type": "string" },
+            {
+              "type": "object",
+              "required": ["name"],
+              "properties": { "name": { "type": "string" }, "value": { "type": "boolean" } }
+            }
+          ]
+        },
+        "incCounter": { "type": "string" },
+        "playSfx": { "$ref": "#/$defs/sfx" },
+        "setMusic": { "$ref": "#/$defs/music" },
+        "enterScene": {
+          "type": "object",
+          "required": ["scene"],
+          "properties": {
+            "scene": { "type": "string" },
+            "spawn": { "$ref": "#/$defs/point" },
+            "facingLeft": { "type": "boolean" }
+          }
+        },
+        "startDialogue": { "type": "string" },
+        "openDialogueNode": {
+          "type": "object",
+          "required": ["dialogue", "node"],
+          "properties": { "dialogue": { "type": "string" }, "node": { "type": "string" } }
+        },
+        "startDuel": { "type": "boolean" },
+        "triggerEnding": { "type": "boolean" },
+        "triggerHotspot": {
+          "type": "object",
+          "required": ["hotspot"],
+          "properties": {
+            "hotspot": { "type": "string" },
+            "verb": { "$ref": "#/$defs/verb" },
+            "item": { "type": "string" }
+          }
+        },
+        "if": {
+          "type": "object",
+          "required": ["when", "then"],
+          "properties": {
+            "when": { "type": "array", "items": { "$ref": "#/$defs/condition" } },
+            "then": { "type": "array", "items": { "$ref": "#/$defs/action" } },
+            "else": { "type": "array", "items": { "$ref": "#/$defs/action" } }
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

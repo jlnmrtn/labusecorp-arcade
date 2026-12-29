@@ -1,0 +1,306 @@
+{
+  "actors": [
+    {
+      "id": "artie",
+      "name": "ARTIE PLUME",
+      "sprite": "spr_artie.vimg",
+      "frameW": 108,
+      "frameH": 168,
+      "displayW": 38,
+      "displayH": 58,
+      "portrait": "port_artie.vimg",
+      "speechColor": [
+        244,
+        248,
+        255
+      ],
+      "borderColor": [
+        96,
+        224,
+        248
+      ],
+      "portraitRight": false,
+      "idleFrame": 0,
+      "idleAltFrame": 1,
+      "idleCyclePeriod": 4.8,
+      "idleAltThreshold": 4.0,
+      "talkFrame": 10,
+      "walkFrames": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "duelFrame": 11,
+      "speechOffsetY": -74
+    },
+    {
+      "id": "marv",
+      "name": "M.A.R.V.-9",
+      "sprite": "spr_marv.vimg",
+      "frameW": 96,
+      "frameH": 168,
+      "displayW": 34,
+      "displayH": 58,
+      "portrait": "port_marv.vimg",
+      "speechColor": [
+        154,
+        242,
+        255
+      ],
+      "borderColor": [
+        74,
+        204,
+        236
+      ],
+      "portraitRight": true,
+      "idleFrame": 0,
+      "idleAltFrame": 1,
+      "idleCyclePeriod": 5.0,
+      "idleAltThreshold": 4.2,
+      "talkFrame": 2,
+      "speechPos": [
+        296,
+        52
+      ]
+    },
+    {
+      "id": "mako",
+      "name": "CHEF MAKO",
+      "sprite": "spr_mako.vimg",
+      "frameW": 96,
+      "frameH": 168,
+      "displayW": 34,
+      "displayH": 58,
+      "portrait": "port_mako.vimg",
+      "speechColor": [
+        255,
+        212,
+        134
+      ],
+      "borderColor": [
+        248,
+        128,
+        72
+      ],
+      "portraitRight": true,
+      "idleFrame": 0,
+      "idleAltFrame": 1,
+      "idleCyclePeriod": 5.0,
+      "idleAltThreshold": 4.2,
+      "talkFrame": 2,
+      "speechPos": [
+        266,
+        52
+      ]
+    },
+    {
+      "id": "grigori",
+      "name": "VIEUX GRIGORI",
+      "sprite": "spr_grigori.vimg",
+      "frameW": 96,
+      "frameH": 168,
+      "displayW": 34,
+      "displayH": 58,
+      "portrait": "port_grigori.vimg",
+      "speechColor": [
+        255,
+        232,
+        168
+      ],
+      "borderColor": [
+        224,
+        174,
+        82
+      ],
+      "portraitRight": true,
+      "idleFrame": 0,
+      "idleAltFrame": 1,
+      "idleCyclePeriod": 5.2,
+      "idleAltThreshold": 4.2,
+      "talkFrame": 2,
+      "speechPos": [
+        262,
+        52
+      ]
+    },
+    {
+      "id": "trixie",
+      "name": "TRIXIE",
+      "sprite": "spr_trixie.vimg",
+      "frameW": 96,
+      "frameH": 168,
+      "displayW": 34,
+      "displayH": 58,
+      "portrait": "port_trixie.vimg",
+      "speechColor": [
+        255,
+        152,
+        224
+      ],
+      "borderColor": [
+        238,
+        86,
+        198
+      ],
+      "portraitRight": true,
+      "idleFrame": 0,
+      "idleAltFrame": 1,
+      "idleCyclePeriod": 4.0,
+      "idleAltThreshold": 3.2,
+      "talkFrame": 2,
+      "speechPos": [
+        146,
+        52
+      ]
+    },
+    {
+      "id": "brenda",
+      "name": "BRENDA (RH)",
+      "sprite": "spr_brenda.vimg",
+      "frameW": 96,
+      "frameH": 168,
+      "displayW": 34,
+      "displayH": 58,
+      "portrait": "port_brenda.vimg",
+      "speechColor": [
+        204,
+        246,
+        212
+      ],
+      "borderColor": [
+        132,
+        212,
+        156
+      ],
+      "portraitRight": true,
+      "idleFrame": 0,
+      "idleAltFrame": 1,
+      "idleCyclePeriod": 5.6,
+      "idleAltThreshold": 4.6,
+      "talkFrame": 2,
+      "speechPos": [
+        216,
+        62
+      ]
+    },
+    {
+      "id": "crumb",
+      "name": "ME V. CRUMB",
+      "sprite": "spr_crumb.vimg",
+      "frameW": 96,
+      "frameH": 168,
+      "displayW": 34,
+      "displayH": 58,
+      "portrait": "port_crumb.vimg",
+      "speechColor": [
+        255,
+        206,
+        118
+      ],
+      "borderColor": [
+        228,
+        134,
+        255
+      ],
+      "portraitRight": true,
+      "idleFrame": 0,
+      "idleAltFrame": 0,
+      "talkFrame": 1,
+      "duelFrame": 2,
+      "duelAttackFrame": 2,
+      "duelHitFrame": 3,
+      "speechPos": [
+        208,
+        72
+      ]
+    },
+    {
+      "id": "vexia",
+      "name": "BARONNE VEXIA",
+      "sprite": "spr_vexia.vimg",
+      "frameW": 96,
+      "frameH": 168,
+      "displayW": 34,
+      "displayH": 58,
+      "portrait": "port_vexia.vimg",
+      "speechColor": [
+        168,
+        255,
+        208
+      ],
+      "borderColor": [
+        82,
+        234,
+        156
+      ],
+      "portraitRight": true,
+      "idleFrame": 0,
+      "idleAltFrame": 1,
+      "idleCyclePeriod": 4.8,
+      "idleAltThreshold": 3.8,
+      "talkFrame": 2,
+      "speechPos": [
+        212,
+        50
+      ]
+    },
+    {
+      "id": "roucoul",
+      "name": "ROUCOUL",
+      "sprite": "spr_roucoul.vimg",
+      "frameW": 60,
+      "frameH": 72,
+      "displayW": 14,
+      "displayH": 17,
+      "portrait": "",
+      "speechColor": [
+        164,
+        232,
+        255
+      ],
+      "borderColor": [
+        255,
+        86,
+        98
+      ],
+      "portraitRight": false,
+      "idleFrame": 0,
+      "idleAltFrame": 1,
+      "idleCyclePeriod": 2.8,
+      "idleAltThreshold": 2.3,
+      "talkFrame": 1,
+      "speechPos": [
+        202,
+        46
+      ]
+    },
+    {
+      "id": "aura",
+      "name": "A.U.R.A.",
+      "sprite": "",
+      "frameW": 16,
+      "frameH": 16,
+      "portrait": "",
+      "speechColor": [
+        255,
+        198,
+        242
+      ],
+      "borderColor": [
+        244,
+        128,
+        224
+      ],
+      "portraitRight": true,
+      "speechPos": [
+        213,
+        44
+      ]
+    }
+  ]
+}

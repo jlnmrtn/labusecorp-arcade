@@ -1,0 +1,480 @@
+{
+  "id": "kelp_sanctuary",
+  "title": "Sanctuaire de la Marée d'Émeraude",
+  "music": "voodoo",
+  "background": "bg_gt_sanctuary.vimg",
+  "walkBounds": {
+    "minX": 32,
+    "maxX": 404,
+    "minY": 142,
+    "maxY": 171
+  },
+  "scaleTop": 1.24,
+  "scaleBottom": 1.44,
+  "walkPoly": [
+    [
+      32,
+      154
+    ],
+    [
+      96,
+      144
+    ],
+    [
+      98,
+      164
+    ],
+    [
+      184,
+      164
+    ],
+    [
+      188,
+      142
+    ],
+    [
+      250,
+      144
+    ],
+    [
+      344,
+      150
+    ],
+    [
+      404,
+      150
+    ],
+    [
+      404,
+      171
+    ],
+    [
+      32,
+      171
+    ]
+  ],
+  "navWaypoints": [
+    [
+      74,
+      168
+    ],
+    [
+      144,
+      168
+    ],
+    [
+      216,
+      156
+    ],
+    [
+      344,
+      158
+    ]
+  ],
+  "waterRects": [
+    [
+      228,
+      92,
+      110,
+      14
+    ]
+  ],
+  "lights": [
+    {
+      "x": 168,
+      "y": 38,
+      "radius": 44,
+      "color": [
+        255,
+        204,
+        118
+      ],
+      "flickerAmp": 0.14,
+      "phase": 0.3
+    },
+    {
+      "x": 144,
+      "y": 124,
+      "radius": 58,
+      "color": [
+        96,
+        255,
+        214
+      ],
+      "flickerAmp": 0.2,
+      "phase": 1.1
+    },
+    {
+      "x": 382,
+      "y": 46,
+      "radius": 44,
+      "color": [
+        255,
+        202,
+        112
+      ],
+      "flickerAmp": 0.14,
+      "phase": 2.4
+    }
+  ],
+  "particles": {
+    "count": 20,
+    "rise": true,
+    "colors": [
+      [
+        96,
+        255,
+        192
+      ],
+      [
+        174,
+        255,
+        232
+      ]
+    ]
+  },
+  "actors": [
+    {
+      "actor": "nyx",
+      "x": 278,
+      "y": 154,
+      "flipH": true,
+      "shadow": true
+    }
+  ],
+  "props": [
+    {
+      "type": "sparkle_ring",
+      "center": [
+        144,
+        124
+      ],
+      "radiusX": 24,
+      "radiusY": 8,
+      "count": 6,
+      "speed": 2.6,
+      "color": [
+        108,
+        255,
+        206,
+        215
+      ]
+    },
+    {
+      "type": "sparkle_ring",
+      "center": [
+        306,
+        74
+      ],
+      "radiusX": 14,
+      "radiusY": 10,
+      "count": 4,
+      "speed": 2.2,
+      "color": [
+        116,
+        240,
+        255,
+        180
+      ]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "to_overlook_s",
+      "name": "Sentier vers le Belvédère",
+      "box": [
+        366,
+        110,
+        60,
+        62
+      ],
+      "walkTo": [
+        388,
+        160
+      ],
+      "defaultVerb": "walk_to",
+      "isExit": true,
+      "faceDir": 1,
+      "exit": {
+        "targetScene": "harbor_overlook",
+        "spawn": [
+          38,
+          152
+        ],
+        "facingLeft": false,
+        "lookText": "Le sentier moussu qui remonte vers le Belvédère de Cendre."
+      }
+    },
+    {
+      "id": "to_catacombs",
+      "name": "Arche des Catacombes de Corail",
+      "box": [
+        258,
+        42,
+        92,
+        56
+      ],
+      "walkTo": [
+        318,
+        158
+      ],
+      "defaultVerb": "walk_to",
+      "isExit": true,
+      "faceDir": 0,
+      "exit": {
+        "targetScene": "coral_catacombs",
+        "spawn": [
+          68,
+          162
+        ],
+        "facingLeft": false,
+        "lookText": "Un passage marin scintillant sous la grotte qui mène aux Catacombes de Corail Chantant."
+      }
+    },
+    {
+      "id": "tide_cauldron",
+      "name": "Chaudron Vivant des Marées",
+      "box": [
+        102,
+        114,
+        82,
+        52
+      ],
+      "walkTo": [
+        200,
+        156
+      ],
+      "defaultVerb": "use",
+      "faceDir": -1,
+      "interactions": [
+        {
+          "when": [
+            {
+              "flag": "brewed_serum"
+            }
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Le Chaudron des Marées vibre d'une douce lueur turquoise. Mon flacon de Sérum d'Algues Vivantes est déjà prêt !"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use",
+            "open"
+          ],
+          "items": [
+            "sun_kelp",
+            "spiced_grog"
+          ],
+          "when": [
+            {
+              "hasAllItems": [
+                "sun_kelp",
+                "spiced_grog"
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "removeItem": "sun_kelp"
+            },
+            {
+              "removeItem": "spiced_grog"
+            },
+            {
+              "addItem": "copper_canteen"
+            },
+            {
+              "setFlag": "brewed_serum"
+            },
+            {
+              "addItem": "living_serum"
+            },
+            {
+              "playSfx": "potion"
+            },
+            {
+              "say": {
+                "speaker": "nyx",
+                "text": "Oui ! L'Algue-Soleil s'épanouit dans les épices solaires ! Voici le Sérum d'Algues Vivantes !"
+              }
+            },
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "De la magie verte en flacon — et je récupère ma Gourde en Cuivre vide ! Prêt à soigner le Cœur-des-Marées."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use"
+          ],
+          "when": [
+            {
+              "hasAllItems": [
+                "sun_kelp",
+                "spiced_grog"
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "triggerHotspot": {
+                "hotspot": "tide_cauldron",
+                "verb": "use",
+                "item": "sun_kelp"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use",
+            "open"
+          ],
+          "actions": [
+            {
+              "sayMissingItems": {
+                "speaker": "nyx",
+                "prefix": "Pour préparer le Sérum d'Algues Vivantes, mon chaudron attend encore : ",
+                "suffix": ".",
+                "items": [
+                  {
+                    "id": "sun_kelp",
+                    "label": "l'Algue-Soleil Brillante"
+                  },
+                  {
+                    "id": "spiced_grog",
+                    "label": "du Grog Épicé Solaire"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Un ancien bassin de corail sculpté rempli d'eau lumineuse. Oracla Nyx y cultive des algues mangeuses de pétrole."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nyx_npc",
+      "name": "Oracla Nyx",
+      "box": [
+        256,
+        86,
+        42,
+        70
+      ],
+      "walkTo": [
+        232,
+        156
+      ],
+      "defaultVerb": "talk_to",
+      "isNpc": true,
+      "faceDir": 1,
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Oracla Nyx, gardienne du dernier sanctuaire corallien d'Aurélia. Mi-botaniste, mi-mystique des mers, cent pour cent géniale."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "give",
+            "use"
+          ],
+          "items": [
+            "sun_kelp",
+            "spiced_grog"
+          ],
+          "when": [
+            {
+              "notFlag": "brewed_serum"
+            },
+            {
+              "hasAllItems": [
+                "sun_kelp",
+                "spiced_grog"
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "triggerHotspot": {
+                "hotspot": "tide_cauldron",
+                "verb": "use",
+                "item": "sun_kelp"
+              }
+            }
+          ]
+        },
+        {
+          "actions": [
+            {
+              "startDialogue": "nyx"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reef_mural",
+      "name": "Fresque du Cœur-des-Marées",
+      "box": [
+        18,
+        54,
+        94,
+        72
+      ],
+      "walkTo": [
+        74,
+        160
+      ],
+      "defaultVerb": "look_at",
+      "faceDir": -1,
+      "interactions": [
+        {
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Gravé dans le corail ancien : « Quand chante la mangrove dans les Catacombes, s'ouvre la Clé du Galion Solaire et brille à nouveau le Phare des îles. »"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "backgroundColor": [
+    16,
+    20,
+    46
+  ]
+}

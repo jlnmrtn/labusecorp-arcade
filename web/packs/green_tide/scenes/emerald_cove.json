@@ -1,0 +1,237 @@
+{
+  "id": "emerald_cove",
+  "title": "Crique de la Voile Verte",
+  "music": "pier",
+  "background": "bg_gt_cove.vimg",
+  "walkBounds": {
+    "minX": 54,
+    "maxX": 404,
+    "minY": 134,
+    "maxY": 171
+  },
+  "scaleTop": 1.12,
+  "scaleBottom": 1.38,
+  "walkPoly": [
+    [
+      54,
+      158
+    ],
+    [
+      134,
+      146
+    ],
+    [
+      178,
+      158
+    ],
+    [
+      218,
+      162
+    ],
+    [
+      246,
+      152
+    ],
+    [
+      344,
+      136
+    ],
+    [
+      404,
+      134
+    ],
+    [
+      404,
+      171
+    ],
+    [
+      54,
+      171
+    ]
+  ],
+  "navWaypoints": [
+    [
+      108,
+      162
+    ],
+    [
+      220,
+      164
+    ],
+    [
+      320,
+      152
+    ]
+  ],
+  "waterRects": [
+    [
+      178,
+      88,
+      46,
+      42
+    ]
+  ],
+  "lights": [
+    {
+      "x": 114,
+      "y": 100,
+      "radius": 46,
+      "color": [
+        255,
+        204,
+        112
+      ],
+      "flickerAmp": 0.14,
+      "phase": 0.5
+    },
+    {
+      "x": 240,
+      "y": 108,
+      "radius": 44,
+      "color": [
+        255,
+        214,
+        126
+      ],
+      "flickerAmp": 0.16,
+      "phase": 1.8
+    }
+  ],
+  "particles": {
+    "count": 16,
+    "rise": true,
+    "colors": [
+      [
+        112,
+        255,
+        214
+      ],
+      [
+        255,
+        224,
+        138
+      ]
+    ]
+  },
+  "props": [
+    {
+      "type": "sparkle_ring",
+      "center": [
+        298,
+        112
+      ],
+      "radiusX": 18,
+      "radiusY": 8,
+      "count": 5,
+      "speed": 2.4,
+      "color": [
+        108,
+        255,
+        208,
+        185
+      ]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "to_overlook_cove",
+      "name": "Escalier vers le Belvédère",
+      "box": [
+        10,
+        42,
+        86,
+        118
+      ],
+      "walkTo": [
+        74,
+        162
+      ],
+      "defaultVerb": "walk_to",
+      "isExit": true,
+      "faceDir": -1,
+      "exit": {
+        "targetScene": "harbor_overlook",
+        "spawn": [
+          64,
+          162
+        ],
+        "facingLeft": false,
+        "lookText": "Les marches en pierre qui remontent vers le Belvédère de Cendre."
+      }
+    },
+    {
+      "id": "emerald_sloop",
+      "name": "L'Émeraude (Naviguer sur l'Archipel)",
+      "box": [
+        224,
+        16,
+        168,
+        124
+      ],
+      "walkTo": [
+        298,
+        150
+      ],
+      "defaultVerb": "use",
+      "faceDir": 1,
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Mon fier sloop L'Émeraude ! Voiles tissées de lin vert, zéro charbon, et plus vif qu'un poisson volant. Prêt à explorer tout l'archipel !"
+              }
+            }
+          ]
+        },
+        {
+          "actions": [
+            {
+              "startDialogue": "sailing_map"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cove_lantern",
+      "name": "Lanterne de la Crique",
+      "box": [
+        92,
+        74,
+        34,
+        72
+      ],
+      "walkTo": [
+        120,
+        158
+      ],
+      "defaultVerb": "look_at",
+      "faceDir": -1,
+      "interactions": [
+        {
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Une lanterne à huile d'algue qui guide les bateaux vers la crique secrète. Douce, chaude, et sans suie !"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "backgroundColor": [
+    16,
+    20,
+    46
+  ]
+}

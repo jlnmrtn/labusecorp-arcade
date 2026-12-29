@@ -1,0 +1,125 @@
+{
+  "id": "dlg_vexia",
+  "speaker": "vexia",
+  "rootNode": "root",
+  "onStart": [
+    {
+      "when": [
+        {
+          "flag": "got_signature"
+        }
+      ],
+      "actions": [
+        {
+          "say": {
+            "speaker": "vexia",
+            "text": "Votre retraite est sauvée et le Balancier de 1924 est prêt ! Utilisons le Badge du Toit sur la porte blindée à droite !"
+          }
+        }
+      ],
+      "openNode": "root"
+    },
+    {
+      "actions": [
+        {
+          "say": {
+            "speaker": "vexia",
+            "text": "Arthur Plume ! Vous avez terrassé Viktor Crumb ET piégé ma domotique ! Passez-moi le Colis Zéro et ce bordereau avant qu'OmniPoste ne ruine votre retraite !"
+          }
+        }
+      ],
+      "openNode": "root"
+    }
+  ],
+  "nodes": {
+    "root": {
+      "choices": [
+        {
+          "label": "[Livrer le Colis Zéro & Faire Signer le Bordereau !]",
+          "when": [
+            {
+              "hasItem": "parcel_zero"
+            },
+            {
+              "notFlag": "got_signature"
+            }
+          ],
+          "actions": [
+            {
+              "removeItem": "parcel_zero"
+            },
+            {
+              "removeItem": "clipboard"
+            },
+            {
+              "addItem": "signed_clipboard"
+            },
+            {
+              "addItem": "master_pendulum"
+            },
+            {
+              "setFlag": "got_signature"
+            },
+            {
+              "playSfx": "fanfare"
+            },
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Un Colis Zéro certifié — ni secoué, ni complimenté ! Signez juste sur les pointillés, Madame la Baronne."
+              }
+            },
+            {
+              "say": {
+                "speaker": "vexia",
+                "text": "Avec un plaisir absolu ! *SCRITCH-SCRATCH !*"
+              }
+            },
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "De la vraie encre ! Zéro hologramme, zéro clone, zéro avocat ! Ma retraite est SAUVÉE !"
+              }
+            },
+            {
+              "say": {
+                "speaker": "vexia",
+                "text": "Ouvrons la caisse : voici le Balancier Maître de 1924 ! Prenons le Badge du Toit de Crumb et montons au Clocher remettre l'heure juste !"
+              }
+            }
+          ],
+          "nextNode": "root"
+        },
+        {
+          "label": "Pourquoi expédier l'horloge maîtresse par OmniPoste ?",
+          "actions": [
+            {
+              "say": {
+                "speaker": "vexia",
+                "text": "Parce que le Maire a gelé mon budget de convoi blindé ! Il a oublié une loi universelle : rien n'arrête un coursier OmniPoste à douze minutes de perdre sa retraite."
+              }
+            },
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Franchement, ça devrait être notre slogan officiel."
+              }
+            }
+          ],
+          "nextNode": "root"
+        },
+        {
+          "label": "En route pour le Clocher du Toit !",
+          "actions": [
+            {
+              "say": {
+                "speaker": "vexia",
+                "text": "Ouvrez la porte blindée à droite avec le Badge du Toit, Arthur !"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "items": [
+    {
+      "id": "copper_canteen",
+      "name": "Gourde en Cuivre",
+      "icon": "icon_mug.vimg",
+      "lookDesc": "Une solide gourde de pirate en cuivre. Vide, propre et réutilisable à l'infini."
+    },
+    {
+      "id": "spiced_grog",
+      "name": "Grog Épicé Solaire",
+      "icon": "icon_grog.vimg",
+      "lookDesc": "Un grog caribéen fermenté au soleil, parfumé au citron vert, au gingembre et à l'optimisme rebelle."
+    },
+    {
+      "id": "sun_kelp",
+      "name": "Algue-Soleil Brillante",
+      "icon": "icon_hibiscus.vimg",
+      "lookDesc": "Une fronde émeraude bioluminescente qui résiste même aux marées polluées. Essentielle pour l'alchimie des récifs."
+    },
+    {
+      "id": "bio_oil",
+      "name": "Huile Bio-Algue",
+      "icon": "icon_oil.vimg",
+      "lookDesc": "Un lubrifiant ultra-glissant pressé à froid à partir d'algues marines. Zéro fumée, dégrippe tout !"
+    },
+    {
+      "id": "signal_mirror",
+      "name": "Miroir de Signalisation",
+      "icon": "icon_mirror.vimg",
+      "lookDesc": "Le miroir en argent poli du capitaine Mira. Reflète la lune, les faisceaux de phare et les egos démesurés."
+    },
+    {
+      "id": "rusty_passkey",
+      "name": "Passe-Partout Rouillé",
+      "icon": "icon_key.vimg",
+      "lookDesc": "La clé personnelle du coffre-fort de l'amiral Vane, complètement grippée par le sel et la suie."
+    },
+    {
+      "id": "oiled_passkey",
+      "name": "Passe-Partout Huilé",
+      "icon": "icon_oiled_key.vimg",
+      "lookDesc": "Luisant d'Huile Bio-Algue ! Prêt à ouvrir le coffre-fort secret de l'amiral Vane sans forcer."
+    },
+    {
+      "id": "mangrove_seed",
+      "name": "Graine de Mangrove Sacrée",
+      "icon": "icon_seed.vimg",
+      "lookDesc": "Une pousse lumineuse offerte par le Lagon des Mangroves purifié. Elle réveille les récifs anciens endormis."
+    },
+    {
+      "id": "coral_key",
+      "name": "Clé de Corail Ancienne",
+      "icon": "icon_coral_key.vimg",
+      "lookDesc": "Une clé sculptée dans du corail turquoise chantant. Elle ouvre les coffres marins des anciens navigateurs solaires."
+    },
+    {
+      "id": "tide_crystal",
+      "name": "Cristal de Marée Solaire",
+      "icon": "icon_crystal.vimg",
+      "lookDesc": "Un cristal prismatique extrait du galion englouti ! Taillé sur mesure pour rallumer la Lentille de Fresnel du Phare Solaire."
+    },
+    {
+      "id": "living_serum",
+      "name": "Sérum d'Algues Vivantes",
+      "icon": "icon_elixir.vimg",
+      "lookDesc": "Le bio-catalyseur lumineux d'Oracla Nyx ! Dissout la boue noire du Syndicat et guérit le Cœur-des-Marées."
+    },
+    {
+      "id": "override_ring",
+      "name": "Chevalière de Commande",
+      "icon": "icon_ring.vimg",
+      "lookDesc": "La chevalière en or et laiton de l'amiral Vane. S'encastre dans la vanne principale du Dragueur Léviathan."
+    },
+    {
+      "id": "solar_charter",
+      "name": "Charte Solaire des Marées",
+      "icon": "icon_charter.vimg",
+      "lookDesc": "L'ancienne carte harmonique du capitaine Mira. Renferme les fréquences exactes pour réveiller les courants d'Aurélia."
+    }
+  ],
+  "combinations": [
+    {
+      "items": [
+        "rusty_passkey",
+        "bio_oil"
+      ],
+      "actions": [
+        {
+          "removeItem": "rusty_passkey"
+        },
+        {
+          "removeItem": "bio_oil"
+        },
+        {
+          "addItem": "oiled_passkey"
+        },
+        {
+          "playSfx": "fanfare"
+        },
+        {
+          "say": {
+            "speaker": "jules",
+            "text": "Glissant comme un dauphin sous les tropiques ! Ce Passe-Partout Huilé va ouvrir le coffre de Vane comme du velours."
+          }
+        }
+      ]
+    },
+    {
+      "items": [
+        "sun_kelp",
+        "spiced_grog"
+      ],
+      "actions": [
+        {
+          "say": {
+            "speaker": "jules",
+            "text": "Si je les mélange à la main, j'obtiendrai juste un cocktail à la salade. Apportons plutôt les deux au Chaudron Vivant d'Oracla Nyx !"
+          }
+        }
+      ]
+    },
+    {
+      "items": [
+        "tide_crystal",
+        "signal_mirror"
+      ],
+      "actions": [
+        {
+          "say": {
+            "speaker": "jules",
+            "text": "Le cristal reflète déjà un éclat turquoise ! Montons-le d'abord dans la Lentille de Fresnel au Sommet du Phare Solaire."
+          }
+        }
+      ]
+    }
+  ]
+}

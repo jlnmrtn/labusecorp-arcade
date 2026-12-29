@@ -1,0 +1,360 @@
+{
+  "id": "lighthouse_lantern",
+  "title": "Sommet du Phare Solaire",
+  "music": "overlook",
+  "background": "bg_gt_lantern.vimg",
+  "walkBounds": {
+    "minX": 122,
+    "maxX": 248,
+    "minY": 148,
+    "maxY": 171
+  },
+  "scaleTop": 1.28,
+  "scaleBottom": 1.46,
+  "walkPoly": [
+    [
+      126,
+      150
+    ],
+    [
+      244,
+      148
+    ],
+    [
+      248,
+      171
+    ],
+    [
+      122,
+      171
+    ]
+  ],
+  "navWaypoints": [
+    [
+      154,
+      162
+    ],
+    [
+      218,
+      160
+    ]
+  ],
+  "lights": [
+    {
+      "x": 280,
+      "y": 64,
+      "radius": 68,
+      "color": [
+        108,
+        255,
+        214
+      ],
+      "flickerAmp": 0.16,
+      "phase": 0.8
+    }
+  ],
+  "particles": {
+    "count": 18,
+    "rise": true,
+    "colors": [
+      [
+        112,
+        255,
+        214
+      ],
+      [
+        255,
+        232,
+        146
+      ]
+    ]
+  },
+  "props": [
+    {
+      "type": "sparkle_ring",
+      "center": [
+        280,
+        62
+      ],
+      "radiusX": 28,
+      "radiusY": 24,
+      "count": 7,
+      "speed": 3.0,
+      "color": [
+        108,
+        255,
+        214,
+        230
+      ],
+      "when": [
+        {
+          "flag": "lit_lighthouse"
+        }
+      ]
+    },
+    {
+      "type": "sparkle_ring",
+      "center": [
+        280,
+        64
+      ],
+      "radiusX": 16,
+      "radiusY": 14,
+      "count": 4,
+      "speed": 2.2,
+      "color": [
+        255,
+        232,
+        140,
+        200
+      ],
+      "when": [
+        {
+          "flag": "crystal_mounted"
+        },
+        {
+          "notFlag": "lit_lighthouse"
+        }
+      ]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "to_cliff_l",
+      "name": "Escalier vers la Falaise",
+      "box": [
+        10,
+        110,
+        116,
+        62
+      ],
+      "walkTo": [
+        138,
+        162
+      ],
+      "defaultVerb": "walk_to",
+      "isExit": true,
+      "faceDir": -1,
+      "exit": {
+        "targetScene": "lighthouse_cliff",
+        "spawn": [
+          336,
+          162
+        ],
+        "facingLeft": true,
+        "lookText": "La trappe qui redescend vers la Falaise du Phare Solaire."
+      }
+    },
+    {
+      "id": "fresnel_array",
+      "name": "Lentille Solaire de Fresnel",
+      "box": [
+        204,
+        12,
+        156,
+        134
+      ],
+      "walkTo": [
+        228,
+        160
+      ],
+      "defaultVerb": "use",
+      "faceDir": 1,
+      "interactions": [
+        {
+          "when": [
+            {
+              "flag": "lit_lighthouse"
+            }
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "SPLENDIDE ! Le faisceau émeraude du Phare Solaire balaie tout l'archipel ! Mira doit le voir depuis la taverne !"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use",
+            "give",
+            "open"
+          ],
+          "items": [
+            "tide_crystal"
+          ],
+          "when": [
+            {
+              "notFlag": "crystal_mounted"
+            }
+          ],
+          "actions": [
+            {
+              "removeItem": "tide_crystal"
+            },
+            {
+              "setFlag": "crystal_mounted"
+            },
+            {
+              "playSfx": "pickup"
+            },
+            {
+              "if": {
+                "when": [
+                  {
+                    "hasItem": "signal_mirror"
+                  }
+                ],
+                "then": [
+                  {
+                    "setFlag": "lit_lighthouse"
+                  },
+                  {
+                    "playSfx": "fanfare"
+                  },
+                  {
+                    "say": {
+                      "speaker": "jules",
+                      "text": "J'enchâsse le Cristal de Marée dans les griffes de laiton et j'aligne le rayon de lune avec le Miroir de Signalisation de Mira..."
+                    }
+                  },
+                  {
+                    "say": {
+                      "speaker": "jules",
+                      "text": "BOUM ! UN PHARE D'ÉMERAUDE ILLUMINE TOUTES LES CARAÏBES D'AURÉLIA ! Les Corsaires d'Émeraude ont retrouvé leur étoile !"
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "say": {
+                      "speaker": "jules",
+                      "text": "Le Cristal de Marée Solaire est bien enchâssé ! Maintenant il me faut le Miroir de Signalisation de Mira pour amorcer le faisceau lunaire !"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use",
+            "give"
+          ],
+          "items": [
+            "signal_mirror"
+          ],
+          "when": [
+            {
+              "flag": "crystal_mounted"
+            },
+            {
+              "notFlag": "lit_lighthouse"
+            }
+          ],
+          "actions": [
+            {
+              "setFlag": "lit_lighthouse"
+            },
+            {
+              "playSfx": "fanfare"
+            },
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Un rayon de lune capté par le Miroir de Mira droit dans le Cristal de Marée..."
+              }
+            },
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "LE PHARE SOLAIRE RENAÎT ! Un faisceau vert émeraude perce le smog sur tout l'archipel !"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use",
+            "give"
+          ],
+          "items": [
+            "signal_mirror"
+          ],
+          "when": [
+            {
+              "notFlag": "crystal_mounted"
+            }
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Le miroir seul ne suffit pas : il manque le Cristal de Marée Solaire au centre de la lentille ! Sûrement à bord du Galion Échoué."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use"
+          ],
+          "when": [
+            {
+              "hasItem": "tide_crystal"
+            }
+          ],
+          "actions": [
+            {
+              "triggerHotspot": {
+                "hotspot": "fresnel_array",
+                "verb": "use",
+                "item": "tide_crystal"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use"
+          ],
+          "when": [
+            {
+              "flag": "crystal_mounted"
+            },
+            {
+              "hasItem": "signal_mirror"
+            }
+          ],
+          "actions": [
+            {
+              "triggerHotspot": {
+                "hotspot": "fresnel_array",
+                "verb": "use",
+                "item": "signal_mirror"
+              }
+            }
+          ]
+        },
+        {
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Une immense lentille de Fresnel en laiton et verre ! Son socle central est vide — il lui faut un Cristal de Marée Solaire et un miroir pour amorcer la lumière."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "backgroundColor": [
+    16,
+    20,
+    46
+  ]
+}

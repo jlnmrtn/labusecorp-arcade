@@ -1,0 +1,239 @@
+{
+  "id": "green_tide",
+  "packDir": "green_tide",
+  "totalBytes": 27048531,
+  "files": [
+    {
+      "path": "game.json",
+      "size": 9859
+    },
+    {
+      "path": "actors.json",
+      "size": 2718
+    },
+    {
+      "path": "items.json",
+      "size": 4448
+    },
+    {
+      "path": "tilesets.json",
+      "size": 1314
+    },
+    {
+      "path": "duel.json",
+      "size": 3587
+    },
+    {
+      "path": "scenes/harbor_overlook.json",
+      "size": 8785
+    },
+    {
+      "path": "scenes/emerald_cove.json",
+      "size": 3647
+    },
+    {
+      "path": "scenes/cantina.json",
+      "size": 9994
+    },
+    {
+      "path": "scenes/kelp_sanctuary.json",
+      "size": 8880
+    },
+    {
+      "path": "scenes/coral_catacombs.json",
+      "size": 7503
+    },
+    {
+      "path": "scenes/shipwreck_beach.json",
+      "size": 4076
+    },
+    {
+      "path": "scenes/galleon_hold.json",
+      "size": 5517
+    },
+    {
+      "path": "scenes/mangrove_lagoon.json",
+      "size": 6167
+    },
+    {
+      "path": "scenes/lighthouse_cliff.json",
+      "size": 3685
+    },
+    {
+      "path": "scenes/lighthouse_lantern.json",
+      "size": 7488
+    },
+    {
+      "path": "scenes/smog_pier.json",
+      "size": 12137
+    },
+    {
+      "path": "scenes/dredger_core.json",
+      "size": 10461
+    },
+    {
+      "path": "dialogues/sailing_map.json",
+      "size": 2021
+    },
+    {
+      "path": "dialogues/mira.json",
+      "size": 7060
+    },
+    {
+      "path": "dialogues/nyx.json",
+      "size": 3539
+    },
+    {
+      "path": "dialogues/pip.json",
+      "size": 2393
+    },
+    {
+      "path": "dialogues/vane.json",
+      "size": 2723
+    },
+    {
+      "path": "bg_gt_beach.vimg",
+      "size": 2004489
+    },
+    {
+      "path": "bg_gt_cantina.vimg",
+      "size": 2004489
+    },
+    {
+      "path": "bg_gt_catacombs.vimg",
+      "size": 2004489
+    },
+    {
+      "path": "bg_gt_cliff.vimg",
+      "size": 2004489
+    },
+    {
+      "path": "bg_gt_core.vimg",
+      "size": 2004489
+    },
+    {
+      "path": "bg_gt_cove.vimg",
+      "size": 2004489
+    },
+    {
+      "path": "bg_gt_hold.vimg",
+      "size": 2004489
+    },
+    {
+      "path": "bg_gt_lantern.vimg",
+      "size": 2004489
+    },
+    {
+      "path": "bg_gt_mangrove.vimg",
+      "size": 2004489
+    },
+    {
+      "path": "bg_gt_overlook.vimg",
+      "size": 2004489
+    },
+    {
+      "path": "bg_gt_pier.vimg",
+      "size": 2004489
+    },
+    {
+      "path": "bg_gt_sanctuary.vimg",
+      "size": 2004489
+    },
+    {
+      "path": "bg_gt_title.vimg",
+      "size": 2764809
+    },
+    {
+      "path": "icon_charter.vimg",
+      "size": 444
+    },
+    {
+      "path": "icon_coral_key.vimg",
+      "size": 334
+    },
+    {
+      "path": "icon_crystal.vimg",
+      "size": 434
+    },
+    {
+      "path": "icon_elixir.vimg",
+      "size": 424
+    },
+    {
+      "path": "icon_grog.vimg",
+      "size": 609
+    },
+    {
+      "path": "icon_hibiscus.vimg",
+      "size": 624
+    },
+    {
+      "path": "icon_key.vimg",
+      "size": 404
+    },
+    {
+      "path": "icon_mirror.vimg",
+      "size": 504
+    },
+    {
+      "path": "icon_mug.vimg",
+      "size": 544
+    },
+    {
+      "path": "icon_oil.vimg",
+      "size": 539
+    },
+    {
+      "path": "icon_oiled_key.vimg",
+      "size": 464
+    },
+    {
+      "path": "icon_ring.vimg",
+      "size": 554
+    },
+    {
+      "path": "icon_seed.vimg",
+      "size": 354
+    },
+    {
+      "path": "port_isolde.vimg",
+      "size": 14059
+    },
+    {
+      "path": "port_julian.vimg",
+      "size": 13019
+    },
+    {
+      "path": "port_lorenzo.vimg",
+      "size": 13629
+    },
+    {
+      "path": "port_scarlett.vimg",
+      "size": 14149
+    },
+    {
+      "path": "spr_isolde.vimg",
+      "size": 6144
+    },
+    {
+      "path": "spr_julian.vimg",
+      "size": 13354
+    },
+    {
+      "path": "spr_lorenzo.vimg",
+      "size": 9104
+    },
+    {
+      "path": "spr_parrot.vimg",
+      "size": 1429
+    },
+    {
+      "path": "spr_scarlett.vimg",
+      "size": 6304
+    },
+    {
+      "path": "tiles_island_harbor.vimg",
+      "size": 4429
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+build/
+build_mac/
+captures/
+saves/
+velvet_cove
+*.elf
+*.nacp
+*.nro
+screenshot.bmp
+.DS_Store
+__pycache__/
+*.pyc
+.env
+.env.*
+games/test/

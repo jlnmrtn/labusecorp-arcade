@@ -1,0 +1,88 @@
+{
+  "opponentActor": "vane",
+  "scene": "smog_pier",
+  "playerPos": [198, 158],
+  "opponentPos": [266, 158],
+  "winScore": 3,
+  "loseScore": -2,
+  "music": "duel",
+  "returnMusic": "pier",
+  "fallbackWrongComeback": "Euh... tes bottes ne sont même pas recyclables !",
+  "hitSpeech": [
+    "Argh ! Coup de chance, grignoteur de varech ! En garde !"
+  ],
+  "missSpeech": [
+    "Répartie minable ! Admire mon jeu de jambes alimenté au charbon !"
+  ],
+  "winSpeech": [
+    "NON ! Mon orgueil ! Mon équilibre ! Ma chevelure si soigneusement collée... euh, NATURELLE ! RUINÉE !",
+    "Prends ma Chevalière de Commande, Jules ! Tu m'as surpassé à l'épée comme en éco-insolence !"
+  ],
+  "loseSpeech": [
+    "HAHAHA ! Surclassé et enfumé ! Reviens quand tu connaîtras de vraies joutes des Caraïbes !"
+  ],
+  "bouts": [
+    {
+      "insult": "Mon cuirassé à charbon a conquis plus de récifs qu'un ouragan !",
+      "correctComeback": "Normal, les poissons s'évanouissent à l'odeur de ton ego !",
+      "wrongComebacks": [
+        "Ah oui ? Eh bien moi j'ai une gourde en cuivre réutilisable !",
+        "Tu te bats comme un bœuf... zut, mauvais archipel !"
+      ]
+    },
+    {
+      "insult": "Mon géant de fumée règne sur tous les courants d'Aurélia !",
+      "correctComeback": "Mira dit qu'il se fait doubler par les algues dérivantes !",
+      "wrongComebacks": [
+        "Au moins mes voiles n'ont jamais besoin de vidange !",
+        "Régner ? Tu ne saurais même pas diriger une baignoire !"
+      ],
+      "requiresFlag": "learned_comeback_mira"
+    },
+    {
+      "insult": "Tous les pirates tremblent quand je dégaine mon fier acier fumant !",
+      "correctComeback": "Surtout à force de tousser dans ton nuage de suie !",
+      "wrongComebacks": [
+        "De l'acier ? J'ai cru que c'était un tisonnier de cheminée !",
+        "Continue à l'agiter et tu vas rayer ton manteau en soie !"
+      ]
+    },
+    {
+      "insult": "Même les esprits marins s'inclinent devant mon empire de smog !",
+      "correctComeback": "Nyx dit que ton aura sent le charbon mouillé et la faillite !",
+      "wrongComebacks": [
+        "Les esprits m'ont au moins mis un bon sept sur dix !",
+        "S'incliner ? Ils se baissent juste pour éviter tes cendres !"
+      ],
+      "requiresFlag": "learned_comeback_nyx"
+    },
+    {
+      "insult": "Admire ma crinière dorée — la plus noble chevelure des sept mers !",
+      "correctComeback": "Pip dit que ta perruque tient au goudron et à l'optimisme !",
+      "wrongComebacks": [
+        "En fait, Pip et moi sommes presque meilleurs amis !",
+        "Attention, une étincelle de ta cheminée et tu finis chauve !"
+      ],
+      "requiresFlag": "learned_comeback_pip"
+    }
+  ],
+  "onWinActions": [
+    { "setFlag": "won_duel" },
+    { "addItem": "override_ring" },
+    { "playSfx": "fanfare" },
+    {
+      "if": {
+        "when": [{ "notFlag": "got_charter" }],
+        "then": [
+          { "say": { "speaker": "jules", "text": "L'amiral Vane est vaincu et sa Chevalière est à moi ! L'écoutille du Léviathan est ouverte — allons aussi chercher la Charte Solaire auprès de Mira !" } }
+        ],
+        "else": [
+          { "say": { "speaker": "jules", "text": "La Chevalière de Commande est à moi ! Montons à bord du Dragueur Léviathan sauver Aurélia !" } }
+        ]
+      }
+    }
+  ],
+  "onLoseActions": [
+    { "say": { "speaker": "jules", "text": "Aïe. Il me faut des réparties plus piquantes... Mira, Oracla Nyx, Pip ou son coffre fermé connaissent sûrement ses failles !" } }
+  ]
+}

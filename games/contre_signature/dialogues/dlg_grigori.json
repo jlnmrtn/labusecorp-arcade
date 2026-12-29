@@ -1,0 +1,186 @@
+{
+  "id": "dlg_grigori",
+  "speaker": "grigori",
+  "rootNode": "root",
+  "onStart": [
+    {
+      "when": [
+        {
+          "flag": "got_music_box"
+        }
+      ],
+      "actions": [
+        {
+          "say": {
+            "speaker": "grigori",
+            "text": "File libérer la Baronne et remettre ce balancier à sa place ! Mes 47 horloges en ont assez de se disputer !"
+          }
+        }
+      ],
+      "openNode": "root"
+    },
+    {
+      "when": [
+        {
+          "flag": "grigori_inspected_parcel"
+        }
+      ],
+      "actions": [
+        {
+          "say": {
+            "speaker": "grigori",
+            "text": "Tu trimballes toujours le cœur battant de Néo-Verveine sous le bras ? Garde-le loin des aimants, des avocats et des compliments !"
+          }
+        }
+      ],
+      "openNode": "root"
+    },
+    {
+      "actions": [
+        {
+          "say": {
+            "speaker": "grigori",
+            "text": "Laisse ta montre connectée dehors, coursier ! Si un objet met son firmware à jour pendant que tu dors, c'est un espion ! Tu veux quoi ?"
+          }
+        }
+      ],
+      "openNode": "root"
+    }
+  ],
+  "nodes": {
+    "root": {
+      "choices": [
+        {
+          "label": "[Montrer le Colis Zéro] Vous connaissez ce sceau ?",
+          "when": [
+            {
+              "hasItem": "parcel_zero"
+            },
+            {
+              "notFlag": "grigori_inspected_parcel"
+            }
+          ],
+          "actions": [
+            {
+              "setFlag": "grigori_inspected_parcel"
+            },
+            {
+              "addItem": "faraday_wrap"
+            },
+            {
+              "playSfx": "pickup"
+            },
+            {
+              "say": {
+                "speaker": "grigori",
+                "text": "*OH !* Que je sorte ma triple loupe ! Par tous les rouages : le Sceau de la Guilde Horlogère de Genève de 1924 !"
+              }
+            },
+            {
+              "say": {
+                "speaker": "grigori",
+                "text": "Tu portes le Régulateur à Balancier Maître de Néo-Verveine ! Le Maire a gelé le budget de la Baronne, alors elle se l'est fait renvoyer de Suisse par OmniPoste !"
+              }
+            },
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Et pourquoi l'étiquette dit « Ne pas complimenter » ?"
+              }
+            },
+            {
+              "say": {
+                "speaker": "grigori",
+                "text": "Haute horlogerie suisse : les éloges lui montent au ressort et il avance de deux secondes ! Tiens — prends cette Toile de Cuivre Faraday pour sauver la marmite de Mako !"
+              }
+            }
+          ],
+          "nextNode": "root"
+        },
+        {
+          "label": "J'ai besoin de votre Boîte à Musique 432 Hz pour A.U.R.A. !",
+          "when": [
+            {
+              "flag": "learned_aura_override"
+            },
+            {
+              "notFlag": "got_music_box"
+            }
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "hasItem": "wiretap_clamp"
+                  }
+                ],
+                "then": [
+                  {
+                    "setFlag": "got_music_box"
+                  },
+                  {
+                    "addItem": "music_box"
+                  },
+                  {
+                    "playSfx": "pickup"
+                  },
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Et j'ai la preuve du sabotage : cette Pince d'Écoute arrachée au Sous-Sol B2, gravée au nom du cabinet Viktor Crumb !"
+                    }
+                  },
+                  {
+                    "say": {
+                      "speaker": "grigori",
+                      "text": "*SIFFLEMENT !* Un délit en plein cuivre ! Prends ma Boîte à Musique Suisse 432 Hz — zéro Wi-Fi ! Combine-la avec de la camomille bio et A.U.R.A. va capituler !"
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "say": {
+                      "speaker": "grigori",
+                      "text": "Hah ! Une IA qui séquestre la Baronne ! Apporte-moi une preuve matérielle que les sbires de Vane ont saboté la Flèche (au Sous-Sol B2), et je te prête mon bijou genevois !"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "nextNode": "root"
+        },
+        {
+          "label": "Pourquoi posséder 47 horloges qui disent toutes autre chose ?",
+          "actions": [
+            {
+              "say": {
+                "speaker": "grigori",
+                "text": "Si 47 horloges se contredisent, tu sais qu'au moins 46 te mentent ! Quand une seule horloge officielle ment à un million de téléphones, tout le monde paie une amende !"
+              }
+            },
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "...C'est terrifiant à quel point ça se tient."
+              }
+            }
+          ],
+          "nextNode": "root"
+        },
+        {
+          "label": "Je file avant que mon quart de nuit ne passe à demain.",
+          "actions": [
+            {
+              "say": {
+                "speaker": "grigori",
+                "text": "Que tes engrenages restent huilés, garçon !"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

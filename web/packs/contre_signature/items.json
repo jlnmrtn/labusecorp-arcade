@@ -1,0 +1,274 @@
+{
+  "items": [
+    {
+      "id": "parcel_zero",
+      "name": "Colis Zéro",
+      "icon": "icon_parcel_zero.vimg",
+      "lookDesc": "Lourde caisse doublée de velours qui ronronne en si bémol. Étiquette : « Baronne Vexia Vance, Penthouse 99. FRAGILE. NE PAS SECOUER. NE PAS COMPLIMENTER. »"
+    },
+    {
+      "id": "clipboard",
+      "name": "Bordereau OmniPoste",
+      "icon": "icon_clipboard.vimg",
+      "lookDesc": "Formulaire 88-B : Preuve de Livraison Physique. Case signature désespérément vide. Sans paraphe à l'encre avant 06h00, adieu ma retraite."
+    },
+    {
+      "id": "signed_clipboard",
+      "name": "Bordereau Signé !",
+      "icon": "icon_signed_clipboard.vimg",
+      "lookDesc": "La magnifique signature cursive à l'encre véritable de la Baronne Vexia ! Ma retraite est sauvée — adieu pour toujours, NutriPâte Saveur Neutre !"
+    },
+    {
+      "id": "expired_badge",
+      "name": "Badge Expiré",
+      "icon": "icon_expired_badge.vimg",
+      "lookDesc": "Badge Coursier Diplomatique Classe 4. Valable jusqu'à 01h00. Expiré depuis 15 minutes à cause de l'Heure d'Été Dynamique du Maire Vane."
+    },
+    {
+      "id": "valid_badge",
+      "name": "Badge Validé",
+      "icon": "icon_valid_badge.vimg",
+      "lookDesc": "Badge Coursier Classe 4 fraîchement tamponné au laiton par Superviseuse Brenda ! Valable jusqu'à 05h00 du matin."
+    },
+    {
+      "id": "parking_ticket",
+      "name": "PV Impossible",
+      "icon": "icon_parking_ticket.vimg",
+      "lookDesc": "Contravention municipale : « Émis à 01h02 pour dépassement constaté à 01h15. » Preuve irréfutable d'un paradoxe horaire municipal !"
+    },
+    {
+      "id": "steel_wrench",
+      "name": "Clé à Molette",
+      "icon": "icon_steel_wrench.vimg",
+      "lookDesc": "Solide clé à molette en acier nu tirée de mon scooter. Parfaite pour boulonner — terrible pour toucher de la haute tension à mains nues."
+    },
+    {
+      "id": "faraday_wrap",
+      "name": "Toile Faraday",
+      "icon": "icon_faraday_wrap.vimg",
+      "lookDesc": "Toile de cuivre tressée anti-ondes offerte par le Vieux Grigori. Bloque net n'importe quel signal Wi-Fi municipal truqué."
+    },
+    {
+      "id": "ticket_002",
+      "name": "Ticket #0042",
+      "icon": "icon_ticket_002.vimg",
+      "lookDesc": "Le légendaire Ticket de File #0042 abandonné par Chef Mako chez OmniPoste ! Exactement le numéro affiché au-dessus de Brenda."
+    },
+    {
+      "id": "chili_broth",
+      "name": "Bouillon Piment",
+      "icon": "icon_chili_broth.vimg",
+      "lookDesc": "Thermos brûlant du Bouillon Piment-Fantôme de Chef Mako. « Fait fondre les engelures, la mauvaise humeur et l'acier municipal bas de gamme. »"
+    },
+    {
+      "id": "rubber_gloves",
+      "name": "Gants Isolants",
+      "icon": "icon_rubber_gloves.vimg",
+      "lookDesc": "Gros gants jaunes en caoutchouc haute isolation récupérés dans le métro. Idéals pour isoler un outil métallique."
+    },
+    {
+      "id": "metro_token",
+      "name": "Jeton de Métro",
+      "icon": "icon_metro_token.vimg",
+      "lookDesc": "Authentique Jeton de Métro à 1 crédit trouvé dans le retour-monnaie. Accepté par les vieux distributeurs de la rue."
+    },
+    {
+      "id": "maint_pass",
+      "name": "Pass Maintenance",
+      "icon": "icon_maint_pass.vimg",
+      "lookDesc": "Badge magnétique de maintenance de la Flèche de Verre. Ouvre la Trappe Technique du Sous-Sol B2 dans le hall."
+    },
+    {
+      "id": "mayor_dossier",
+      "name": "Dossier Vane",
+      "icon": "icon_mayor_dossier.vimg",
+      "lookDesc": "Classeur explosif de Trixie sur l'arnaque d'Heure Dynamique du Maire Vane. Sent maintenant délicieusement le piment-fantôme."
+    },
+    {
+      "id": "insulated_wrench",
+      "name": "Clé Isolée",
+      "icon": "icon_insulated_wrench.vimg",
+      "lookDesc": "Ma clé à molette en acier solidement emballée dans les gants en caoutchouc. L'inspection du travail pleurerait, mais la physique valide."
+    },
+    {
+      "id": "wiretap_clamp",
+      "name": "Pince d'Écoute",
+      "icon": "icon_wiretap_clamp.vimg",
+      "lookDesc": "Pince de dérivation illégale arrachée au disjoncteur B2. Plaque en laiton gravée : « CABINET CRUMB & CRUMB — N° 884-V »."
+    },
+    {
+      "id": "zen_mist",
+      "name": "Brume Camomille",
+      "icon": "icon_zen_mist.vimg",
+      "lookDesc": "Aérosol « Brume Ultra-Zen Camomille — Spécial Travailleurs Précaires au Bord de l'Implosion. » Aromathérapie 100 % bio."
+    },
+    {
+      "id": "music_box",
+      "name": "Boîte à Musique",
+      "icon": "icon_music_box.vimg",
+      "lookDesc": "Boîte à musique suisse en laiton prêtée par Grigori. Joue une berceuse analogique pure à 432 Hz, garantie zéro Wi-Fi."
+    },
+    {
+      "id": "spa_rig",
+      "name": "Kit Spa Fortune",
+      "icon": "icon_spa_rig.vimg",
+      "lookDesc": "Une boîte à musique suisse 432 Hz scotchée à un spray de camomille bio. Le sommet absolu de l'ingénierie anti-IA bien-être."
+    },
+    {
+      "id": "rooftop_keycard",
+      "name": "Badge du Toit",
+      "icon": "icon_rooftop_keycard.vimg",
+      "lookDesc": "Badge de sécurité doré échappé par Viktor Crumb dans sa fuite. Ouvre la porte blindée vers le Clocher du Toit."
+    },
+    {
+      "id": "master_pendulum",
+      "name": "Balancier 1924",
+      "icon": "icon_master_pendulum.vimg",
+      "lookDesc": "Le Régulateur à Balancier Maître de 1924 de Néo-Verveine ! Haute horlogerie genevoise — ne surtout pas complimenter."
+    }
+  ],
+  "combinations": [
+    {
+      "actions": [
+        {
+          "removeItem": "steel_wrench"
+        },
+        {
+          "removeItem": "rubber_gloves"
+        },
+        {
+          "addItem": "insulated_wrench"
+        },
+        {
+          "playSfx": "pickup"
+        },
+        {
+          "say": {
+            "speaker": "artie",
+            "text": "Et voilà : ma clé à molette bien emballée dans les gants en caoutchouc ! L'inspection du travail pleurerait, mais la physique valide !"
+          }
+        }
+      ],
+      "items": [
+        "steel_wrench",
+        "rubber_gloves"
+      ]
+    },
+    {
+      "actions": [
+        {
+          "removeItem": "music_box"
+        },
+        {
+          "removeItem": "zen_mist"
+        },
+        {
+          "addItem": "spa_rig"
+        },
+        {
+          "playSfx": "pickup"
+        },
+        {
+          "say": {
+            "speaker": "artie",
+            "text": "J'attache la boîte à musique 432 Hz à la brume de camomille bio : voici le Kit Spa de Fortune ! A.U.R.A. ne va pas résister."
+          }
+        }
+      ],
+      "items": [
+        "music_box",
+        "zen_mist"
+      ]
+    },
+    {
+      "actions": [
+        {
+          "playSfx": "rimshot"
+        },
+        {
+          "say": {
+            "speaker": "artie",
+            "text": "L'étiquette dit « NE PAS SECOUER ». J'imagine que « NE PAS TABASSER À LA CLÉ À MOLETTE » est sous-entendu."
+          }
+        }
+      ],
+      "items": [
+        "parcel_zero",
+        "steel_wrench"
+      ]
+    },
+    {
+      "actions": [
+        {
+          "playSfx": "rimshot"
+        },
+        {
+          "say": {
+            "speaker": "artie",
+            "text": "Si je renverse du bouillon volcanique sur le colis d'une Baronne, je ne vivrai pas assez vieux pour goûter à ma NutriPâte."
+          }
+        }
+      ],
+      "items": [
+        "parcel_zero",
+        "chili_broth"
+      ]
+    },
+    {
+      "actions": [
+        {
+          "say": {
+            "speaker": "artie",
+            "text": "Hmm, de la bureaucratie épicée. Toujours pas recevable comme signature à l'encre."
+          }
+        }
+      ],
+      "items": [
+        "clipboard",
+        "chili_broth"
+      ]
+    },
+    {
+      "actions": [
+        {
+          "say": {
+            "speaker": "artie",
+            "text": "Je ne peux pas menacer physiquement un badge plastifié pour le rajeunir de quinze minutes. Croyez-moi, j'ai déjà essayé avec mes genoux."
+          }
+        }
+      ],
+      "items": [
+        "expired_badge",
+        "steel_wrench"
+      ]
+    },
+    {
+      "actions": [
+        {
+          "say": {
+            "speaker": "artie",
+            "text": "Détruire un PV procure une grande paix intérieure, mais Brenda a besoin de lire cet horodatage impossible."
+          }
+        }
+      ],
+      "items": [
+        "parking_ticket",
+        "chili_broth"
+      ]
+    },
+    {
+      "actions": [
+        {
+          "say": {
+            "speaker": "artie",
+            "text": "Grigori a dit que ce colis est 100 % mécanique suisse, zéro Wi-Fi. La toile Faraday sera bien plus utile sur la marmite de Mako !"
+          }
+        }
+      ],
+      "items": [
+        "parcel_zero",
+        "faraday_wrap"
+      ]
+    }
+  ]
+}

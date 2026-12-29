@@ -1,0 +1,109 @@
+{
+  "opponentActor": "crumb",
+  "scene": "penthouse_foyer",
+  "playerPos": [
+    174,
+    154
+  ],
+  "opponentPos": [
+    252,
+    154
+  ],
+  "winScore": 3,
+  "loseScore": -2,
+  "music": "noir_duel",
+  "returnMusic": "noir_cyber",
+  "showSwords": false,
+  "fallbackWrongComeback": "Euh... votre cravate est légèrement de travers, Maître !",
+  "hitSpeech": [
+    "OBJECTION ! Une citation chanceuse ! Gare à ma contre-requête !"
+  ],
+  "missSpeech": [
+    "Retenu ! Votre rhétorique est aussi périmée que votre badge de coursier !"
+  ],
+  "winSpeech": [
+    "GAH ! MON ATTACHÉ-CASE ! MES HONORAIRES ! MES MOCASSINS MONOGRAMMÉS... ÉRAFLÉS !",
+    "Vous avez ridiculisé le barreau municipal, Plume ! Je fais appel devant la Cour Suprême — et je ne paierai PAS le parcmètre !"
+  ],
+  "loseSpeech": [
+    "NON-LIEU ! Revenez quand vous aurez ouvert un code juridique, petit livreur !"
+  ],
+  "bouts": [
+    {
+      "insult": "J'ai ruiné des géants jusqu'à les loger dans des cartons !",
+      "correctComeback": "Au tarif OmniPoste, vous me devriez 4 crédits pour le carton !",
+      "wrongComebacks": [
+        "Cela dit, le carton isole étonnamment bien du vent !",
+        "Raté, j'habite déjà dans un studio de neuf mètres carrés !"
+      ]
+    },
+    {
+      "insult": "Mon taux horaire dépasse le loyer de ce penthouse !",
+      "correctComeback": "Voilà pourquoi le Maire vole 14 minutes chaque heure !",
+      "wrongComebacks": [
+        "Et la mutuelle dentaire est incluse ? Chez nous, non.",
+        "Je parie que vous ne laissez même pas de pourboire !"
+      ]
+    },
+    {
+      "insult": "Vous n'êtes qu'un coursier au bordereau cabossé !",
+      "correctComeback": "Je suis le seul ici dont le métier livre quelque chose !",
+      "wrongComebacks": [
+        "Hé, ce bordereau est en aluminium aérospatial !",
+        "Au moins mon uniforme ne craint pas la pluie !"
+      ]
+    },
+    {
+      "insult": "Par Injonction d'Urgence, je saisis le Colis Zéro !",
+      "correctComeback": "Règlement 77-B : sans Formulaire 99-Z en triple, c'est illégal !",
+      "wrongComebacks": [
+        "Attendez, vous avez pensé à dire « s'il vous plaît » ?",
+        "Brenda va vous lancer un regard extrêmement sévère !"
+      ],
+      "requiresFlag": "learned_bylaw_brenda"
+    },
+    {
+      "insult": "Votre badge a expiré à 01h00 — vous êtes en infraction !",
+      "correctComeback": "Charte 9-C : pas de changement d'heure la nuit, badge valide !",
+      "wrongComebacks": [
+        "Le temps est un cercle plat de toute façon, Maître !",
+        "En fait ma montre est restée à l'heure des vacances !"
+      ],
+      "requiresFlag": "learned_charter_trixie"
+    },
+    {
+      "insult": "Ma probité devant le Barreau est absolument irréprochable !",
+      "correctComeback": "Votre numéro de cabinet était pincé sur l'écoute illégale B2 !",
+      "wrongComebacks": [
+        "Bien sûr, si par « irréprochable » on entend « très louche » !",
+        "Un pigeon-drone m'a confié que vous étiez suspect !"
+      ],
+      "requiresFlag": "found_wiretap_evidence"
+    }
+  ],
+  "onWinActions": [
+    {
+      "setFlag": "won_duel"
+    },
+    {
+      "addItem": "rooftop_keycard"
+    },
+    {
+      "playSfx": "fanfare"
+    },
+    {
+      "say": {
+        "speaker": "artie",
+        "text": "Affaire classée ! Crumb s'est enfui dans l'ascenseur en laissant tomber son Badge du Toit ! Maintenant, libérons la Baronne Vexia de sa prison-spa !"
+      }
+    }
+  ],
+  "onLoseActions": [
+    {
+      "say": {
+        "speaker": "artie",
+        "text": "Aïe. Crumb manie bien la mauvaise foi juridique. Il me faut plus de dossiers : le Classeur RH de Brenda chez OmniPoste, la Charte chez Trixie au Métro, ou l'écoute au Sous-Sol B2 !"
+      }
+    }
+  ]
+}

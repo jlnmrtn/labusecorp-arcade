@@ -1,0 +1,124 @@
+{
+  "id": "lighthouse_interior",
+  "title": "Inside the Lighthouse",
+  "music": "voodoo",
+  "backgroundColor": [24, 18, 36],
+  "walkBounds": { "minX": 48, "maxX": 376, "minY": 116, "maxY": 160 },
+  "scaleTop": 0.94,
+  "scaleBottom": 1.05,
+  "navWaypoints": [[120, 144], [250, 144]],
+  "lights": [
+    { "x": 280, "y": 116, "radius": 52, "color": [102, 240, 222], "flickerAmp": 0.16, "phase": 0.0 },
+    { "x": 152, "y": 82,  "radius": 44, "color": [255, 198, 108], "flickerAmp": 0.12, "phase": 1.5 }
+  ],
+  "particles": {
+    "count": 16,
+    "rise": true,
+    "colors": [[255, 224, 132], [112, 240, 220]]
+  },
+  "tileLayers": [
+    {
+      "name": "interior_base",
+      "tileset": "island_tiles",
+      "offsetX": 0,
+      "offsetY": 0,
+      "foreground": false,
+      "collision": false,
+      "rows": [
+        [4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4],
+        [4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4],
+        [4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4],
+        [4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4],
+        [4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4],
+        [4,4,4,7,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4],
+        [4,4,4,7,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4],
+        [4,4,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,4,4],
+        [4,4,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,4,4],
+        [4,4,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,4,4],
+        [4,4,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,4,4]
+      ]
+    },
+    {
+      "name": "interior_decor",
+      "tileset": "island_tiles",
+      "offsetX": 0,
+      "offsetY": 0,
+      "foreground": false,
+      "collision": false,
+      "rows": [
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+      ]
+    },
+    {
+      "name": "overhead_beams",
+      "tileset": "island_tiles",
+      "offsetX": 0,
+      "offsetY": 0,
+      "foreground": true,
+      "collision": false,
+      "rows": [
+        [11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11]
+      ]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "to_dock",
+      "name": "Exit to Dock",
+      "box": [44, 78, 24, 38],
+      "walkTo": [64, 134],
+      "defaultVerb": "walk_to",
+      "isExit": true,
+      "faceDir": -1,
+      "exit": {
+        "targetScene": "harbor_dock",
+        "spawn": [364, 140],
+        "facingLeft": true,
+        "lookText": "The door leading back out to the misty harbor dock."
+      }
+    },
+    {
+      "id": "beacon_switch",
+      "name": "Beacon Control Console",
+      "box": [268, 92, 24, 24],
+      "walkTo": [278, 132],
+      "defaultVerb": "use",
+      "faceDir": 1,
+      "interactions": [
+        {
+          "verbs": ["use", "open"],
+          "items": ["brass_key"],
+          "actions": [
+            { "removeItem": "brass_key" },
+            { "setFlag": "beacon_lit" },
+            { "playSfx": "fanfare" },
+            { "say": { "speaker": "hero", "text": "Click! The brass key turns cleanly and the Lighthouse Beacon roars back to life!" } },
+            { "triggerEnding": true }
+          ]
+        },
+        {
+          "verbs": ["use", "open"],
+          "when": [{ "hasItem": "brass_key" }],
+          "actions": [
+            { "triggerHotspot": { "hotspot": "beacon_switch", "verb": "use", "item": "brass_key" } }
+          ]
+        },
+        {
+          "actions": [
+            { "say": { "speaker": "hero", "text": "A brass-locked control panel for the lighthouse beacon. It needs a key!" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

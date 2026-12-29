@@ -1,0 +1,525 @@
+{
+  "id": "omnipost_depot",
+  "title": "Dépôt de Nuit OmniPoste",
+  "music": "noir_bureau",
+  "background": "bg_cs_omnipost.vimg",
+  "backgroundColor": [
+    28,
+    32,
+    26
+  ],
+  "walkBounds": {
+    "minX": 42,
+    "maxX": 380,
+    "minY": 148,
+    "maxY": 168
+  },
+  "walkPoly": [
+    [
+      42,
+      154
+    ],
+    [
+      92,
+      148
+    ],
+    [
+      182,
+      148
+    ],
+    [
+      188,
+      150
+    ],
+    [
+      296,
+      150
+    ],
+    [
+      312,
+      152
+    ],
+    [
+      380,
+      158
+    ],
+    [
+      380,
+      168
+    ],
+    [
+      42,
+      168
+    ]
+  ],
+  "scaleTop": 1.18,
+  "scaleBottom": 1.36,
+  "navWaypoints": [
+    [
+      68,
+      158
+    ],
+    [
+      176,
+      158
+    ],
+    [
+      286,
+      158
+    ]
+  ],
+  "lights": [
+    {
+      "x": 212,
+      "y": 38,
+      "radius": 84,
+      "color": [
+        224,
+        250,
+        218
+      ],
+      "flickerAmp": 0.14,
+      "phase": 0.2
+    },
+    {
+      "x": 236,
+      "y": 62,
+      "radius": 38,
+      "color": [
+        255,
+        86,
+        92
+      ],
+      "flickerAmp": 0.08,
+      "phase": 2.0
+    }
+  ],
+  "particles": {
+    "count": 10,
+    "rise": false,
+    "colors": [
+      [
+        220,
+        240,
+        210
+      ]
+    ]
+  },
+  "actors": [
+    {
+      "actor": "brenda",
+      "x": 236,
+      "y": 154,
+      "flipH": true
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "exit_subway_from_depot",
+      "name": "Sortie vers Hall du Métro",
+      "box": [
+        14,
+        24,
+        52,
+        128
+      ],
+      "walkTo": [
+        50,
+        154
+      ],
+      "defaultVerb": "walk_to",
+      "isExit": true,
+      "exit": {
+        "targetScene": "subway_concourse",
+        "spawn": [
+          368,
+          154
+        ],
+        "facingLeft": true,
+        "lookText": "Fuir ce néon beige vers la fraîcheur relative du Hall du Métro."
+      },
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Fuir ce néon beige vers la fraîcheur relative du Hall du Métro."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ticket_dispenser",
+      "name": "Distributeur de Tickets (#999)",
+      "box": [
+        90,
+        74,
+        30,
+        74
+      ],
+      "walkTo": [
+        104,
+        152
+      ],
+      "defaultVerb": "look_at",
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "L'afficheur rouge au-dessus de Brenda indique « 0042 », mais ce distributeur ne crache que le Ticket #999. L'optimisme façon OmniPoste."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "pick_up"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Je tire un slip. Ticket #999. Plus que 997 clients fantômes avant moi. Non merci."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "pull"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "triggerHotspot": {
+                "hotspot": "ticket_dispenser",
+                "verb": "pick_up"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shame_wall",
+      "name": "Mur de la Honte RH",
+      "box": [
+        104,
+        38,
+        72,
+        54
+      ],
+      "walkTo": [
+        142,
+        152
+      ],
+      "defaultVerb": "look_at",
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "« Coursiers Sous-Optimaux ». Tiens, ma photo de novembre : « Arthur Plume — Empathie Non Autorisée (A caressé le chien d'un client — 4,2 secondes perdues). »"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hr_binder",
+      "name": "Classeur Règlement RH",
+      "box": [
+        254,
+        86,
+        36,
+        36
+      ],
+      "walkTo": [
+        274,
+        154
+      ],
+      "defaultVerb": "look_at",
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "setFlag": "learned_bylaw_brenda"
+            },
+            {
+              "playSfx": "pickup"
+            },
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Un classeur enchaîné : « BOUCLIER DU COURSIER OMNIPOSTE ». Oh ! Page 77, Règlement 77-B :"
+              }
+            },
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "« Un coursier en Livraison Certifiée ne peut voir son colis saisi par injonction municipale sans Formulaire 99-Z en trois exemplaires ! » À garder au chaud pour Crumb !"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "triggerHotspot": {
+                "hotspot": "hr_binder",
+                "verb": "look_at"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "open"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "triggerHotspot": {
+                "hotspot": "hr_binder",
+                "verb": "look_at"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brenda_hs",
+      "name": "Superviseuse Brenda",
+      "box": [
+        216,
+        76,
+        38,
+        76
+      ],
+      "walkTo": [
+        190,
+        154
+      ],
+      "defaultVerb": "talk_to",
+      "isNpc": true,
+      "interactions": [
+        {
+          "verbs": [
+            "use",
+            "give"
+          ],
+          "items": [
+            "ticket_002"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "flag": "got_valid_badge"
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "brenda",
+                      "text": "Votre badge est déjà validé, Arthur. Retournez sur le terrain !"
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "if": {
+                      "when": [
+                        {
+                          "hasItem": "parking_ticket"
+                        }
+                      ],
+                      "then": [
+                        {
+                          "removeItem": "ticket_002"
+                        },
+                        {
+                          "removeItem": "parking_ticket"
+                        },
+                        {
+                          "removeItem": "expired_badge"
+                        },
+                        {
+                          "addItem": "valid_badge"
+                        },
+                        {
+                          "setFlag": "got_valid_badge"
+                        },
+                        {
+                          "setFlag": "learned_bylaw_brenda"
+                        },
+                        {
+                          "playSfx": "fanfare"
+                        },
+                        {
+                          "say": {
+                            "speaker": "artie",
+                            "text": "Contemplez : le Ticket #0042 ET un PV émis à 01h02 pour une infraction constatée à 01h15 !"
+                          }
+                        },
+                        {
+                          "say": {
+                            "speaker": "brenda",
+                            "text": "*GASP !* Émis treize minutes AVANT l'infraction ?! Oh, Arthur... un Paradoxe Administratif Temporel d'École ! Je suis bouleversée !"
+                          }
+                        },
+                        {
+                          "say": {
+                            "speaker": "brenda",
+                            "text": "*KA-TCHONK !* Badge Coursier Classe 4 revalidé ! Et si un avocat touche à votre colis sans Formulaire 99-Z en triple, citez-lui le Règlement OmniPoste 77-B !"
+                          }
+                        }
+                      ],
+                      "else": [
+                        {
+                          "say": {
+                            "speaker": "brenda",
+                            "text": "Parfait, Ticket #0042 ! Maintenant présentez-moi une preuve écrite d'anomalie horaire municipale — un document officiel à l'horodatage impossible — et je tamponne !"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use",
+            "give"
+          ],
+          "items": [
+            "parking_ticket"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "hasItem": "ticket_002"
+                  }
+                ],
+                "then": [
+                  {
+                    "triggerHotspot": {
+                      "hotspot": "brenda_hs",
+                      "verb": "use",
+                      "item": "ticket_002"
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "say": {
+                      "speaker": "brenda",
+                      "text": "Un horodatage délicieusement impossible, Arthur... mais sans le Ticket #0042, je ne peux légalement pas vous voir devant mon guichet !"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use",
+            "give"
+          ],
+          "items": [
+            "expired_badge"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "brenda",
+                "text": "Badge expiré ! Revenez avec le Ticket #0042 et une preuve écrite d'anomalie horaire municipale."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Superviseuse Brenda. 100 % humaine, mais plus robotique que M.A.R.V.-9. Prête à tout pour un paradoxe administratif dûment tamponné."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "talk_to"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "startDialogue": "dlg_brenda"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

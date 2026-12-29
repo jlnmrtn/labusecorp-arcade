@@ -1,0 +1,132 @@
+{
+  "id": "dlg_mako",
+  "speaker": "mako",
+  "rootNode": "root",
+  "onStart": [
+    {
+      "when": [
+        {
+          "flag": "fixed_kettle"
+        }
+      ],
+      "actions": [
+        {
+          "say": {
+            "speaker": "mako",
+            "text": "Ah, le saint patron du vrai tonkotsu ! Une fois ta retraite sauvée, les cinq premiers bols sont pour la maison !"
+          }
+        }
+      ],
+      "openNode": "root"
+    },
+    {
+      "actions": [
+        {
+          "say": {
+            "speaker": "mako",
+            "text": "Bienvenue chez Bouillon de Minuit & Octets ! Un bol de tristesse tiède ? Ma géniale « Marmite Intelligente » vient ENCORE de couper 14 minutes trop tôt !"
+          }
+        }
+      ],
+      "openNode": "root"
+    }
+  ],
+  "nodes": {
+    "root": {
+      "choices": [
+        {
+          "label": "Pourquoi ta marmite coupe-t-elle le feu toute seule ?",
+          "when": [
+            {
+              "notFlag": "fixed_kettle"
+            }
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "mako",
+                "text": "J'ai plaqué un job d'architecte cloud pour faire du vrai ramen 12 heures ! Et l'inspecteur m'a imposé une marmite Wi-Fi !"
+              }
+            },
+            {
+              "say": {
+                "speaker": "mako",
+                "text": "Dès que le Maire Vane avance les horloges de 14 minutes, elle croit que les 12 heures sont finies et coupe le gaz ! Il me faudrait un vieux blindage cuivre anti-ondes pour étouffer son antenne !"
+              }
+            }
+          ],
+          "nextNode": "root"
+        },
+        {
+          "label": "Par hasard, tu es passé au Dépôt OmniPoste aujourd'hui ?",
+          "when": [
+            {
+              "notFlag": "fixed_kettle"
+            }
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "mako",
+                "text": "M'EN PARLE PAS ! J'ai poireauté quatre heures devant Brenda avec le Ticket #0042 pour un sac de farine ! J'ai abandonné et je l'ai encore derrière la caisse !"
+              }
+            },
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "L'écran vient JUSTE de passer au #0042 ! Tu me le cèdes ?"
+              }
+            },
+            {
+              "say": {
+                "speaker": "mako",
+                "text": "Sauve mon bouillon de 12 heures de ce satané signal Wi-Fi, et le Ticket #0042 est à toi — avec un thermos de mon Bouillon Piment-Fantôme en prime !"
+              }
+            }
+          ],
+          "nextNode": "root"
+        },
+        {
+          "label": "Tu connais le sceau sur ce Colis Zéro ?",
+          "when": [
+            {
+              "hasItem": "parcel_zero"
+            }
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "mako",
+                "text": "Whoa — velours cacheté à la cire qui ronronne en si bémol ? Passe la porte à gauche chez le Vieux Grigori ! Si ça fait tic-tac ou si ça précède le Wi-Fi, Grigori connaît sa grand-mère."
+              }
+            }
+          ],
+          "nextNode": "root"
+        },
+        {
+          "label": "Qui enquête sur les sauts d'horloge du Maire Vane ?",
+          "actions": [
+            {
+              "say": {
+                "speaker": "mako",
+                "text": "Trixie, en bas dans le Hall du Métro ! Elle dévore trois bols pimentés à 2h du mat' en prouvant comment ces 14 minutes financent l'avocat Viktor Crumb."
+              }
+            }
+          ],
+          "nextNode": "root"
+        },
+        {
+          "label": "Tiens bon, Chef. Je reviens vite.",
+          "actions": [
+            {
+              "say": {
+                "speaker": "mako",
+                "text": "Courage, Artie ! Ne laisse pas la NutriPâte gagner !"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "id": "galleon_hold",
+  "title": "Cale du Galion Englouti",
+  "music": "voodoo",
+  "background": "bg_gt_hold.vimg",
+  "walkBounds": {
+    "minX": 52,
+    "maxX": 398,
+    "minY": 144,
+    "maxY": 171
+  },
+  "scaleTop": 1.24,
+  "scaleBottom": 1.44,
+  "walkPoly": [
+    [
+      52,
+      156
+    ],
+    [
+      126,
+      146
+    ],
+    [
+      262,
+      144
+    ],
+    [
+      268,
+      148
+    ],
+    [
+      332,
+      148
+    ],
+    [
+      340,
+      144
+    ],
+    [
+      388,
+      148
+    ],
+    [
+      398,
+      171
+    ],
+    [
+      52,
+      171
+    ]
+  ],
+  "navWaypoints": [
+    [
+      112,
+      160
+    ],
+    [
+      228,
+      158
+    ],
+    [
+      312,
+      160
+    ]
+  ],
+  "lights": [
+    {
+      "x": 336,
+      "y": 32,
+      "radius": 48,
+      "color": [
+        255,
+        206,
+        118
+      ],
+      "flickerAmp": 0.14,
+      "phase": 0.5
+    },
+    {
+      "x": 298,
+      "y": 106,
+      "radius": 50,
+      "color": [
+        102,
+        248,
+        236
+      ],
+      "flickerAmp": 0.18,
+      "phase": 1.6
+    }
+  ],
+  "particles": {
+    "count": 16,
+    "rise": true,
+    "colors": [
+      [
+        112,
+        248,
+        238
+      ],
+      [
+        255,
+        218,
+        142
+      ]
+    ]
+  },
+  "props": [
+    {
+      "type": "sparkle_ring",
+      "center": [
+        298,
+        108
+      ],
+      "radiusX": 18,
+      "radiusY": 10,
+      "count": 5,
+      "speed": 2.6,
+      "color": [
+        112,
+        255,
+        242,
+        215
+      ],
+      "when": [
+        {
+          "notFlag": "found_crystal"
+        }
+      ]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "to_beach_h",
+      "name": "Brèche vers la Plage",
+      "box": [
+        26,
+        46,
+        92,
+        114
+      ],
+      "walkTo": [
+        82,
+        160
+      ],
+      "defaultVerb": "walk_to",
+      "isExit": true,
+      "faceDir": -1,
+      "exit": {
+        "targetScene": "shipwreck_beach",
+        "spawn": [
+          212,
+          142
+        ],
+        "facingLeft": true,
+        "lookText": "Retour sur le sable argenté de la Plage du Galion Échoué."
+      }
+    },
+    {
+      "id": "astrolabe_chest",
+      "name": "Coffre-Astrolabe du Capitaine",
+      "box": [
+        264,
+        80,
+        70,
+        66
+      ],
+      "walkTo": [
+        298,
+        156
+      ],
+      "defaultVerb": "open",
+      "faceDir": 0,
+      "interactions": [
+        {
+          "when": [
+            {
+              "flag": "found_crystal"
+            }
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Le Coffre-Astrolabe est ouvert — son précieux Cristal de Marée Solaire est déjà avec moi !"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use",
+            "open"
+          ],
+          "items": [
+            "coral_key"
+          ],
+          "actions": [
+            {
+              "removeItem": "coral_key"
+            },
+            {
+              "setFlag": "found_crystal"
+            },
+            {
+              "addItem": "tide_crystal"
+            },
+            {
+              "playSfx": "fanfare"
+            },
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "CLAC ! La Clé de Corail tourne avec un accord cristallin ! À l'intérieur brille le légendaire Cristal de Marée Solaire !"
+              }
+            },
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Avec ce prisme, je vais pouvoir rallumer la Lentille de Fresnel au Sommet du Phare Solaire !"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "open",
+            "use"
+          ],
+          "when": [
+            {
+              "hasItem": "coral_key"
+            }
+          ],
+          "actions": [
+            {
+              "triggerHotspot": {
+                "hotspot": "astrolabe_chest",
+                "verb": "use",
+                "item": "coral_key"
+              }
+            }
+          ]
+        },
+        {
+          "items": [
+            "any_item"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Non, cette serrure turquoise gravée d'algues demande une véritable Clé de Corail Ancienne."
+              }
+            }
+          ]
+        },
+        {
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Un coffre d'astrolabe orné d'une serrure en corail lumineux ! Il me faut une Clé de Corail Ancienne — sûrement cachée dans les Catacombes sous le Sanctuaire d'Oracla Nyx."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sunken_cannons",
+      "name": "Canons Recouverts de Corail",
+      "box": [
+        196,
+        94,
+        62,
+        48
+      ],
+      "walkTo": [
+        226,
+        152
+      ],
+      "defaultVerb": "look_at",
+      "faceDir": 0,
+      "interactions": [
+        {
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "La nature a transformé ces vieux canons de guerre en récifs vivants. Franchement, c'est beaucoup plus joli comme ça !"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "backgroundColor": [
+    16,
+    20,
+    46
+  ]
+}

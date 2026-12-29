@@ -1,0 +1,40 @@
+{
+  "games": [
+    {
+      "id": "contre_signature",
+      "dir": "contre_signature",
+      "title": "CONTRE SIGNATURE",
+      "eyebrow": "SECTEUR 9 - NÉO-VERVEINE",
+      "subtitle": "UNE COMÉDIE CYBERPUNK-NOIRE & BUREAUCRATIQUE",
+      "tagline": "9 LIEUX - 14 MINUTES VOLÉES - UN COLIS QUI RONRONNE",
+      "windowTitle": "Contre Signature  -  Néo-Verveine (Secteur 9)",
+      "cover": "packs/contre_signature/cover.png",
+      "manifest": "packs/contre_signature/manifest.json",
+      "sceneCount": 9,
+      "dialogueCount": 7,
+      "itemCount": 21,
+      "hasDuel": true,
+      "totalBytes": 22911578,
+      "language": "FR",
+      "accent": "#ff4d94"
+    },
+    {
+      "id": "green_tide",
+      "dir": "green_tide",
+      "title": "LA MARÉE DE DEMAIN",
+      "eyebrow": "LES CARAÏBES D'AURÉLIA",
+      "subtitle": "UNE GRANDE ODYSSÉE ÉCO-PIRATE SUR L'ARCHIPEL D'AURÉLIA",
+      "tagline": "4 ÎLES - 12 SCÈNES - SAUVEZ LES OCÉANS !",
+      "windowTitle": "La Marée de Demain  -  Custom Adventure",
+      "cover": "packs/green_tide/cover.png",
+      "manifest": "packs/green_tide/manifest.json",
+      "sceneCount": 12,
+      "dialogueCount": 5,
+      "itemCount": 13,
+      "hasDuel": true,
+      "totalBytes": 27048531,
+      "language": "FR",
+      "accent": "#2fd8a8"
+    }
+  ]
+}

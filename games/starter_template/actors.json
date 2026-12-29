@@ -1,0 +1,39 @@
+{
+  "actors": [
+    {
+      "id": "hero",
+      "name": "EXPLORER",
+      "sprite": "spr_julian.vimg",
+      "frameW": 28,
+      "frameH": 48,
+      "portrait": "port_julian.vimg",
+      "speechColor": [255, 248, 224],
+      "borderColor": [244, 198, 92],
+      "portraitRight": false,
+      "idleFrame": 0,
+      "idleAltFrame": 1,
+      "idleCyclePeriod": 4.8,
+      "idleAltThreshold": 4.0,
+      "talkFrame": 5,
+      "walkFrames": [2, 3, 4, 3],
+      "speechOffsetY": -52
+    },
+    {
+      "id": "keeper",
+      "name": "KEEPER",
+      "sprite": "spr_isolde.vimg",
+      "frameW": 28,
+      "frameH": 48,
+      "portrait": "port_isolde.vimg",
+      "speechColor": [102, 240, 222],
+      "borderColor": [102, 240, 222],
+      "portraitRight": true,
+      "idleFrame": 0,
+      "idleAltFrame": 1,
+      "idleCyclePeriod": 5.0,
+      "idleAltThreshold": 4.2,
+      "talkFrame": 2,
+      "speechPos": [230, 62]
+    }
+  ]
+}

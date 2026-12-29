@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "id": "brass_key",
+      "name": "Lighthouse Key",
+      "icon": "icon_oiled_key.vimg",
+      "lookDesc": "A heavy brass key tagged 'BEACON CONSOLE'."
+    },
+    {
+      "id": "sea_charm",
+      "name": "Keeper's Sea Charm",
+      "icon": "icon_ring.vimg",
+      "lookDesc": "A lucky token from the Lighthouse Keeper."
+    }
+  ],
+  "combinations": [
+    {
+      "items": ["brass_key", "sea_charm"],
+      "actions": [
+        { "say": { "speaker": "hero", "text": "Nice keychain idea, though the key works fine on its own!" } }
+      ]
+    }
+  ]
+}

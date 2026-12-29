@@ -1,0 +1,447 @@
+{
+  "id": "rooftop_clocktower",
+  "title": "Clocher du Toit - Chronomètre Civique",
+  "music": "noir_alley",
+  "background": "bg_cs_rooftop.vimg",
+  "backgroundColor": [
+    10,
+    14,
+    34
+  ],
+  "walkBounds": {
+    "minX": 44,
+    "maxX": 392,
+    "minY": 148,
+    "maxY": 168
+  },
+  "walkPoly": [
+    [
+      44,
+      154
+    ],
+    [
+      66,
+      148
+    ],
+    [
+      148,
+      148
+    ],
+    [
+      156,
+      152
+    ],
+    [
+      284,
+      152
+    ],
+    [
+      292,
+      148
+    ],
+    [
+      392,
+      154
+    ],
+    [
+      392,
+      168
+    ],
+    [
+      44,
+      168
+    ]
+  ],
+  "scaleTop": 1.08,
+  "scaleBottom": 1.24,
+  "navWaypoints": [
+    [
+      68,
+      158
+    ],
+    [
+      176,
+      158
+    ],
+    [
+      292,
+      158
+    ]
+  ],
+  "lights": [
+    {
+      "x": 220,
+      "y": 78,
+      "radius": 84,
+      "color": [
+        96,
+        232,
+        255
+      ],
+      "flickerAmp": 0.24,
+      "phase": 0.4
+    },
+    {
+      "x": 220,
+      "y": 78,
+      "radius": 52,
+      "color": [
+        255,
+        206,
+        108
+      ],
+      "flickerAmp": 0.14,
+      "phase": 2.1
+    }
+  ],
+  "particles": {
+    "count": 32,
+    "rise": false,
+    "colors": [
+      [
+        128,
+        226,
+        255
+      ],
+      [
+        255,
+        198,
+        128
+      ],
+      [
+        230,
+        168,
+        255
+      ]
+    ]
+  },
+  "actors": [
+    {
+      "actor": "vexia",
+      "x": 324,
+      "y": 152,
+      "flipH": true
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "exit_penthouse_from_roof",
+      "name": "Retour Penthouse 99",
+      "box": [
+        18,
+        52,
+        44,
+        102
+      ],
+      "walkTo": [
+        52,
+        154
+      ],
+      "defaultVerb": "walk_to",
+      "isExit": true,
+      "exit": {
+        "targetScene": "penthouse_foyer",
+        "spawn": [
+          348,
+          154
+        ],
+        "facingLeft": true,
+        "lookText": "La porte blindée qui redescend vers le Penthouse 99."
+      },
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "La porte blindée qui redescend vers le Penthouse 99."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chronometer",
+      "name": "Console du Chronomètre Civique",
+      "box": [
+        146,
+        10,
+        142,
+        134
+      ],
+      "walkTo": [
+        216,
+        154
+      ],
+      "defaultVerb": "look_at",
+      "interactions": [
+        {
+          "verbs": [
+            "use",
+            "give"
+          ],
+          "items": [
+            "insulated_wrench"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "flag": "removed_overclock_chip"
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "La puce truquée est déjà partie dans les nuages ! Maintenant, place au Balancier de 1924 !"
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "setFlag": "removed_overclock_chip"
+                  },
+                  {
+                    "playSfx": "sword_clash"
+                  },
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Une dernière mission pour la clé à molette en caoutchouc ! *CRAC ! PZZZZT !* Adieu, Heure d'Été Dynamique !"
+                    }
+                  },
+                  {
+                    "say": {
+                      "speaker": "vexia",
+                      "text": "En plein dans le mille ! Le logement est libre — installez le Balancier Maître de 1924, Arthur !"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use",
+            "give"
+          ],
+          "items": [
+            "master_pendulum"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "notFlag": "removed_overclock_chip"
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Impossible d'insérer le Balancier de 1924 tant que la Puce Overclock sous tension du Maire bloque le logement ! Je dois l'arracher avec ma Clé Isolée d'abord."
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "removeItem": "master_pendulum"
+                  },
+                  {
+                    "setFlag": "restored_city_time"
+                  },
+                  {
+                    "playSfx": "fanfare"
+                  },
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Tout doucement... sans secouer, et surtout sans le complimenter. Fais juste ton boulot, petit balancier suisse."
+                    }
+                  },
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "*CLONK ! VRRRR... BONG !! BONG !! BONG !!* Toutes les horloges de Néo-Verveine viennent de se recaler ensemble sur 03h00 pile !"
+                    }
+                  },
+                  {
+                    "say": {
+                      "speaker": "vexia",
+                      "text": "L'heure véritable ! Mon audit vient de tomber sur tous les holo-écrans : la carrière du Maire Vane vient d'expirer encore plus vite que votre badge !"
+                    }
+                  },
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Attendez — est-ce que ça veut dire qu'on me rend mes quatorze minutes ?"
+                    }
+                  },
+                  {
+                    "say": {
+                      "speaker": "vexia",
+                      "text": "Mieux : voici un pourboire de 4,50 crédits — et demain matin, je fais passer OmniPoste sur un contrat en service de JOUR pour vous !"
+                    }
+                  },
+                  {
+                    "triggerEnding": true
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "flag": "removed_overclock_chip"
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Le logement central du Chronomètre est libre et prêt à recevoir le Balancier Maître de 1924 !"
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Le Chronomètre Civique Maître ! Le Maire Vane a enfoncé une puce en plastique « Heure Dynamique » sous tension dans le logement central ! Il faut l'arracher avec ma clé isolée !"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "flag": "removed_overclock_chip"
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Je dois utiliser le Balancier de 1924 sur la console pour restaurer l'heure véritable !"
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Aïe, ça crépite ! Je dois arracher cette Puce Overclock sous tension avec ma Clé Isolée !"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vexia_roof_hs",
+      "name": "Baronne Vexia",
+      "box": [
+        306,
+        82,
+        36,
+        72
+      ],
+      "walkTo": [
+        284,
+        154
+      ],
+      "defaultVerb": "talk_to",
+      "isNpc": true,
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "La Baronne Vexia contemple Néo-Verveine sous la pluie, prête à publier son audit explosif."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "talk_to"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "flag": "removed_overclock_chip"
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "vexia",
+                      "text": "Le logement est libre ! Insérez le Balancier Maître de 1924 dans la Console du Chronomètre, Arthur !"
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "say": {
+                      "speaker": "vexia",
+                      "text": "Arrachez d'abord la Puce Overclock sous tension du Maire avec votre Clé Isolée, puis insérez le Balancier de 1924 !"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

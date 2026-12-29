@@ -1,0 +1,870 @@
+{
+  "id": "raindrop_alley",
+  "title": "Ruelle Pluie-Fine (Secteur 9)",
+  "music": "noir_alley",
+  "background": "bg_cs_alley.vimg",
+  "backgroundColor": [
+    10,
+    14,
+    28
+  ],
+  "walkBounds": {
+    "minX": 24,
+    "maxX": 402,
+    "minY": 145,
+    "maxY": 160
+  },
+  "walkPoly": [
+    [
+      24,
+      146
+    ],
+    [
+      220,
+      146
+    ],
+    [
+      228,
+      151
+    ],
+    [
+      306,
+      151
+    ],
+    [
+      314,
+      146
+    ],
+    [
+      402,
+      146
+    ],
+    [
+      402,
+      160
+    ],
+    [
+      24,
+      160
+    ]
+  ],
+  "scaleTop": 0.94,
+  "scaleBottom": 1.08,
+  "navWaypoints": [
+    [
+      74,
+      154
+    ],
+    [
+      164,
+      154
+    ],
+    [
+      268,
+      155
+    ],
+    [
+      354,
+      154
+    ]
+  ],
+  "lights": [
+    {
+      "x": 48,
+      "y": 86,
+      "radius": 52,
+      "color": [
+        255,
+        148,
+        72
+      ],
+      "flickerAmp": 0.14,
+      "phase": 0.4
+    },
+    {
+      "x": 146,
+      "y": 92,
+      "radius": 44,
+      "color": [
+        76,
+        226,
+        255
+      ],
+      "flickerAmp": 0.1,
+      "phase": 1.7
+    },
+    {
+      "x": 232,
+      "y": 70,
+      "radius": 40,
+      "color": [
+        248,
+        92,
+        188
+      ],
+      "flickerAmp": 0.18,
+      "phase": 2.9
+    },
+    {
+      "x": 382,
+      "y": 94,
+      "radius": 56,
+      "color": [
+        255,
+        218,
+        128
+      ],
+      "flickerAmp": 0.08,
+      "phase": 4.1
+    }
+  ],
+  "particles": {
+    "count": 28,
+    "rise": false,
+    "colors": [
+      [
+        128,
+        220,
+        255
+      ],
+      [
+        220,
+        168,
+        255
+      ],
+      [
+        200,
+        236,
+        255
+      ]
+    ]
+  },
+  "actors": [
+    {
+      "actor": "roucoul",
+      "x": 203,
+      "y": 75,
+      "shadow": false,
+      "scaleOverride": 0.94
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "exit_noodle",
+      "name": "Bar à Ramen (Bouillon & Octets)",
+      "box": [
+        4,
+        48,
+        102,
+        92
+      ],
+      "walkTo": [
+        56,
+        148
+      ],
+      "defaultVerb": "walk_to",
+      "isExit": true,
+      "exit": {
+        "targetScene": "noodle_bar",
+        "spawn": [
+          368,
+          152
+        ],
+        "facingLeft": true,
+        "lookText": "« Bouillon de Minuit & Octets ». L'odeur du tonkotsu arrive presque à couvrir celle de l'ozone et de la misère administrative."
+      },
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "« Bouillon de Minuit & Octets ». L'odeur du tonkotsu arrive presque à couvrir celle de l'ozone et de la misère administrative."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exit_subway",
+      "name": "Escaliers du Métro Secteur 9",
+      "box": [
+        116,
+        48,
+        66,
+        86
+      ],
+      "walkTo": [
+        146,
+        148
+      ],
+      "defaultVerb": "walk_to",
+      "isExit": true,
+      "exit": {
+        "targetScene": "subway_concourse",
+        "spawn": [
+          56,
+          152
+        ],
+        "facingLeft": false,
+        "lookText": "Les escaliers vers le Hall du Métro Secteur 9 — et, au bout du tunnel est, le terrible Dépôt de Nuit OmniPoste."
+      },
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Les escaliers vers le Hall du Métro Secteur 9 — et, au bout du tunnel est, le terrible Dépôt de Nuit OmniPoste."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vending_machine",
+      "name": "Distributeur NutriPâte 3000",
+      "box": [
+        186,
+        75,
+        36,
+        63
+      ],
+      "walkTo": [
+        204,
+        148
+      ],
+      "defaultVerb": "look_at",
+      "interactions": [
+        {
+          "verbs": [
+            "use",
+            "give"
+          ],
+          "items": [
+            "metro_token"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "flag": "bought_zen_mist"
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Le bac à camomille est vide maintenant."
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "removeItem": "metro_token"
+                  },
+                  {
+                    "addItem": "zen_mist"
+                  },
+                  {
+                    "setFlag": "bought_zen_mist"
+                  },
+                  {
+                    "playSfx": "pickup"
+                  },
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "CLING ! VRRRR ! CLONK ! Une bombe de « Brume Ultra-Zen Camomille — Pour Travailleurs Précaires au Bord de l'Implosion » ! Ça sent le spa de milliardaire."
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "notFlag": "bought_zen_mist"
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Un distributeur NutriPâte 3000. Parfums : « Beige », « Beige Tiède », et tout en bas : « BRUME ULTRA-ZEN CAMOMILLE — 1 JETON DE MÉTRO »."
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Il ne reste plus que de la NutriPâte Saveur Neutre. Pas même si on me paie."
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "flag": "bought_zen_mist"
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "J'ai déjà pris la seule chose fréquentable de cette machine."
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Il exige un Jeton de Métro à 1 crédit. Ma puce bancaire OmniPoste est bloquée depuis le dernier « Mardi Micro-Taxe » du Maire."
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "push"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Je lui donne un petit coup d'épaule. Il m'affiche « AGRESSION MATÉRIELLE — AMENDE 50 CRÉDITS ». On va arrêter."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roucoul_hs",
+      "name": "Roucoul (Pigeon-Drone)",
+      "box": [
+        192,
+        54,
+        22,
+        20
+      ],
+      "walkTo": [
+        204,
+        148
+      ],
+      "defaultVerb": "talk_to",
+      "isNpc": true,
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Un pigeon gris dodu, totalement immobile — sauf pour la petite LED rouge qui clignote sous son aile et le code-barres gravé sur son bec."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "pick_up"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Pas envie de me faire picorer par un drone municipal à bec en titane. Ma mutuelle ne couvre que les coupures de papier."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "talk_to"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "incCounter": "roucoul_chat"
+            },
+            {
+              "if": {
+                "when": [
+                  {
+                    "counterMod": {
+                      "name": "roucoul_chat",
+                      "mod": 3,
+                      "eq": 1
+                    }
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Salut l'ami. Nuit difficile ?"
+                    }
+                  },
+                  {
+                    "say": {
+                      "speaker": "roucoul",
+                      "text": "ROU-ROU. JE SUIS UN CITOYEN AVIAIRE 100 % ORGANIQUE. NE PAS INSPECTER MON COMPARTIMENT À PILES. ROU-ROU."
+                    }
+                  },
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Compris. Continue ton incroyable travail d'oiseau."
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "if": {
+                      "when": [
+                        {
+                          "counterMod": {
+                            "name": "roucoul_chat",
+                            "mod": 3,
+                            "eq": 2
+                          }
+                        }
+                      ],
+                      "then": [
+                        {
+                          "say": {
+                            "speaker": "artie",
+                            "text": "Petite question : c'est le Maire Vane qui t'envoie espionner cette ruelle ?"
+                          }
+                        },
+                        {
+                          "say": {
+                            "speaker": "roucoul",
+                            "text": "NÉGATIF. JE CHERCHE DES UNITÉS-PAIN. AU PASSAGE, MERCI DE NE PAS ENTRER À LA FLÈCHE AVEC DES COLIS NON DÉCLARÉS. ROU-ROU."
+                          }
+                        },
+                        {
+                          "say": {
+                            "speaker": "artie",
+                            "text": "Discret comme un parpaing dans un pare-brise."
+                          }
+                        }
+                      ],
+                      "else": [
+                        {
+                          "say": {
+                            "speaker": "roucoul",
+                            "text": "ROU-ROU. MA GARANTIE A EXPIRÉ QUAND L'HORLOGE A SAUTÉ. JE FAIS DÉSORMAIS DE LA DÉMISSION SILENCIEUSE. ROU-ROU."
+                          }
+                        },
+                        {
+                          "say": {
+                            "speaker": "artie",
+                            "text": "Franchement ? Respect."
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clock_post",
+      "name": "Horloge Municipale",
+      "box": [
+        224,
+        24,
+        32,
+        118
+      ],
+      "walkTo": [
+        238,
+        154
+      ],
+      "defaultVerb": "look_at",
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "L'Horloge Numérique du Secteur 9. Elle vient de sauter de 01h15 à 01h18, d'hésiter, puis de bondir à 01h21. Le Maire Vane appelle ça « l'Heure d'Été Dynamique »."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "push"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "J'adorerais reculer mon service d'une heure, mais elle est scellée dans du béton armé."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Impossible à régler d'ici : tout le quartier est piloté depuis le Chronomètre Civique au sommet de la Flèche de Verre."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scooter",
+      "name": "Scooter OmniPoste",
+      "box": [
+        254,
+        96,
+        48,
+        48
+      ],
+      "walkTo": [
+        278,
+        155
+      ],
+      "defaultVerb": "open",
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "notFlag": "looted_scooter"
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Mon fidèle OmniScoot 2019. Coincé par un sabot jaune municipal et un PV tout frais ! Je me suis garé à 00h59 ! Voyons voir ce PV et ma sacoche à outils..."
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Mon pauvre scooter immobilisé par dix kilos d'acier jaune. Retour à la marche à pied, comme au XIXe siècle."
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "pick_up"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "notFlag": "looted_scooter"
+                  }
+                ],
+                "then": [
+                  {
+                    "setFlag": "looted_scooter"
+                  },
+                  {
+                    "addItem": "parking_ticket"
+                  },
+                  {
+                    "addItem": "steel_wrench"
+                  },
+                  {
+                    "playSfx": "pickup"
+                  },
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Lisons ce chef-d'œuvre : « Émis à 01h02 pour dépassement constaté à 01h15. » Ils m'ont verbalisé treize minutes dans le futur ! Je garde ce PV — et je prends ma clé à molette sous la selle !"
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "J'ai déjà pris le PV impossible et ma clé à molette. Le sabot, lui, pèse trop lourd pour mes poches."
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "open"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "triggerHotspot": {
+                "hotspot": "scooter",
+                "verb": "pick_up"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "notFlag": "looted_scooter"
+                  }
+                ],
+                "then": [
+                  {
+                    "triggerHotspot": {
+                      "hotspot": "scooter",
+                      "verb": "pick_up"
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Pas près de démarrer avec ce sabot jaune sur la roue avant."
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exit_lobby",
+      "name": "Hall de la Flèche de Verre",
+      "box": [
+        316,
+        46,
+        98,
+        102
+      ],
+      "walkTo": [
+        364,
+        154
+      ],
+      "defaultVerb": "walk_to",
+      "isExit": true,
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Les portes monumentales de la Flèche de Verre. Penthouse 99 est tout en haut — le seul endroit entre moi et ma retraite."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "walk_to"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "playSfx": "door"
+            },
+            {
+              "enterScene": {
+                "scene": "spire_lobby",
+                "spawn": [
+                  64,
+                  152
+                ],
+                "facingLeft": false
+              }
+            },
+            {
+              "if": {
+                "when": [
+                  {
+                    "notFlag": "heard_intercom_hook"
+                  }
+                ],
+                "then": [
+                  {
+                    "setFlag": "heard_intercom_hook"
+                  },
+                  {
+                    "playSfx": "rimshot"
+                  },
+                  {
+                    "say": {
+                      "speaker": "vexia",
+                      "text": "—KZZT— Le hall ?! M.A.R.V. ?! C'est mon coursier OmniPoste ?! NE LAISSEZ PAS ce petit avocat huileux toucher au Colis Zéro !"
+                    }
+                  },
+                  {
+                    "say": {
+                      "speaker": "aura",
+                      "text": "Doux rappel, Baronne : dépasser 62 décibels ajoute quinze minutes à votre Pause Bien-Être. Inspirons la paix, expirons le contentieux."
+                    }
+                  },
+                  {
+                    "say": {
+                      "speaker": "vexia",
+                      "text": "A.U.R.A., JE VAIS TE DÉBRANCHER AU COUTEAU À BEURRE— —KZZT—"
+                    }
+                  },
+                  {
+                    "say": {
+                      "speaker": "marv",
+                      "text": "Bonsoir, Monsieur ! Veuillez ignorer les hurlements apaisants du Penthouse 99. Bienvenue à la Flèche de Verre !"
+                    }
+                  },
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "...Eh bien, voilà une livraison qui s'annonce tout en douceur."
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "open"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "triggerHotspot": {
+                "hotspot": "exit_lobby",
+                "verb": "walk_to"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "id": "mangrove_lagoon",
+  "title": "Lagon des Mangroves Bioluminescentes",
+  "music": "overlook",
+  "background": "bg_gt_mangrove.vimg",
+  "walkBounds": {
+    "minX": 24,
+    "maxX": 408,
+    "minY": 148,
+    "maxY": 171
+  },
+  "scaleTop": 1.24,
+  "scaleBottom": 1.42,
+  "walkPoly": [
+    [
+      24,
+      152
+    ],
+    [
+      86,
+      148
+    ],
+    [
+      408,
+      148
+    ],
+    [
+      408,
+      171
+    ],
+    [
+      24,
+      171
+    ]
+  ],
+  "navWaypoints": [
+    [
+      96,
+      160
+    ],
+    [
+      216,
+      160
+    ],
+    [
+      344,
+      160
+    ]
+  ],
+  "waterRects": [
+    [
+      194,
+      108,
+      86,
+      32
+    ]
+  ],
+  "lights": [
+    {
+      "x": 148,
+      "y": 106,
+      "radius": 44,
+      "color": [
+        255,
+        118,
+        86
+      ],
+      "flickerAmp": 0.16,
+      "phase": 0.4
+    },
+    {
+      "x": 354,
+      "y": 96,
+      "radius": 56,
+      "color": [
+        154,
+        255,
+        168
+      ],
+      "flickerAmp": 0.18,
+      "phase": 1.8
+    }
+  ],
+  "particles": {
+    "count": 22,
+    "rise": true,
+    "colors": [
+      [
+        156,
+        255,
+        168
+      ],
+      [
+        255,
+        224,
+        126
+      ]
+    ]
+  },
+  "props": [
+    {
+      "type": "sparkle_ring",
+      "center": [
+        146,
+        98
+      ],
+      "radiusX": 14,
+      "radiusY": 14,
+      "count": 4,
+      "speed": 2.6,
+      "color": [
+        255,
+        108,
+        88,
+        210
+      ],
+      "when": [
+        {
+          "notFlag": "saved_mangroves"
+        }
+      ]
+    },
+    {
+      "type": "sparkle_ring",
+      "center": [
+        354,
+        98
+      ],
+      "radiusX": 14,
+      "radiusY": 12,
+      "count": 5,
+      "speed": 2.4,
+      "color": [
+        168,
+        255,
+        154,
+        220
+      ],
+      "when": [
+        {
+          "flag": "saved_mangroves"
+        },
+        {
+          "notFlag": "got_mangrove_seed"
+        }
+      ]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "to_beach_m",
+      "name": "Retour vers la Plage",
+      "box": [
+        0,
+        116,
+        48,
+        56
+      ],
+      "walkTo": [
+        42,
+        162
+      ],
+      "defaultVerb": "walk_to",
+      "isExit": true,
+      "faceDir": -1,
+      "exit": {
+        "targetScene": "shipwreck_beach",
+        "spawn": [
+          376,
+          154
+        ],
+        "facingLeft": true,
+        "lookText": "Le sentier qui ramène à la Plage du Galion Échoué."
+      }
+    },
+    {
+      "id": "mangrove_pipe",
+      "name": "Vanne de Rejet du Syndicat",
+      "box": [
+        104,
+        68,
+        84,
+        66
+      ],
+      "walkTo": [
+        148,
+        156
+      ],
+      "defaultVerb": "close",
+      "faceDir": 0,
+      "interactions": [
+        {
+          "when": [
+            {
+              "flag": "saved_mangroves"
+            }
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "La conduite clandestine de Vane est fermée à double tour ! Le lagon redevient déjà limpide et lumineux."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "close",
+            "use",
+            "push",
+            "pull"
+          ],
+          "actions": [
+            {
+              "setFlag": "saved_mangroves"
+            },
+            {
+              "playSfx": "fanfare"
+            },
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "HIIISSE... CRAC ! J'ai bloqué le volant de cette sale conduite clandestine du Syndicat ! Plus une goutte de boue noire dans la nurserie des mangroves !"
+              }
+            },
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Regardez l'autel de pierre à droite : la Graine de Mangrove Sacrée rayonne de gratitude ! Je peux aller la cueillir."
+              }
+            }
+          ]
+        },
+        {
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Un tuyau rouillé du Syndicat du Smog qui déverse de l'huile noire en cachette ! Ce gros volant rouge a l'air de pouvoir se fermer à la main."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mangrove_shrine",
+      "name": "Autel de la Graine de Mangrove",
+      "box": [
+        326,
+        56,
+        62,
+        82
+      ],
+      "walkTo": [
+        354,
+        156
+      ],
+      "defaultVerb": "pick_up",
+      "faceDir": 0,
+      "interactions": [
+        {
+          "when": [
+            {
+              "flag": "got_mangrove_seed"
+            }
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "L'autel des mangroves baigne dans un rayon de lune paisible. Je vais planter sa graine sacrée dans les Catacombes de Corail !"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "pick_up",
+            "use",
+            "pull"
+          ],
+          "when": [
+            {
+              "flag": "saved_mangroves"
+            }
+          ],
+          "actions": [
+            {
+              "setFlag": "got_mangrove_seed"
+            },
+            {
+              "addItem": "mangrove_seed"
+            },
+            {
+              "playSfx": "pickup"
+            },
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "J'ai recueilli la Graine de Mangrove Sacrée ! Elle pulse doucement dans ma main — parfait pour réveiller le Berceau des Catacombes de Corail."
+              }
+            }
+          ]
+        },
+        {
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Une pousse de mangrove dorée veille sur le lagon. Hors de question de la toucher tant que cette vanne de pollution à gauche empoisonne ses racines !"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "backgroundColor": [
+    16,
+    20,
+    46
+  ]
+}

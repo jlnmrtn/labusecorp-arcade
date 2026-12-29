@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velvet Game Pack Studio</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <strong>Game Pack Studio</strong>
+      <select id="gameSelect" title="Select Game Pack"></select>
+      <button id="btnNewGame" class="btn accent">+ New Game</button>
+    </div>
+
+    <nav class="tabs" id="mainTabs">
+      <button class="tab active" data-tab="scene">Scene &amp; Tiles</button>
+      <button class="tab" data-tab="dialogues">Dialogues</button>
+      <button class="tab" data-tab="items">Objects &amp; Items</button>
+      <button class="tab" data-tab="actors">Actors &amp; Assets</button>
+      <button class="tab" data-tab="settings">Game &amp; UI</button>
+    </nav>
+
+    <div class="actions">
+      <span id="dirtyBadge" class="badge hidden">Unsaved</span>
+      <button id="btnSave" class="btn primary">Save</button>
+      <button id="btnValidate" class="btn">Validate</button>
+      <button id="btnSync" class="btn" title="Sync pack into romfs/ for Switch &amp; default build">Sync romfs</button>
+      <button id="btnPlay" class="btn play">Play</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- TAB 1: SCENE & TILE PAINTER -->
+    <section id="tab-scene" class="tab-panel active scene-layout">
+      <aside class="panel left-panel">
+        <div class="panel-section">
+          <div class="section-head">
+            <h3>Scenes</h3>
+            <button id="btnAddScene" class="btn sm">+ Scene</button>
+          </div>
+          <div id="sceneList" class="item-list"></div>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-head">
+            <h3>Tile Layers</h3>
+            <button id="btnAddLayer" class="btn sm">+ Layer</button>
+          </div>
+          <div id="layerList" class="item-list"></div>
+          <div id="layerOptions" class="layer-opts hidden">
+            <label class="row">
+              <span>Tileset</span>
+              <select id="layerTileset"></select>
+            </label>
+            <div class="row checks">
+              <label><input type="checkbox" id="layerFg" /> Foreground</label>
+              <label><input type="checkbox" id="layerCol" /> Solid Layer</label>
+            </div>
+            <button id="btnDeleteLayer" class="btn sm danger">Remove Layer</button>
+          </div>
+        </div>
+
+        <div class="panel-section palette-section">
+          <div class="section-head">
+            <h3>Tileset Palette</h3>
+            <button id="btnGenTileset" class="btn sm">+ Theme Tiles</button>
+          </div>
+          <div id="tilePalette" class="tile-palette"></div>
+          <div id="tileMetaBox" class="tile-meta hidden">
+            <div class="meta-title">Tile #<span id="selTileId">1</span></div>
+            <div class="row checks">
+              <label><input type="checkbox" id="tileSolid" /> Solid</label>
+              <label><input type="checkbox" id="tileWater" /> Water</label>
+            </div>
+            <label class="row">
+              <span>Anim</span>
+              <input type="text" id="tileAnim" placeholder="e.g. 2,3" />
+            </label>
+          </div>
+        </div>
+      </aside>
+
+      <div class="canvas-stage">
+        <div class="canvas-toolbar">
+          <div class="tool-group">
+            <button class="tool active" data-tool="brush" title="Paint Tile (B)">Brush</button>
+            <button class="tool" data-tool="fill" title="Flood Fill (G)">Fill</button>
+            <button class="tool" data-tool="eraser" title="Erase Tile (E)">Erase</button>
+            <button class="tool" data-tool="eyedropper" title="Pick Tile (I)">Pick</button>
+            <span class="sep"></span>
+            <button class="tool" data-tool="hotspot" title="Draw / Move Hotspot Box (H)">Hotspot</button>
+            <button class="tool" data-tool="walkto" title="Set Selected Hotspot Walk Point (W)">WalkTo</button>
+          </div>
+          <div class="tool-group">
+            <button id="btnUndo" class="btn sm" title="Undo (Cmd/Ctrl+Z)">Undo</button>
+            <label class="toggle"><input type="checkbox" id="chkGrid" checked /> Grid</label>
+            <label class="toggle"><input type="checkbox" id="chkHotspots" checked /> Hotspots</label>
+            <label class="toggle"><input type="checkbox" id="chkSolid" /> Collision</label>
+            <select id="zoomSelect" title="Canvas Zoom">
+              <option value="2" selected>2x (852x348)</option>
+              <option value="3">3x (1278x522)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="sceneCanvas" width="426" height="174"></canvas>
+        </div>
+
+        <div class="canvas-statusbar">
+          <span id="cursorStatus">Pos: 0, 0 | Tile: 0, 0</span>
+          <span id="toolHint">Left-drag to paint tile, Right-click to erase</span>
+        </div>
+      </div>
+
+      <aside class="panel right-panel">
+        <div class="panel-section">
+          <h3>Scene Properties</h3>
+          <label class="field"><span>Title</span><input type="text" id="scTitle" /></label>
+          <div class="grid2">
+            <label class="field">
+              <span>Music</span>
+              <select id="scMusic">
+                <option value="overlook">overlook</option>
+                <option value="tavern">tavern</option>
+                <option value="voodoo">voodoo</option>
+                <option value="pier">pier</option>
+                <option value="duel">duel</option>
+                <option value="title">title</option>
+                <option value="victory">victory</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Background (.vimg)</span>
+              <select id="scBg"></select>
+            </label>
+          </div>
+          <div class="grid4">
+            <label class="field"><span>MinX</span><input type="number" id="scMinX" /></label>
+            <label class="field"><span>MaxX</span><input type="number" id="scMaxX" /></label>
+            <label class="field"><span>MinY</span><input type="number" id="scMinY" /></label>
+            <label class="field"><span>MaxY</span><input type="number" id="scMaxY" /></label>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-head">
+            <h3>Hotspots</h3>
+            <button id="btnAddHotspot" class="btn sm">+ Hotspot</button>
+          </div>
+          <div id="hotspotList" class="item-list compact"></div>
+
+          <div id="hotspotEditor" class="subform hidden">
+            <div class="grid2">
+              <label class="field"><span>ID</span><input type="text" id="hsId" /></label>
+              <label class="field"><span>Name</span><input type="text" id="hsName" /></label>
+            </div>
+            <div class="grid4">
+              <label class="field"><span>X</span><input type="number" id="hsX" /></label>
+              <label class="field"><span>Y</span><input type="number" id="hsY" /></label>
+              <label class="field"><span>W</span><input type="number" id="hsW" /></label>
+              <label class="field"><span>H</span><input type="number" id="hsH" /></label>
+            </div>
+            <div class="grid3">
+              <label class="field"><span>WalkX</span><input type="number" id="hsWalkX" /></label>
+              <label class="field"><span>WalkY</span><input type="number" id="hsWalkY" /></label>
+              <label class="field">
+                <span>Default Verb</span>
+                <select id="hsVerb">
+                  <option value="look_at">look_at</option>
+                  <option value="pick_up">pick_up</option>
+                  <option value="talk_to">talk_to</option>
+                  <option value="open">open</option>
+                  <option value="use">use</option>
+                  <option value="walk_to">walk_to</option>
+                  <option value="give">give</option>
+                  <option value="push">push</option>
+                  <option value="pull">pull</option>
+                </select>
+              </label>
+            </div>
+            <div class="row checks">
+              <label><input type="checkbox" id="hsIsExit" /> Is Exit</label>
+              <label><input type="checkbox" id="hsIsNpc" /> Is NPC</label>
+            </div>
+            <div id="hsExitFields" class="grid3 hidden">
+              <label class="field"><span>Target Scene</span><select id="hsTargetScene"></select></label>
+              <label class="field"><span>SpawnX</span><input type="number" id="hsSpawnX" /></label>
+              <label class="field"><span>SpawnY</span><input type="number" id="hsSpawnY" /></label>
+            </div>
+            <div class="section-head">
+              <span class="mini-label">Interactions (JSON)</span>
+              <select id="hsQuickTemplate" class="mini-select">
+                <option value="">+ Quick Preset...</option>
+                <option value="look">Look description</option>
+                <option value="pickup">Pick up item</option>
+                <option value="dialogue">Start dialogue</option>
+                <option value="use_item">Use item -> Win</option>
+              </select>
+            </div>
+            <textarea id="hsInteractions" rows="6" spellcheck="false"></textarea>
+            <button id="btnDeleteHotspot" class="btn sm danger">Delete Hotspot</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- TAB 2: DIALOGUES -->
+    <section id="tab-dialogues" class="tab-panel two-col">
+      <aside class="panel left-panel">
+        <div class="section-head">
+          <h3>Dialogues</h3>
+          <button id="btnAddDialogue" class="btn sm">+ Dialogue</button>
+        </div>
+        <div id="dialogueList" class="item-list"></div>
+      </aside>
+      <div class="panel main-pane" id="dialogueEditorPane">
+        <p class="muted">Select or create a dialogue.</p>
+      </div>
+    </section>
+
+    <!-- TAB 3: OBJECTS & ITEMS -->
+    <section id="tab-items" class="tab-panel single-col">
+      <div class="panel main-pane">
+        <div class="section-head">
+          <h3>Inventory Objects &amp; Items</h3>
+          <button id="btnAddItem" class="btn sm accent">+ Add Item</button>
+        </div>
+        <div id="itemsGrid" class="cards-grid"></div>
+        <div class="divider"></div>
+        <div class="section-head">
+          <h3>Item Combinations</h3>
+          <button id="btnAddCombo" class="btn sm">+ Add Combination</button>
+        </div>
+        <div id="combosList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ACTORS & ASSETS -->
+    <section id="tab-actors" class="tab-panel two-col">
+      <div class="panel main-pane">
+        <div class="section-head">
+          <h3>Actors (Player &amp; NPCs)</h3>
+          <button id="btnAddActor" class="btn sm accent">+ Add Actor</button>
+        </div>
+        <div id="actorsList" class="cards-grid"></div>
+      </div>
+      <aside class="panel right-panel">
+        <div class="panel-section">
+          <h3>Bake PNG/JPG to .vimg</h3>
+          <p class="muted">Upload any image and automatically convert it into a Switch/macOS <code>.vimg</code> asset inside this game pack.</p>
+          <label class="field"><span>Asset Name</span><input type="text" id="uploadName" placeholder="e.g. tiles_custom" /></label>
+          <label class="field">
+            <span>Asset Kind</span>
+            <select id="uploadKind">
+              <option value="tileset">Tileset (keep pixel grid)</option>
+              <option value="background">Scene Background (426x174 VGA)</option>
+              <option value="title">Title Screen (426x240 VGA)</option>
+              <option value="sprite">Character Sprite (keep alpha)</option>
+              <option value="portrait">Portrait (56x56 VGA)</option>
+              <option value="icon">Inventory Icon (16x16)</option>
+            </select>
+          </label>
+          <input type="file" id="uploadFile" accept="image/*" />
+          <button id="btnUploadAsset" class="btn primary full">Bake &amp; Import .vimg</button>
+        </div>
+        <div class="panel-section">
+          <h3>Available .vimg Assets</h3>
+          <div id="assetsList" class="assets-list"></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- TAB 5: GAME & UI SETTINGS -->
+    <section id="tab-settings" class="tab-panel single-col">
+      <div class="panel main-pane" id="settingsPane"></div>
+    </section>
+  </main>
+
+  <!-- NEW GAME MODAL -->
+  <div id="newGameModal" class="modal hidden">
+    <div class="modal-card">
+      <h2>Create New Game Pack</h2>
+      <label class="field"><span>Game ID (folder name)</span><input type="text" id="ngId" placeholder="e.g. neon_heist" /></label>
+      <label class="field"><span>Display Title</span><input type="text" id="ngTitle" placeholder="e.g. Neon Heist" /></label>
+      <label class="field">
+        <span>Pixel-Art Tileset Theme</span>
+        <select id="ngTheme"></select>
+      </label>
+      <label class="field">
+        <span>UI Language Preset</span>
+        <select id="ngLang">
+          <option value="en">English (Walk to / Pick up / Talk to...)</option>
+          <option value="fr">Français (Aller à / Prendre / Parler à...)</option>
+        </select>
+      </label>
+      <div class="modal-actions">
+        <button id="ngCancel" class="btn">Cancel</button>
+        <button id="ngCreate" class="btn primary">Generate Game Pack</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

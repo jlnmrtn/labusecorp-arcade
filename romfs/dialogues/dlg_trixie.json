@@ -1,0 +1,137 @@
+{
+  "id": "dlg_trixie",
+  "speaker": "trixie",
+  "rootNode": "root",
+  "onStart": [
+    {
+      "when": [
+        {
+          "flag": "learned_charter_trixie"
+        }
+      ],
+      "actions": [
+        {
+          "say": {
+            "speaker": "trixie",
+            "text": "Fais voir rouge à Viktor Crumb là-haut, Artie ! N'oublie pas l'Article 9-C de la Charte — et le combo 432 Hz + camomille pour A.U.R.A. !"
+          }
+        }
+      ],
+      "openNode": "root"
+    },
+    {
+      "actions": [
+        {
+          "say": {
+            "speaker": "trixie",
+            "text": "Baisse la voix et passe en mode avion ! T'es coursier chez OmniPoste — attends, le saut d'horloge de Vane a flingué ton badge aussi ?!"
+          }
+        }
+      ],
+      "openNode": "root"
+    }
+  ],
+  "nodes": {
+    "root": {
+      "choices": [
+        {
+          "label": "Tu enquêtes sur l'Heure d'Été Dynamique du Maire Vane ?",
+          "actions": [
+            {
+              "say": {
+                "speaker": "trixie",
+                "text": "J'imprime le n°19 de Chrono-Fuites ! Chaque saut de 14 minutes fait pleuvoir des millions d'amendes pour les copains du Maire ! La Baronne allait tout auditer !"
+              }
+            },
+            {
+              "say": {
+                "speaker": "trixie",
+                "text": "J'ai un Pass Maintenance de la Flèche pour le Sous-Sol B2 ET la Charte Municipale qui pulvérise Crumb — mais j'ai tout planqué dans le Casier #19, et le conduit cryo l'a gelé !"
+              }
+            },
+            {
+              "say": {
+                "speaker": "trixie",
+                "text": "Fais fondre cette glace avec un truc volcaniquement brûlant et tu gardes le Pass Maintenance !"
+              }
+            }
+          ],
+          "nextNode": "root"
+        },
+        {
+          "label": "[Rendre le Dossier Vane décongelé à Trixie]",
+          "when": [
+            {
+              "hasItem": "mayor_dossier"
+            },
+            {
+              "notFlag": "learned_charter_trixie"
+            }
+          ],
+          "actions": [
+            {
+              "removeItem": "mayor_dossier"
+            },
+            {
+              "setFlag": "learned_charter_trixie"
+            },
+            {
+              "setFlag": "learned_aura_override"
+            },
+            {
+              "playSfx": "fanfare"
+            },
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Un dossier légèrement parfumé au piment-fantôme, décongelé à point."
+              }
+            },
+            {
+              "say": {
+                "speaker": "trixie",
+                "text": "YES ! Mes notes sont intactes ! Garde le Pass Maintenance pour la Trappe B2 de la Flèche !"
+              }
+            },
+            {
+              "say": {
+                "speaker": "trixie",
+                "text": "Et retiens ça pour Viktor Crumb : l'Article 9-C de la Charte Municipale interdit tout changement d'heure après le coucher du soleil ! Toutes les expirations de nuit sont NULLES !"
+              }
+            },
+            {
+              "say": {
+                "speaker": "trixie",
+                "text": "Bonus : pour ouvrir la Porte Zen de Vexia, A.U.R.A. exige une mélodie acoustique analogique 432 Hz ET de la brume de camomille bio en même temps !"
+              }
+            }
+          ],
+          "nextNode": "root"
+        },
+        {
+          "label": "Un conseil pour survivre à Superviseuse Brenda ?",
+          "actions": [
+            {
+              "say": {
+                "speaker": "trixie",
+                "text": "Retourne ses règles contre elle ! Apporte-lui le numéro exact affiché sur son écran (#0042) ET une preuve écrite que l'horloge municipale viole la logique !"
+              }
+            }
+          ],
+          "nextNode": "root"
+        },
+        {
+          "label": "Reste caféinée, Trixie. À plus tard.",
+          "actions": [
+            {
+              "say": {
+                "speaker": "trixie",
+                "text": "Toujours au troisième espresso ! Bonne chasse, Artie !"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

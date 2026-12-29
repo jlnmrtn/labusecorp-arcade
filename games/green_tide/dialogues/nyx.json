@@ -1,0 +1,132 @@
+{
+  "id": "nyx",
+  "speaker": "nyx",
+  "rootNode": "root",
+  "onStart": [
+    {
+      "when": [
+        {
+          "notFlag": "met_nyx"
+        }
+      ],
+      "actions": [
+        {
+          "setFlag": "met_nyx"
+        },
+        {
+          "say": {
+            "speaker": "nyx",
+            "text": "Bienvenue dans le dernier récif vivant, capitaine Jules. L'océan lui-même m'a murmuré qu'un pirate têtu viendrait réparer ce que les barons ont brisé."
+          }
+        }
+      ],
+      "openNode": "root"
+    }
+  ],
+  "nodes": {
+    "root": {
+      "choices": [
+        {
+          "label": "Comment préparer le Sérum d'Algues Vivantes ?",
+          "when": [
+            {
+              "notFlag": "brewed_serum"
+            }
+          ],
+          "nextNode": "root",
+          "actions": [
+            {
+              "say": {
+                "speaker": "nyx",
+                "text": "Apporte-moi de l'Algue-Soleil du Belvédère et du Grog Épicé Solaire de la taverne de Mira, puis verse-les dans mon Chaudron Vivant."
+              }
+            }
+          ]
+        },
+        {
+          "label": "J'ai l'Algue-Soleil et le Grog Épicé Solaire juste ici !",
+          "when": [
+            {
+              "notFlag": "brewed_serum"
+            },
+            {
+              "hasAllItems": [
+                "sun_kelp",
+                "spiced_grog"
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "removeItem": "sun_kelp"
+            },
+            {
+              "removeItem": "spiced_grog"
+            },
+            {
+              "addItem": "copper_canteen"
+            },
+            {
+              "setFlag": "brewed_serum"
+            },
+            {
+              "addItem": "living_serum"
+            },
+            {
+              "playSfx": "potion"
+            },
+            {
+              "say": {
+                "speaker": "nyx",
+                "text": "Magnifique ! Regarde les spores d'émeraude s'éveiller ! Prends ce Sérum d'Algues Vivantes — et voici ta gourde vide."
+              }
+            }
+          ]
+        },
+        {
+          "label": "Que cache l'arche lumineuse derrière toi ?",
+          "nextNode": "root",
+          "actions": [
+            {
+              "say": {
+                "speaker": "nyx",
+                "text": "Elle mène aux Catacombes de Corail Chantant ! Si tu y plantes une Graine de Mangrove Sacrée venue de l'Atoll de l'Épave, les orgues libéreront l'ancienne Clé de Corail."
+              }
+            }
+          ]
+        },
+        {
+          "label": "As-tu une répartie mystique pour déstabiliser l'amiral Vane ?",
+          "when": [
+            {
+              "notFlag": "learned_comeback_nyx"
+            }
+          ],
+          "nextNode": "root",
+          "actions": [
+            {
+              "setFlag": "learned_comeback_nyx"
+            },
+            {
+              "say": {
+                "speaker": "nyx",
+                "text": "Si Vane prétend que les esprits marins s'inclinent devant son smog, réponds-lui que les récifs trouvent que son aura sent le charbon mouillé et la faillite !"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Je protégerai les récifs, Oracla.",
+          "actions": [
+            {
+              "say": {
+                "speaker": "nyx",
+                "text": "Que les grands courants guident ta lame, Jules."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

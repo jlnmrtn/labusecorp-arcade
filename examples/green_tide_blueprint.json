@@ -1,0 +1,2518 @@
+{
+  "id": "green_tide",
+  "title": "La Marée de Demain",
+  "subtitle": "UNE GRANDE ODYSSÉE ÉCO-PIRATE SUR L'ARCHIPEL D'AURÉLIA",
+  "tagline": "4 ÎLES - 12 SCÈNES - SAUVEZ LES OCÉANS !",
+  "eyebrow": "LES CARAÏBES D'AURÉLIA",
+  "theme": "island_harbor",
+  "lang": "fr",
+  "playerActor": "jules",
+  "startScene": "harbor_overlook",
+  "startSpawn": [216, 156],
+  "titleBackground": "bg_gt_title.vimg",
+  "introLines": [
+    "Le Belvédère de Cendre... Sous cette lune caraïbe, le S.S. Léviathan de l'amiral Vane fait bouillir la Mer d'Azur et étouffe le Cœur-des-Marées planétaire.",
+    "J'ai longtemps pillé de l'or, c'est vrai... mais on ne dépense pas de doublons sur une planète cuite à la vapeur ! Mon sloop L'Émeraude m'attend en bas dans la crique : cap sur tout l'archipel !"
+  ],
+  "progressFlags": [
+    "saved_mangroves",
+    "unlocked_catacombs",
+    "lit_lighthouse",
+    "brewed_serum",
+    "opened_strongbox",
+    "won_duel",
+    "got_charter",
+    "saved_planet"
+  ],
+  "ending": {
+    "background": "bg_gt_title.vimg",
+    "title": "PLANÈTE AURÉLIA SAUVÉE !",
+    "body": "Le Phare Solaire balaie les flots d'un faisceau d'émeraude, les mangroves respirent, et les pompes du Léviathan se taisent enfin ! Du Cœur-des-Marées réveillé jaillit une vague bioluminescente qui purifie tout l'archipel — Jules et Mira hissent les voiles vertes d'une aube nouvelle !",
+    "leftPortrait": "jules",
+    "rightPortrait": "mira",
+    "centerSymbol": "*"
+  },
+  "defaults": {
+    "defaultAction": "Rien ne se passe.",
+    "defaultCombine": "Ces objets ne se combinent pas ensemble.",
+    "defaultExitItem": "Je peux simplement marcher par là.",
+    "defaultExitClose": "Mieux vaut laisser ça ouvert.",
+    "defaultExitPickup": "Un peu trop lourd pour mes poches de pirate.",
+    "defaultExitTalk": "Ça ne répond pas, même avec mon plus bel accent des îles.",
+    "defaultHint": "Explore tout l'archipel à bord de L'Émeraude et parle à chaque personnage !"
+  },
+  "actors": [
+    {
+      "id": "jules",
+      "name": "CAPT. JULES",
+      "sprite": "spr_julian.vimg",
+      "frameW": 28,
+      "frameH": 48,
+      "portrait": "port_julian.vimg",
+      "speechColor": [255, 248, 224],
+      "borderColor": [244, 198, 92],
+      "portraitRight": false,
+      "idleFrame": 0,
+      "idleAltFrame": 1,
+      "idleCyclePeriod": 4.8,
+      "idleAltThreshold": 4.0,
+      "talkFrame": 5,
+      "walkFrames": [2, 3, 4, 3],
+      "duelFrame": 6,
+      "speechOffsetY": -76
+    },
+    {
+      "id": "mira",
+      "name": "CAPT. MIRA",
+      "sprite": "spr_scarlett.vimg",
+      "frameW": 28,
+      "frameH": 48,
+      "portrait": "port_scarlett.vimg",
+      "speechColor": [255, 138, 168],
+      "borderColor": [238, 96, 136],
+      "portraitRight": true,
+      "idleFrame": 0,
+      "idleAltFrame": 1,
+      "idleCyclePeriod": 5.2,
+      "idleAltThreshold": 4.2,
+      "talkFrame": 2,
+      "speechPos": [252, 52]
+    },
+    {
+      "id": "nyx",
+      "name": "ORACLA NYX",
+      "sprite": "spr_isolde.vimg",
+      "frameW": 28,
+      "frameH": 48,
+      "portrait": "port_isolde.vimg",
+      "speechColor": [152, 255, 214],
+      "borderColor": [102, 240, 200],
+      "portraitRight": true,
+      "idleFrame": 0,
+      "idleAltFrame": 1,
+      "idleCyclePeriod": 5.4,
+      "idleAltThreshold": 4.2,
+      "talkFrame": 2,
+      "speechPos": [278, 52]
+    },
+    {
+      "id": "vane",
+      "name": "AMIRAL VANE",
+      "sprite": "spr_lorenzo.vimg",
+      "frameW": 32,
+      "frameH": 48,
+      "portrait": "port_lorenzo.vimg",
+      "speechColor": [255, 214, 108],
+      "borderColor": [255, 184, 76],
+      "portraitRight": true,
+      "idleFrame": 0,
+      "idleAltFrame": 0,
+      "talkFrame": 1,
+      "duelFrame": 2,
+      "duelAttackFrame": 2,
+      "duelHitFrame": 3,
+      "speechPos": [204, 56]
+    },
+    {
+      "id": "pip",
+      "name": "PIP",
+      "sprite": "spr_parrot.vimg",
+      "frameW": 18,
+      "frameH": 24,
+      "portrait": "",
+      "speechColor": [102, 240, 222],
+      "borderColor": [102, 240, 222],
+      "portraitRight": false,
+      "idleFrame": 0,
+      "idleAltFrame": 1,
+      "idleCyclePeriod": 3.0,
+      "idleAltThreshold": 2.5,
+      "talkFrame": 1,
+      "speechPos": [104, 34]
+    }
+  ],
+  "items": [
+    {
+      "id": "copper_canteen",
+      "name": "Gourde en Cuivre",
+      "icon": "icon_mug.vimg",
+      "lookDesc": "Une solide gourde de pirate en cuivre. Vide, propre et réutilisable à l'infini."
+    },
+    {
+      "id": "spiced_grog",
+      "name": "Grog Épicé Solaire",
+      "icon": "icon_grog.vimg",
+      "lookDesc": "Un grog caribéen fermenté au soleil, parfumé au citron vert, au gingembre et à l'optimisme rebelle."
+    },
+    {
+      "id": "sun_kelp",
+      "name": "Algue-Soleil Brillante",
+      "icon": "icon_hibiscus.vimg",
+      "lookDesc": "Une fronde émeraude bioluminescente qui résiste même aux marées polluées. Essentielle pour l'alchimie des récifs."
+    },
+    {
+      "id": "bio_oil",
+      "name": "Huile Bio-Algue",
+      "icon": "icon_oil.vimg",
+      "lookDesc": "Un lubrifiant ultra-glissant pressé à froid à partir d'algues marines. Zéro fumée, dégrippe tout !"
+    },
+    {
+      "id": "signal_mirror",
+      "name": "Miroir de Signalisation",
+      "icon": "icon_mirror.vimg",
+      "lookDesc": "Le miroir en argent poli du capitaine Mira. Reflète la lune, les faisceaux de phare et les egos démesurés."
+    },
+    {
+      "id": "rusty_passkey",
+      "name": "Passe-Partout Rouillé",
+      "icon": "icon_key.vimg",
+      "lookDesc": "La clé personnelle du coffre-fort de l'amiral Vane, complètement grippée par le sel et la suie."
+    },
+    {
+      "id": "oiled_passkey",
+      "name": "Passe-Partout Huilé",
+      "icon": "icon_oiled_key.vimg",
+      "lookDesc": "Luisant d'Huile Bio-Algue ! Prêt à ouvrir le coffre-fort secret de l'amiral Vane sans forcer."
+    },
+    {
+      "id": "mangrove_seed",
+      "name": "Graine de Mangrove Sacrée",
+      "icon": "icon_seed.vimg",
+      "lookDesc": "Une pousse lumineuse offerte par le Lagon des Mangroves purifié. Elle réveille les récifs anciens endormis."
+    },
+    {
+      "id": "coral_key",
+      "name": "Clé de Corail Ancienne",
+      "icon": "icon_coral_key.vimg",
+      "lookDesc": "Une clé sculptée dans du corail turquoise chantant. Elle ouvre les coffres marins des anciens navigateurs solaires."
+    },
+    {
+      "id": "tide_crystal",
+      "name": "Cristal de Marée Solaire",
+      "icon": "icon_crystal.vimg",
+      "lookDesc": "Un cristal prismatique extrait du galion englouti ! Taillé sur mesure pour rallumer la Lentille de Fresnel du Phare Solaire."
+    },
+    {
+      "id": "living_serum",
+      "name": "Sérum d'Algues Vivantes",
+      "icon": "icon_elixir.vimg",
+      "lookDesc": "Le bio-catalyseur lumineux d'Oracla Nyx ! Dissout la boue noire du Syndicat et guérit le Cœur-des-Marées."
+    },
+    {
+      "id": "override_ring",
+      "name": "Chevalière de Commande",
+      "icon": "icon_ring.vimg",
+      "lookDesc": "La chevalière en or et laiton de l'amiral Vane. S'encastre dans la vanne principale du Dragueur Léviathan."
+    },
+    {
+      "id": "solar_charter",
+      "name": "Charte Solaire des Marées",
+      "icon": "icon_charter.vimg",
+      "lookDesc": "L'ancienne carte harmonique du capitaine Mira. Renferme les fréquences exactes pour réveiller les courants d'Aurélia."
+    }
+  ],
+  "combinations": [
+    {
+      "items": ["rusty_passkey", "bio_oil"],
+      "actions": [
+        { "removeItem": "rusty_passkey" },
+        { "removeItem": "bio_oil" },
+        { "addItem": "oiled_passkey" },
+        { "playSfx": "fanfare" },
+        { "say": { "speaker": "jules", "text": "Glissant comme un dauphin sous les tropiques ! Ce Passe-Partout Huilé va ouvrir le coffre de Vane comme du velours." } }
+      ]
+    },
+    {
+      "items": ["sun_kelp", "spiced_grog"],
+      "actions": [
+        { "say": { "speaker": "jules", "text": "Si je les mélange à la main, j'obtiendrai juste un cocktail à la salade. Apportons plutôt les deux au Chaudron Vivant d'Oracla Nyx !" } }
+      ]
+    },
+    {
+      "items": ["tide_crystal", "signal_mirror"],
+      "actions": [
+        { "say": { "speaker": "jules", "text": "Le cristal reflète déjà un éclat turquoise ! Montons-le d'abord dans la Lentille de Fresnel au Sommet du Phare Solaire." } }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "harbor_overlook",
+      "title": "Belvédère de Cendre",
+      "music": "overlook",
+      "background": "bg_gt_overlook.vimg",
+      "walkBounds": { "minX": 12, "maxX": 380, "minY": 132, "maxY": 170 },
+      "scaleTop": 1.28,
+      "scaleBottom": 1.54,
+      "walkPoly": [
+        [12, 138], [48, 138], [52, 146], [114, 146],
+        [122, 138], [134, 144], [198, 144], [208, 134],
+        [262, 134], [266, 140], [288, 140], [294, 134],
+        [324, 132], [350, 148], [380, 170], [12, 170]
+      ],
+      "navWaypoints": [[96, 156], [216, 156], [332, 158]],
+      "waterRects": [
+        [104, 66, 40, 26],
+        [194, 62, 62, 30]
+      ],
+      "lights": [
+        { "x": 144, "y": 40, "radius": 48, "color": [255, 206, 118], "flickerAmp": 0.14, "phase": 0.4 },
+        { "x": 168, "y": 114, "radius": 48, "color": [96, 255, 198], "flickerAmp": 0.18, "phase": 1.7 },
+        { "x": 356, "y": 82, "radius": 44, "color": [255, 178, 102], "flickerAmp": 0.12, "phase": 2.9 }
+      ],
+      "particles": {
+        "count": 16,
+        "rise": true,
+        "colors": [[128, 255, 204], [255, 218, 140]]
+      },
+      "props": [
+        {
+          "type": "sparkle_ring",
+          "center": [168, 114],
+          "radiusX": 16,
+          "radiusY": 8,
+          "count": 5,
+          "speed": 2.4,
+          "color": [112, 255, 196, 210],
+          "when": [{ "notFlag": "picked_kelp" }]
+        },
+        {
+          "type": "sparkle_ring",
+          "center": [84, 122],
+          "radiusX": 14,
+          "radiusY": 7,
+          "count": 4,
+          "speed": 2.2,
+          "color": [255, 218, 122, 195],
+          "when": [{ "notFlag": "got_canteen" }]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "to_sanctuary",
+          "name": "Sentier vers le Sanctuaire",
+          "box": [0, 68, 52, 74],
+          "walkTo": [28, 146],
+          "defaultVerb": "walk_to",
+          "isExit": true,
+          "faceDir": -1,
+          "exit": {
+            "targetScene": "kelp_sanctuary",
+            "spawn": [384, 160],
+            "facingLeft": true,
+            "lookText": "Un sentier moussu baigné d'émeraude qui descend vers le Sanctuaire d'Oracla Nyx."
+          }
+        },
+        {
+          "id": "to_cove",
+          "name": "Descente vers la Crique & L'Émeraude",
+          "box": [0, 144, 62, 30],
+          "walkTo": [42, 164],
+          "defaultVerb": "walk_to",
+          "isExit": true,
+          "faceDir": -1,
+          "exit": {
+            "targetScene": "emerald_cove",
+            "spawn": [86, 162],
+            "facingLeft": false,
+            "lookText": "Un escalier en pierre qui descend vers la Crique de la Voile Verte, où mouille mon sloop L'Émeraude."
+          }
+        },
+        {
+          "id": "to_cantina",
+          "name": "Taverne du Bernacle Rouillé",
+          "box": [360, 50, 52, 108],
+          "walkTo": [352, 160],
+          "defaultVerb": "walk_to",
+          "isExit": true,
+          "faceDir": 1,
+          "exit": {
+            "targetScene": "cantina",
+            "spawn": [68, 158],
+            "facingLeft": false,
+            "lookText": "Une lumière chaude filtre de la Taverne du Bernacle Rouillé — le repaire secret des Corsaires d'Émeraude."
+          }
+        },
+        {
+          "id": "driftwood_crate",
+          "name": "Caisse en Bois Flotté",
+          "box": [58, 100, 52, 42],
+          "walkTo": [94, 154],
+          "defaultVerb": "open",
+          "faceDir": -1,
+          "interactions": [
+            {
+              "verbs": ["pick_up", "open", "use"],
+              "when": [{ "notFlag": "got_canteen" }],
+              "actions": [
+                { "setFlag": "got_canteen" },
+                { "addItem": "copper_canteen" },
+                { "playSfx": "pickup" },
+                { "say": { "speaker": "jules", "text": "Aha ! Une solide Gourde en Cuivre — zéro déchet, réutilisable et taillée pour un pirate écolo !" } }
+              ]
+            },
+            {
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Plus que des cartes trempées et un tract intitulé « 101 bonnes excuses pour rejeter de la suie dans le lagon »." } }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kelp_bloom",
+          "name": "Algue-Soleil Brillante",
+          "box": [130, 82, 74, 54],
+          "walkTo": [168, 152],
+          "defaultVerb": "pick_up",
+          "faceDir": 0,
+          "interactions": [
+            {
+              "verbs": ["pick_up", "use", "pull"],
+              "when": [{ "notFlag": "picked_kelp" }],
+              "actions": [
+                { "setFlag": "picked_kelp" },
+                { "addItem": "sun_kelp" },
+                { "playSfx": "pickup" },
+                { "say": { "speaker": "jules", "text": "Cueillie délicatement sans abîmer les racines pour qu'elle repousse ! Oracla Nyx va adorer cette Algue-Soleil." } }
+              ]
+            },
+            {
+              "when": [{ "flag": "picked_kelp" }],
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Les pousses restantes brillent doucement sous la lune. Vive la récolte durable !" } }
+              ]
+            },
+            {
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Une rare touffe d'Algue-Soleil bioluminescente qui résiste à la marée noire. Je devrais en prélever une fronde." } }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tide_beacon",
+          "name": "Baromètre des Marées",
+          "box": [258, 66, 32, 58],
+          "walkTo": [274, 148],
+          "defaultVerb": "look_at",
+          "faceDir": 0,
+          "interactions": [
+            {
+              "verbs": ["use", "push"],
+              "actions": [
+                { "playSfx": "click" },
+                { "say": { "speaker": "jules", "text": "ALERTE : « Pression thermique CRITIQUE. Phare Solaire éteint. Pompage du Dragueur Léviathan actif sur le Quai Est. »" } }
+              ]
+            },
+            {
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Un vieux baromètre marin en laiton dont l'aiguille bloque dans le rouge. L'océan a pris douze degrés depuis l'arrivée de Vane." } }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "polluted_sea",
+          "name": "Mer d'Azur Enfumée",
+          "box": [120, 22, 200, 56],
+          "walkTo": [224, 146],
+          "defaultVerb": "look_at",
+          "faceDir": 0,
+          "interactions": [
+            {
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Là-bas dans la baie, le S.S. Léviathan crache des nuages de suie vers les étoiles. Heureusement que L'Émeraude est prêt dans la crique en bas !" } }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emerald_cove",
+      "title": "Crique de la Voile Verte",
+      "music": "pier",
+      "background": "bg_gt_cove.vimg",
+      "walkBounds": { "minX": 54, "maxX": 404, "minY": 134, "maxY": 171 },
+      "scaleTop": 1.12,
+      "scaleBottom": 1.38,
+      "walkPoly": [
+        [54, 158], [134, 146], [178, 158], [218, 162],
+        [246, 152], [344, 136], [404, 134], [404, 171], [54, 171]
+      ],
+      "navWaypoints": [[108, 162], [220, 164], [320, 152]],
+      "waterRects": [
+        [178, 88, 46, 42]
+      ],
+      "lights": [
+        { "x": 114, "y": 100, "radius": 46, "color": [255, 204, 112], "flickerAmp": 0.14, "phase": 0.5 },
+        { "x": 240, "y": 108, "radius": 44, "color": [255, 214, 126], "flickerAmp": 0.16, "phase": 1.8 }
+      ],
+      "particles": {
+        "count": 16,
+        "rise": true,
+        "colors": [[112, 255, 214], [255, 224, 138]]
+      },
+      "props": [
+        {
+          "type": "sparkle_ring",
+          "center": [298, 112],
+          "radiusX": 18,
+          "radiusY": 8,
+          "count": 5,
+          "speed": 2.4,
+          "color": [108, 255, 208, 185]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "to_overlook_cove",
+          "name": "Escalier vers le Belvédère",
+          "box": [10, 42, 86, 118],
+          "walkTo": [74, 162],
+          "defaultVerb": "walk_to",
+          "isExit": true,
+          "faceDir": -1,
+          "exit": {
+            "targetScene": "harbor_overlook",
+            "spawn": [64, 162],
+            "facingLeft": false,
+            "lookText": "Les marches en pierre qui remontent vers le Belvédère de Cendre."
+          }
+        },
+        {
+          "id": "emerald_sloop",
+          "name": "L'Émeraude (Naviguer sur l'Archipel)",
+          "box": [224, 16, 168, 124],
+          "walkTo": [298, 150],
+          "defaultVerb": "use",
+          "faceDir": 1,
+          "interactions": [
+            {
+              "verbs": ["look_at"],
+              "items": ["none"],
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Mon fier sloop L'Émeraude ! Voiles tissées de lin vert, zéro charbon, et plus vif qu'un poisson volant. Prêt à explorer tout l'archipel !" } }
+              ]
+            },
+            {
+              "actions": [
+                { "startDialogue": "sailing_map" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cove_lantern",
+          "name": "Lanterne de la Crique",
+          "box": [92, 74, 34, 72],
+          "walkTo": [120, 158],
+          "defaultVerb": "look_at",
+          "faceDir": -1,
+          "interactions": [
+            {
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Une lanterne à huile d'algue qui guide les bateaux vers la crique secrète. Douce, chaude, et sans suie !" } }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cantina",
+      "title": "La Taverne du Bernacle Rouillé",
+      "music": "tavern",
+      "background": "bg_gt_cantina.vimg",
+      "walkBounds": { "minX": 28, "maxX": 394, "minY": 136, "maxY": 168 },
+      "scaleTop": 1.38,
+      "scaleBottom": 1.62,
+      "walkPoly": [
+        [28, 168], [74, 142], [152, 144], [158, 136],
+        [256, 136], [262, 144], [348, 144], [394, 168]
+      ],
+      "navWaypoints": [[108, 156], [206, 156], [322, 156]],
+      "lights": [
+        { "x": 148, "y": 24, "radius": 52, "color": [255, 198, 108], "flickerAmp": 0.14, "phase": 0.5 },
+        { "x": 286, "y": 24, "radius": 52, "color": [255, 198, 108], "flickerAmp": 0.14, "phase": 1.8 },
+        { "x": 314, "y": 92, "radius": 40, "color": [255, 214, 128], "flickerAmp": 0.16, "phase": 2.6 }
+      ],
+      "particles": {
+        "count": 12,
+        "rise": true,
+        "colors": [[255, 214, 128], [255, 152, 112]]
+      },
+      "actors": [
+        { "actor": "mira", "x": 252, "y": 152, "flipH": true, "shadow": true },
+        { "actor": "pip",  "x": 84,  "y": 78,  "flipH": false, "shadow": false, "scaleOverride": 1.15 }
+      ],
+      "props": [
+        {
+          "type": "sparkle_ring",
+          "center": [122, 112],
+          "radiusX": 14,
+          "radiusY": 7,
+          "count": 4,
+          "speed": 2.4,
+          "color": [255, 212, 112, 190],
+          "when": [{ "hasItem": "copper_canteen" }]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "to_overlook_c",
+          "name": "Porte vers le Belvédère",
+          "box": [12, 30, 56, 126],
+          "walkTo": [56, 158],
+          "defaultVerb": "walk_to",
+          "isExit": true,
+          "faceDir": -1,
+          "exit": {
+            "targetScene": "harbor_overlook",
+            "spawn": [344, 158],
+            "facingLeft": true,
+            "lookText": "Retour sur le ponton du Belvédère de Cendre."
+          }
+        },
+        {
+          "id": "to_pier_c",
+          "name": "Porte vers le Quai du Smog",
+          "box": [362, 32, 52, 126],
+          "walkTo": [364, 158],
+          "defaultVerb": "walk_to",
+          "isExit": true,
+          "faceDir": 1,
+          "exit": {
+            "targetScene": "smog_pier",
+            "spawn": [58, 164],
+            "facingLeft": false,
+            "lookText": "La porte salée par les embruns qui donne directement sur le Quai du Smog de l'amiral Vane."
+          }
+        },
+        {
+          "id": "grog_barrel",
+          "name": "Tonneau de Grog Solaire",
+          "box": [86, 80, 68, 56],
+          "walkTo": [130, 154],
+          "defaultVerb": "use",
+          "faceDir": 0,
+          "interactions": [
+            {
+              "verbs": ["use", "open", "pick_up"],
+              "items": ["copper_canteen"],
+              "actions": [
+                { "removeItem": "copper_canteen" },
+                { "addItem": "spiced_grog" },
+                { "playSfx": "splash" },
+                { "say": { "speaker": "jules", "text": "Glou-glou ! Du Grog Épicé Solaire tout frais — gingembre, citron vert et rayons de soleil en bouteille." } }
+              ]
+            },
+            {
+              "verbs": ["use", "open"],
+              "when": [{ "hasItem": "copper_canteen" }],
+              "actions": [
+                { "triggerHotspot": { "hotspot": "grog_barrel", "verb": "use", "item": "copper_canteen" } }
+              ]
+            },
+            {
+              "when": [{ "hasItem": "spiced_grog" }],
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Ma gourde déborde déjà de Grog Épicé Solaire !" } }
+              ]
+            },
+            {
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Un tonneau en cèdre rempli du célèbre Grog Épicé Solaire du capitaine Mira. Il me faudrait une gourde pour en emporter." } }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pip_parrot",
+          "name": "Pip le Perroquet Vigie",
+          "box": [68, 46, 32, 36],
+          "walkTo": [96, 152],
+          "defaultVerb": "talk_to",
+          "isNpc": true,
+          "faceDir": -1,
+          "interactions": [
+            {
+              "verbs": ["look_at"],
+              "items": ["none"],
+              "actions": [
+                { "say": { "speaker": "jules", "text": "C'est Pip — sauvé d'une nappe de pétrole l'an dernier. Il a gardé une rancune plus affûtée qu'un sabre d'abordage." } }
+              ]
+            },
+            {
+              "verbs": ["give", "use"],
+              "items": ["spiced_grog"],
+              "when": [{ "notFlag": "bribed_pip" }],
+              "actions": [
+                { "removeItem": "spiced_grog" },
+                { "addItem": "copper_canteen" },
+                { "setFlag": "bribed_pip" },
+                { "setFlag": "learned_comeback_pip" },
+                { "addItem": "bio_oil" },
+                { "playSfx": "rimshot" },
+                { "say": { "speaker": "pip", "text": "CRÔA ! Du soleil liquide ! *GLOUP* Reprends ta jolie gourde — et attrape cette fiole d'Huile Bio-Algue que j'avais planquée !" } },
+                { "say": { "speaker": "pip", "text": "Et si l'amiral Vane se vante de sa crinière dorée, dis-lui que sa perruque tient au goudron et à l'optimisme ! CRÔA !" } },
+                { "say": { "speaker": "jules", "text": "De l'Huile Bio-Algue, ma gourde vide à remplir ET une répartie fatale ! Meilleur perroquet des Caraïbes." } }
+              ]
+            },
+            {
+              "verbs": ["give", "use"],
+              "items": ["spiced_grog"],
+              "when": [{ "flag": "bribed_pip" }],
+              "actions": [
+                { "say": { "speaker": "pip", "text": "CRÔA ! Une rasade, c'est ma limite de vol ! Garde le reste pour le chaudron d'Oracla Nyx !" } }
+              ]
+            },
+            {
+              "items": ["any_item"],
+              "actions": [
+                { "say": { "speaker": "pip", "text": "CRÔA ! Ça ne se boit pas ! Apporte-moi du Grog Épicé Solaire !" } }
+              ]
+            },
+            {
+              "actions": [
+                { "startDialogue": "pip" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mira_npc",
+          "name": "Capitaine Mira Solis",
+          "box": [232, 78, 42, 76],
+          "walkTo": [204, 154],
+          "defaultVerb": "talk_to",
+          "isNpc": true,
+          "faceDir": 1,
+          "interactions": [
+            {
+              "verbs": ["look_at"],
+              "items": ["none"],
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Le capitaine Mira Solis — la plus fine navigatrice à voiles solaires d'Aurélia, et l'âme des Corsaires d'Émeraude." } }
+              ]
+            },
+            {
+              "verbs": ["give", "use"],
+              "items": ["living_serum", "override_ring"],
+              "actions": [
+                { "startDialogue": "mira" }
+              ]
+            },
+            {
+              "actions": [
+                { "startDialogue": "mira" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chart_table",
+          "name": "Table des Cartes de l'Archipel",
+          "box": [260, 86, 86, 54],
+          "walkTo": [302, 154],
+          "defaultVerb": "look_at",
+          "faceDir": 0,
+          "interactions": [
+            {
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Les cartes de Mira relient tout l'archipel : Port-Cendre, l'Atoll de l'Épave Solaire (mangroves & galion englouti) et le Rocher du Phare Solaire !" } }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kelp_sanctuary",
+      "title": "Sanctuaire de la Marée d'Émeraude",
+      "music": "voodoo",
+      "background": "bg_gt_sanctuary.vimg",
+      "walkBounds": { "minX": 32, "maxX": 404, "minY": 142, "maxY": 171 },
+      "scaleTop": 1.24,
+      "scaleBottom": 1.44,
+      "walkPoly": [
+        [32, 154], [96, 144], [98, 164], [184, 164],
+        [188, 142], [250, 144], [344, 150], [404, 150],
+        [404, 171], [32, 171]
+      ],
+      "navWaypoints": [[74, 168], [144, 168], [216, 156], [344, 158]],
+      "waterRects": [
+        [228, 92, 110, 14]
+      ],
+      "lights": [
+        { "x": 168, "y": 38, "radius": 44, "color": [255, 204, 118], "flickerAmp": 0.14, "phase": 0.3 },
+        { "x": 144, "y": 124, "radius": 58, "color": [96, 255, 214], "flickerAmp": 0.20, "phase": 1.1 },
+        { "x": 382, "y": 46, "radius": 44, "color": [255, 202, 112], "flickerAmp": 0.14, "phase": 2.4 }
+      ],
+      "particles": {
+        "count": 20,
+        "rise": true,
+        "colors": [[96, 255, 192], [174, 255, 232]]
+      },
+      "actors": [
+        { "actor": "nyx", "x": 278, "y": 154, "flipH": true, "shadow": true }
+      ],
+      "props": [
+        {
+          "type": "sparkle_ring",
+          "center": [144, 124],
+          "radiusX": 24,
+          "radiusY": 8,
+          "count": 6,
+          "speed": 2.6,
+          "color": [108, 255, 206, 215]
+        },
+        {
+          "type": "sparkle_ring",
+          "center": [306, 74],
+          "radiusX": 14,
+          "radiusY": 10,
+          "count": 4,
+          "speed": 2.2,
+          "color": [116, 240, 255, 180]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "to_overlook_s",
+          "name": "Sentier vers le Belvédère",
+          "box": [366, 110, 60, 62],
+          "walkTo": [388, 160],
+          "defaultVerb": "walk_to",
+          "isExit": true,
+          "faceDir": 1,
+          "exit": {
+            "targetScene": "harbor_overlook",
+            "spawn": [38, 152],
+            "facingLeft": false,
+            "lookText": "Le sentier moussu qui remonte vers le Belvédère de Cendre."
+          }
+        },
+        {
+          "id": "to_catacombs",
+          "name": "Arche des Catacombes de Corail",
+          "box": [258, 42, 92, 56],
+          "walkTo": [318, 158],
+          "defaultVerb": "walk_to",
+          "isExit": true,
+          "faceDir": 0,
+          "exit": {
+            "targetScene": "coral_catacombs",
+            "spawn": [68, 162],
+            "facingLeft": false,
+            "lookText": "Un passage marin scintillant sous la grotte qui mène aux Catacombes de Corail Chantant."
+          }
+        },
+        {
+          "id": "tide_cauldron",
+          "name": "Chaudron Vivant des Marées",
+          "box": [102, 114, 82, 52],
+          "walkTo": [200, 156],
+          "defaultVerb": "use",
+          "faceDir": -1,
+          "interactions": [
+            {
+              "when": [{ "flag": "brewed_serum" }],
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Le Chaudron des Marées vibre d'une douce lueur turquoise. Mon flacon de Sérum d'Algues Vivantes est déjà prêt !" } }
+              ]
+            },
+            {
+              "verbs": ["use", "open"],
+              "items": ["sun_kelp", "spiced_grog"],
+              "when": [{ "hasAllItems": ["sun_kelp", "spiced_grog"] }],
+              "actions": [
+                { "removeItem": "sun_kelp" },
+                { "removeItem": "spiced_grog" },
+                { "addItem": "copper_canteen" },
+                { "setFlag": "brewed_serum" },
+                { "addItem": "living_serum" },
+                { "playSfx": "potion" },
+                { "say": { "speaker": "nyx", "text": "Oui ! L'Algue-Soleil s'épanouit dans les épices solaires ! Voici le Sérum d'Algues Vivantes !" } },
+                { "say": { "speaker": "jules", "text": "De la magie verte en flacon — et je récupère ma Gourde en Cuivre vide ! Prêt à soigner le Cœur-des-Marées." } }
+              ]
+            },
+            {
+              "verbs": ["use"],
+              "when": [{ "hasAllItems": ["sun_kelp", "spiced_grog"] }],
+              "actions": [
+                { "triggerHotspot": { "hotspot": "tide_cauldron", "verb": "use", "item": "sun_kelp" } }
+              ]
+            },
+            {
+              "verbs": ["use", "open"],
+              "actions": [
+                {
+                  "sayMissingItems": {
+                    "speaker": "nyx",
+                    "prefix": "Pour préparer le Sérum d'Algues Vivantes, mon chaudron attend encore : ",
+                    "suffix": ".",
+                    "items": [
+                      { "id": "sun_kelp", "label": "l'Algue-Soleil Brillante" },
+                      { "id": "spiced_grog", "label": "du Grog Épicé Solaire" }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Un ancien bassin de corail sculpté rempli d'eau lumineuse. Oracla Nyx y cultive des algues mangeuses de pétrole." } }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nyx_npc",
+          "name": "Oracla Nyx",
+          "box": [256, 86, 42, 70],
+          "walkTo": [232, 156],
+          "defaultVerb": "talk_to",
+          "isNpc": true,
+          "faceDir": 1,
+          "interactions": [
+            {
+              "verbs": ["look_at"],
+              "items": ["none"],
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Oracla Nyx, gardienne du dernier sanctuaire corallien d'Aurélia. Mi-botaniste, mi-mystique des mers, cent pour cent géniale." } }
+              ]
+            },
+            {
+              "verbs": ["give", "use"],
+              "items": ["sun_kelp", "spiced_grog"],
+              "when": [{ "notFlag": "brewed_serum" }, { "hasAllItems": ["sun_kelp", "spiced_grog"] }],
+              "actions": [
+                { "triggerHotspot": { "hotspot": "tide_cauldron", "verb": "use", "item": "sun_kelp" } }
+              ]
+            },
+            {
+              "actions": [
+                { "startDialogue": "nyx" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "reef_mural",
+          "name": "Fresque du Cœur-des-Marées",
+          "box": [18, 54, 94, 72],
+          "walkTo": [74, 160],
+          "defaultVerb": "look_at",
+          "faceDir": -1,
+          "interactions": [
+            {
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Gravé dans le corail ancien : « Quand chante la mangrove dans les Catacombes, s'ouvre la Clé du Galion Solaire et brille à nouveau le Phare des îles. »" } }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coral_catacombs",
+      "title": "Catacombes de Corail Chantant",
+      "music": "voodoo",
+      "background": "bg_gt_catacombs.vimg",
+      "walkBounds": { "minX": 38, "maxX": 392, "minY": 146, "maxY": 171 },
+      "scaleTop": 1.24,
+      "scaleBottom": 1.42,
+      "walkPoly": [
+        [38, 158], [104, 146], [176, 146], [178, 164],
+        [258, 164], [262, 146], [344, 146], [392, 166],
+        [392, 171], [38, 171]
+      ],
+      "navWaypoints": [[96, 160], [164, 168], [272, 168], [348, 162]],
+      "lights": [
+        { "x": 148, "y": 76, "radius": 52, "color": [102, 240, 236], "flickerAmp": 0.16, "phase": 0.4 },
+        { "x": 218, "y": 116, "radius": 48, "color": [96, 255, 192], "flickerAmp": 0.18, "phase": 1.4 },
+        { "x": 382, "y": 96, "radius": 50, "color": [126, 248, 255], "flickerAmp": 0.20, "phase": 2.2 }
+      ],
+      "particles": {
+        "count": 20,
+        "rise": true,
+        "colors": [[108, 255, 224], [192, 168, 255]]
+      },
+      "props": [
+        {
+          "type": "sparkle_ring",
+          "center": [218, 118],
+          "radiusX": 26,
+          "radiusY": 8,
+          "count": 6,
+          "speed": 2.4,
+          "color": [108, 255, 192, 210],
+          "when": [{ "flag": "unlocked_catacombs" }]
+        },
+        {
+          "type": "sparkle_ring",
+          "center": [382, 108],
+          "radiusX": 14,
+          "radiusY": 10,
+          "count": 5,
+          "speed": 2.8,
+          "color": [132, 255, 246, 220],
+          "when": [{ "flag": "unlocked_catacombs" }, { "notFlag": "got_coral_key" }]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "to_sanctuary_c",
+          "name": "Tunnel vers le Sanctuaire",
+          "box": [14, 34, 74, 126],
+          "walkTo": [68, 162],
+          "defaultVerb": "walk_to",
+          "isExit": true,
+          "faceDir": -1,
+          "exit": {
+            "targetScene": "kelp_sanctuary",
+            "spawn": [318, 160],
+            "facingLeft": true,
+            "lookText": "Le tunnel tapissé d'algues qui ramène au Sanctuaire d'Oracla Nyx."
+          }
+        },
+        {
+          "id": "reef_cradle",
+          "name": "Berceau de Corail Ancien",
+          "box": [178, 108, 80, 56],
+          "walkTo": [162, 160],
+          "defaultVerb": "use",
+          "faceDir": 1,
+          "interactions": [
+            {
+              "when": [{ "flag": "unlocked_catacombs" }],
+              "actions": [
+                { "say": { "speaker": "jules", "text": "La Graine de Mangrove Sacrée rayonne au cœur du Berceau ! Tous les tuyaux de corail chantent en chœur." } }
+              ]
+            },
+            {
+              "verbs": ["use", "give", "open"],
+              "items": ["mangrove_seed"],
+              "actions": [
+                { "removeItem": "mangrove_seed" },
+                { "setFlag": "unlocked_catacombs" },
+                { "playSfx": "fanfare" },
+                { "say": { "speaker": "jules", "text": "WHOA ! Dès que la Graine de Mangrove touche la mousse, les orgues de corail s'éveillent dans une harmonie incroyable !" } },
+                { "say": { "speaker": "jules", "text": "Le sceau de cristal sur la niche de droite vient de se dissiper ! Je peux prendre la Clé de Corail Ancienne !" } }
+              ]
+            },
+            {
+              "verbs": ["use"],
+              "when": [{ "hasItem": "mangrove_seed" }],
+              "actions": [
+                { "triggerHotspot": { "hotspot": "reef_cradle", "verb": "use", "item": "mangrove_seed" } }
+              ]
+            },
+            {
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Un autel circulaire en corail rempli d'humus marin vivant. Il attend une graine sacrée — peut-être du côté du Lagon des Mangroves sur l'Atoll de l'Épave !" } }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "coral_key_niche",
+          "name": "Niche de la Clé de Corail",
+          "box": [356, 54, 52, 74],
+          "walkTo": [356, 162],
+          "defaultVerb": "pick_up",
+          "faceDir": 1,
+          "interactions": [
+            {
+              "when": [{ "flag": "got_coral_key" }],
+              "actions": [
+                { "say": { "speaker": "jules", "text": "La niche en corail est vide. Sa Clé de Corail Ancienne est en sécurité dans ma poche !" } }
+              ]
+            },
+            {
+              "verbs": ["pick_up", "use", "open"],
+              "when": [{ "flag": "unlocked_catacombs" }],
+              "actions": [
+                { "setFlag": "got_coral_key" },
+                { "addItem": "coral_key" },
+                { "playSfx": "pickup" },
+                { "say": { "speaker": "jules", "text": "Magnifique ! Une Clé de Corail Ancienne sculptée à la perfection. Elle doit ouvrir le coffre scellé du Galion Englouti !" } }
+              ]
+            },
+            {
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Une clé en corail turquoise repose dans cette niche, protégée par un champ harmonique ! Il faut d'abord réveiller le Berceau de Corail au centre." } }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "organ_pipes",
+          "name": "Orgues de Corail Chantant",
+          "box": [118, 28, 60, 84],
+          "walkTo": [142, 156],
+          "defaultVerb": "look_at",
+          "faceDir": 0,
+          "interactions": [
+            {
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Des tuyaux de corail géants qui bourdonnent au rythme de la houle caraïbe. Mieux que n'importe quel orchestre de taverne !" } }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shipwreck_beach",
+      "title": "Plage du Galion Échoué",
+      "music": "overlook",
+      "background": "bg_gt_beach.vimg",
+      "walkBounds": { "minX": 104, "maxX": 408, "minY": 124, "maxY": 171 },
+      "scaleTop": 1.08,
+      "scaleBottom": 1.38,
+      "walkPoly": [
+        [104, 162], [174, 144], [220, 128], [268, 124],
+        [372, 126], [408, 142], [408, 171], [104, 171]
+      ],
+      "navWaypoints": [[144, 162], [244, 148], [356, 152]],
+      "waterRects": [
+        [62, 92, 76, 22]
+      ],
+      "lights": [
+        { "x": 104, "y": 14, "radius": 52, "color": [224, 240, 255], "flickerAmp": 0.08, "phase": 0.2 },
+        { "x": 216, "y": 98, "radius": 44, "color": [96, 255, 206], "flickerAmp": 0.16, "phase": 1.4 },
+        { "x": 382, "y": 82, "radius": 40, "color": [182, 255, 134], "flickerAmp": 0.20, "phase": 2.4 }
+      ],
+      "particles": {
+        "count": 18,
+        "rise": true,
+        "colors": [[152, 255, 182], [255, 232, 142]]
+      },
+      "hotspots": [
+        {
+          "id": "beach_dinghy",
+          "name": "Canot vers L'Émeraude (Naviguer)",
+          "box": [18, 108, 108, 58],
+          "walkTo": [122, 166],
+          "defaultVerb": "use",
+          "faceDir": -1,
+          "interactions": [
+            {
+              "verbs": ["look_at"],
+              "items": ["none"],
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Mon canot amarré au pieu pour rejoindre L'Émeraude au mouillage et mettre les voiles vers une autre île." } }
+              ]
+            },
+            {
+              "actions": [
+                { "startDialogue": "sailing_map" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "to_galleon_hold",
+          "name": "Brèche du Galion Englouti",
+          "box": [172, 72, 54, 56],
+          "walkTo": [212, 138],
+          "defaultVerb": "walk_to",
+          "isExit": true,
+          "faceDir": 0,
+          "exit": {
+            "targetScene": "galleon_hold",
+            "spawn": [92, 158],
+            "facingLeft": false,
+            "lookText": "Une large brèche dans la coque moussue menant directement dans la cale de l'ancien galion."
+          }
+        },
+        {
+          "id": "to_mangrove",
+          "name": "Sentier vers les Mangroves",
+          "box": [364, 74, 62, 92],
+          "walkTo": [388, 152],
+          "defaultVerb": "walk_to",
+          "isExit": true,
+          "faceDir": 1,
+          "exit": {
+            "targetScene": "mangrove_lagoon",
+            "spawn": [48, 162],
+            "facingLeft": false,
+            "lookText": "Un sentier bordé de lucioles qui s'enfonce dans le Lagon des Mangroves Bioluminescentes."
+          }
+        },
+        {
+          "id": "galleon_hull_look",
+          "name": "Épave du Galion Solaire",
+          "box": [138, 14, 162, 62],
+          "walkTo": [248, 144],
+          "defaultVerb": "look_at",
+          "faceDir": 0,
+          "interactions": [
+            {
+              "actions": [
+                { "say": { "speaker": "jules", "text": "L'épave légendaire du Sol-Dorado — un vieux galion qui transportait jadis les cristaux prismatiques du Phare Solaire !" } }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "galleon_hold",
+      "title": "Cale du Galion Englouti",
+      "music": "voodoo",
+      "background": "bg_gt_hold.vimg",
+      "walkBounds": { "minX": 52, "maxX": 398, "minY": 144, "maxY": 171 },
+      "scaleTop": 1.24,
+      "scaleBottom": 1.44,
+      "walkPoly": [
+        [52, 156], [126, 146], [262, 144], [268, 148],
+        [332, 148], [340, 144], [388, 148], [398, 171], [52, 171]
+      ],
+      "navWaypoints": [[112, 160], [228, 158], [312, 160]],
+      "lights": [
+        { "x": 336, "y": 32, "radius": 48, "color": [255, 206, 118], "flickerAmp": 0.14, "phase": 0.5 },
+        { "x": 298, "y": 106, "radius": 50, "color": [102, 248, 236], "flickerAmp": 0.18, "phase": 1.6 }
+      ],
+      "particles": {
+        "count": 16,
+        "rise": true,
+        "colors": [[112, 248, 238], [255, 218, 142]]
+      },
+      "props": [
+        {
+          "type": "sparkle_ring",
+          "center": [298, 108],
+          "radiusX": 18,
+          "radiusY": 10,
+          "count": 5,
+          "speed": 2.6,
+          "color": [112, 255, 242, 215],
+          "when": [{ "notFlag": "found_crystal" }]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "to_beach_h",
+          "name": "Brèche vers la Plage",
+          "box": [26, 46, 92, 114],
+          "walkTo": [82, 160],
+          "defaultVerb": "walk_to",
+          "isExit": true,
+          "faceDir": -1,
+          "exit": {
+            "targetScene": "shipwreck_beach",
+            "spawn": [212, 142],
+            "facingLeft": true,
+            "lookText": "Retour sur le sable argenté de la Plage du Galion Échoué."
+          }
+        },
+        {
+          "id": "astrolabe_chest",
+          "name": "Coffre-Astrolabe du Capitaine",
+          "box": [264, 80, 70, 66],
+          "walkTo": [298, 156],
+          "defaultVerb": "open",
+          "faceDir": 0,
+          "interactions": [
+            {
+              "when": [{ "flag": "found_crystal" }],
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Le Coffre-Astrolabe est ouvert — son précieux Cristal de Marée Solaire est déjà avec moi !" } }
+              ]
+            },
+            {
+              "verbs": ["use", "open"],
+              "items": ["coral_key"],
+              "actions": [
+                { "removeItem": "coral_key" },
+                { "setFlag": "found_crystal" },
+                { "addItem": "tide_crystal" },
+                { "playSfx": "fanfare" },
+                { "say": { "speaker": "jules", "text": "CLAC ! La Clé de Corail tourne avec un accord cristallin ! À l'intérieur brille le légendaire Cristal de Marée Solaire !" } },
+                { "say": { "speaker": "jules", "text": "Avec ce prisme, je vais pouvoir rallumer la Lentille de Fresnel au Sommet du Phare Solaire !" } }
+              ]
+            },
+            {
+              "verbs": ["open", "use"],
+              "when": [{ "hasItem": "coral_key" }],
+              "actions": [
+                { "triggerHotspot": { "hotspot": "astrolabe_chest", "verb": "use", "item": "coral_key" } }
+              ]
+            },
+            {
+              "items": ["any_item"],
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Non, cette serrure turquoise gravée d'algues demande une véritable Clé de Corail Ancienne." } }
+              ]
+            },
+            {
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Un coffre d'astrolabe orné d'une serrure en corail lumineux ! Il me faut une Clé de Corail Ancienne — sûrement cachée dans les Catacombes sous le Sanctuaire d'Oracla Nyx." } }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sunken_cannons",
+          "name": "Canons Recouverts de Corail",
+          "box": [196, 94, 62, 48],
+          "walkTo": [226, 152],
+          "defaultVerb": "look_at",
+          "faceDir": 0,
+          "interactions": [
+            {
+              "actions": [
+                { "say": { "speaker": "jules", "text": "La nature a transformé ces vieux canons de guerre en récifs vivants. Franchement, c'est beaucoup plus joli comme ça !" } }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mangrove_lagoon",
+      "title": "Lagon des Mangroves Bioluminescentes",
+      "music": "overlook",
+      "background": "bg_gt_mangrove.vimg",
+      "walkBounds": { "minX": 24, "maxX": 408, "minY": 148, "maxY": 171 },
+      "scaleTop": 1.24,
+      "scaleBottom": 1.42,
+      "walkPoly": [
+        [24, 152], [86, 148], [408, 148], [408, 171], [24, 171]
+      ],
+      "navWaypoints": [[96, 160], [216, 160], [344, 160]],
+      "waterRects": [
+        [194, 108, 86, 32]
+      ],
+      "lights": [
+        { "x": 148, "y": 106, "radius": 44, "color": [255, 118, 86], "flickerAmp": 0.16, "phase": 0.4 },
+        { "x": 354, "y": 96,  "radius": 56, "color": [154, 255, 168], "flickerAmp": 0.18, "phase": 1.8 }
+      ],
+      "particles": {
+        "count": 22,
+        "rise": true,
+        "colors": [[156, 255, 168], [255, 224, 126]]
+      },
+      "props": [
+        {
+          "type": "sparkle_ring",
+          "center": [146, 98],
+          "radiusX": 14,
+          "radiusY": 14,
+          "count": 4,
+          "speed": 2.6,
+          "color": [255, 108, 88, 210],
+          "when": [{ "notFlag": "saved_mangroves" }]
+        },
+        {
+          "type": "sparkle_ring",
+          "center": [354, 98],
+          "radiusX": 14,
+          "radiusY": 12,
+          "count": 5,
+          "speed": 2.4,
+          "color": [168, 255, 154, 220],
+          "when": [{ "flag": "saved_mangroves" }, { "notFlag": "got_mangrove_seed" }]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "to_beach_m",
+          "name": "Retour vers la Plage",
+          "box": [0, 116, 48, 56],
+          "walkTo": [42, 162],
+          "defaultVerb": "walk_to",
+          "isExit": true,
+          "faceDir": -1,
+          "exit": {
+            "targetScene": "shipwreck_beach",
+            "spawn": [376, 154],
+            "facingLeft": true,
+            "lookText": "Le sentier qui ramène à la Plage du Galion Échoué."
+          }
+        },
+        {
+          "id": "mangrove_pipe",
+          "name": "Vanne de Rejet du Syndicat",
+          "box": [104, 68, 84, 66],
+          "walkTo": [148, 156],
+          "defaultVerb": "close",
+          "faceDir": 0,
+          "interactions": [
+            {
+              "when": [{ "flag": "saved_mangroves" }],
+              "actions": [
+                { "say": { "speaker": "jules", "text": "La conduite clandestine de Vane est fermée à double tour ! Le lagon redevient déjà limpide et lumineux." } }
+              ]
+            },
+            {
+              "verbs": ["close", "use", "push", "pull"],
+              "actions": [
+                { "setFlag": "saved_mangroves" },
+                { "playSfx": "fanfare" },
+                { "say": { "speaker": "jules", "text": "HIIISSE... CRAC ! J'ai bloqué le volant de cette sale conduite clandestine du Syndicat ! Plus une goutte de boue noire dans la nurserie des mangroves !" } },
+                { "say": { "speaker": "jules", "text": "Regardez l'autel de pierre à droite : la Graine de Mangrove Sacrée rayonne de gratitude ! Je peux aller la cueillir." } }
+              ]
+            },
+            {
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Un tuyau rouillé du Syndicat du Smog qui déverse de l'huile noire en cachette ! Ce gros volant rouge a l'air de pouvoir se fermer à la main." } }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mangrove_shrine",
+          "name": "Autel de la Graine de Mangrove",
+          "box": [326, 56, 62, 82],
+          "walkTo": [354, 156],
+          "defaultVerb": "pick_up",
+          "faceDir": 0,
+          "interactions": [
+            {
+              "when": [{ "flag": "got_mangrove_seed" }],
+              "actions": [
+                { "say": { "speaker": "jules", "text": "L'autel des mangroves baigne dans un rayon de lune paisible. Je vais planter sa graine sacrée dans les Catacombes de Corail !" } }
+              ]
+            },
+            {
+              "verbs": ["pick_up", "use", "pull"],
+              "when": [{ "flag": "saved_mangroves" }],
+              "actions": [
+                { "setFlag": "got_mangrove_seed" },
+                { "addItem": "mangrove_seed" },
+                { "playSfx": "pickup" },
+                { "say": { "speaker": "jules", "text": "J'ai recueilli la Graine de Mangrove Sacrée ! Elle pulse doucement dans ma main — parfait pour réveiller le Berceau des Catacombes de Corail." } }
+              ]
+            },
+            {
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Une pousse de mangrove dorée veille sur le lagon. Hors de question de la toucher tant que cette vanne de pollution à gauche empoisonne ses racines !" } }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lighthouse_cliff",
+      "title": "Falaise du Phare Solaire",
+      "music": "pier",
+      "background": "bg_gt_cliff.vimg",
+      "walkBounds": { "minX": 26, "maxX": 404, "minY": 144, "maxY": 171 },
+      "scaleTop": 1.20,
+      "scaleBottom": 1.40,
+      "walkPoly": [
+        [26, 152], [104, 146], [286, 144], [322, 154],
+        [380, 162], [404, 171], [26, 171]
+      ],
+      "navWaypoints": [[96, 160], [216, 158], [336, 162]],
+      "waterRects": [
+        [90, 82, 152, 26]
+      ],
+      "lights": [
+        { "x": 310, "y": 72, "radius": 44, "color": [255, 204, 118], "flickerAmp": 0.14, "phase": 0.6 },
+        { "x": 374, "y": 74, "radius": 44, "color": [255, 204, 118], "flickerAmp": 0.14, "phase": 1.9 }
+      ],
+      "particles": {
+        "count": 16,
+        "rise": true,
+        "colors": [[128, 255, 214], [255, 224, 140]]
+      },
+      "props": [
+        {
+          "type": "sparkle_ring",
+          "center": [344, 42],
+          "radiusX": 20,
+          "radiusY": 10,
+          "count": 6,
+          "speed": 2.8,
+          "color": [108, 255, 206, 215],
+          "when": [{ "flag": "lit_lighthouse" }]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "cliff_boat",
+          "name": "Embarcadère vers L'Émeraude (Naviguer)",
+          "box": [0, 112, 84, 56],
+          "walkTo": [56, 162],
+          "defaultVerb": "use",
+          "faceDir": -1,
+          "interactions": [
+            {
+              "verbs": ["look_at"],
+              "items": ["none"],
+              "actions": [
+                { "say": { "speaker": "jules", "text": "La barque de la falaise pour remonter à bord de L'Émeraude et voguer vers une autre île." } }
+              ]
+            },
+            {
+              "actions": [
+                { "startDialogue": "sailing_map" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "to_lighthouse_top",
+          "name": "Porte du Phare Solaire",
+          "box": [324, 58, 44, 78],
+          "walkTo": [342, 162],
+          "defaultVerb": "walk_to",
+          "isExit": true,
+          "faceDir": 0,
+          "exit": {
+            "targetScene": "lighthouse_lantern",
+            "spawn": [148, 162],
+            "facingLeft": false,
+            "lookText": "La lourde porte en chêne qui mène à l'escalier en colimaçon vers le Sommet du Phare Solaire."
+          }
+        },
+        {
+          "id": "lighthouse_plaque",
+          "name": "Plaque Solaire en Laiton",
+          "box": [380, 74, 34, 42],
+          "walkTo": [374, 166],
+          "defaultVerb": "look_at",
+          "faceDir": 1,
+          "interactions": [
+            {
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Gravé dans le laiton : « Phare Solaire d'Aurélia — Lorsque brille son Cristal de Marée, nulle flotte de smog ne peut éclipser la mer libre. »" } }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lighthouse_lantern",
+      "title": "Sommet du Phare Solaire",
+      "music": "overlook",
+      "background": "bg_gt_lantern.vimg",
+      "walkBounds": { "minX": 122, "maxX": 248, "minY": 148, "maxY": 171 },
+      "scaleTop": 1.28,
+      "scaleBottom": 1.46,
+      "walkPoly": [
+        [126, 150], [244, 148], [248, 171], [122, 171]
+      ],
+      "navWaypoints": [[154, 162], [218, 160]],
+      "lights": [
+        { "x": 280, "y": 64, "radius": 68, "color": [108, 255, 214], "flickerAmp": 0.16, "phase": 0.8 }
+      ],
+      "particles": {
+        "count": 18,
+        "rise": true,
+        "colors": [[112, 255, 214], [255, 232, 146]]
+      },
+      "props": [
+        {
+          "type": "sparkle_ring",
+          "center": [280, 62],
+          "radiusX": 28,
+          "radiusY": 24,
+          "count": 7,
+          "speed": 3.0,
+          "color": [108, 255, 214, 230],
+          "when": [{ "flag": "lit_lighthouse" }]
+        },
+        {
+          "type": "sparkle_ring",
+          "center": [280, 64],
+          "radiusX": 16,
+          "radiusY": 14,
+          "count": 4,
+          "speed": 2.2,
+          "color": [255, 232, 140, 200],
+          "when": [{ "flag": "crystal_mounted" }, { "notFlag": "lit_lighthouse" }]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "to_cliff_l",
+          "name": "Escalier vers la Falaise",
+          "box": [10, 110, 116, 62],
+          "walkTo": [138, 162],
+          "defaultVerb": "walk_to",
+          "isExit": true,
+          "faceDir": -1,
+          "exit": {
+            "targetScene": "lighthouse_cliff",
+            "spawn": [336, 162],
+            "facingLeft": true,
+            "lookText": "La trappe qui redescend vers la Falaise du Phare Solaire."
+          }
+        },
+        {
+          "id": "fresnel_array",
+          "name": "Lentille Solaire de Fresnel",
+          "box": [204, 12, 156, 134],
+          "walkTo": [228, 160],
+          "defaultVerb": "use",
+          "faceDir": 1,
+          "interactions": [
+            {
+              "when": [{ "flag": "lit_lighthouse" }],
+              "actions": [
+                { "say": { "speaker": "jules", "text": "SPLENDIDE ! Le faisceau émeraude du Phare Solaire balaie tout l'archipel ! Mira doit le voir depuis la taverne !" } }
+              ]
+            },
+            {
+              "verbs": ["use", "give", "open"],
+              "items": ["tide_crystal"],
+              "when": [{ "notFlag": "crystal_mounted" }],
+              "actions": [
+                { "removeItem": "tide_crystal" },
+                { "setFlag": "crystal_mounted" },
+                { "playSfx": "pickup" },
+                {
+                  "if": {
+                    "when": [{ "hasItem": "signal_mirror" }],
+                    "then": [
+                      { "setFlag": "lit_lighthouse" },
+                      { "playSfx": "fanfare" },
+                      { "say": { "speaker": "jules", "text": "J'enchâsse le Cristal de Marée dans les griffes de laiton et j'aligne le rayon de lune avec le Miroir de Signalisation de Mira..." } },
+                      { "say": { "speaker": "jules", "text": "BOUM ! UN PHARE D'ÉMERAUDE ILLUMINE TOUTES LES CARAÏBES D'AURÉLIA ! Les Corsaires d'Émeraude ont retrouvé leur étoile !" } }
+                    ],
+                    "else": [
+                      { "say": { "speaker": "jules", "text": "Le Cristal de Marée Solaire est bien enchâssé ! Maintenant il me faut le Miroir de Signalisation de Mira pour amorcer le faisceau lunaire !" } }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "verbs": ["use", "give"],
+              "items": ["signal_mirror"],
+              "when": [{ "flag": "crystal_mounted" }, { "notFlag": "lit_lighthouse" }],
+              "actions": [
+                { "setFlag": "lit_lighthouse" },
+                { "playSfx": "fanfare" },
+                { "say": { "speaker": "jules", "text": "Un rayon de lune capté par le Miroir de Mira droit dans le Cristal de Marée..." } },
+                { "say": { "speaker": "jules", "text": "LE PHARE SOLAIRE RENAÎT ! Un faisceau vert émeraude perce le smog sur tout l'archipel !" } }
+              ]
+            },
+            {
+              "verbs": ["use", "give"],
+              "items": ["signal_mirror"],
+              "when": [{ "notFlag": "crystal_mounted" }],
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Le miroir seul ne suffit pas : il manque le Cristal de Marée Solaire au centre de la lentille ! Sûrement à bord du Galion Échoué." } }
+              ]
+            },
+            {
+              "verbs": ["use"],
+              "when": [{ "hasItem": "tide_crystal" }],
+              "actions": [
+                { "triggerHotspot": { "hotspot": "fresnel_array", "verb": "use", "item": "tide_crystal" } }
+              ]
+            },
+            {
+              "verbs": ["use"],
+              "when": [{ "flag": "crystal_mounted" }, { "hasItem": "signal_mirror" }],
+              "actions": [
+                { "triggerHotspot": { "hotspot": "fresnel_array", "verb": "use", "item": "signal_mirror" } }
+              ]
+            },
+            {
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Une immense lentille de Fresnel en laiton et verre ! Son socle central est vide — il lui faut un Cristal de Marée Solaire et un miroir pour amorcer la lumière." } }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smog_pier",
+      "title": "Quai du Smog du Syndicat",
+      "music": "pier",
+      "background": "bg_gt_pier.vimg",
+      "walkBounds": { "minX": 44, "maxX": 364, "minY": 142, "maxY": 170 },
+      "scaleTop": 1.20,
+      "scaleBottom": 1.38,
+      "walkPoly": [
+        [44, 160], [92, 156], [96, 142], [286, 142],
+        [318, 150], [344, 160], [364, 170], [44, 170]
+      ],
+      "navWaypoints": [[106, 160], [206, 158], [312, 160]],
+      "waterRects": [
+        [120, 94, 104, 28]
+      ],
+      "lights": [
+        { "x": 108, "y": 108, "radius": 44, "color": [255, 198, 102], "flickerAmp": 0.14, "phase": 0.4 },
+        { "x": 240, "y": 108, "radius": 44, "color": [255, 186, 98], "flickerAmp": 0.16, "phase": 1.6 },
+        { "x": 324, "y": 64,  "radius": 52, "color": [255, 128, 76], "flickerAmp": 0.18, "phase": 2.8 }
+      ],
+      "particles": {
+        "count": 18,
+        "rise": true,
+        "colors": [[255, 178, 96], [196, 196, 212]]
+      },
+      "obstacles": [
+        {
+          "rect": [250, 148, 32, 16],
+          "when": [{ "notInMode": "duel" }]
+        }
+      ],
+      "actors": [
+        {
+          "actor": "vane",
+          "x": 266,
+          "y": 158,
+          "flipH": true,
+          "shadow": true,
+          "isDuelOpponent": true,
+          "duelBaseX": 266,
+          "duelY": 158
+        }
+      ],
+      "props": [
+        {
+          "type": "sparkle_ring",
+          "center": [66, 130],
+          "radiusX": 14,
+          "radiusY": 7,
+          "count": 5,
+          "speed": 2.6,
+          "color": [255, 224, 118, 200],
+          "when": [{ "flag": "opened_strongbox" }]
+        },
+        {
+          "type": "sparkle_ring",
+          "center": [346, 112],
+          "radiusX": 16,
+          "radiusY": 12,
+          "count": 5,
+          "speed": 3.0,
+          "color": [108, 255, 206, 205],
+          "when": [{ "flag": "won_duel" }]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "to_cantina_p",
+          "name": "Retour à la Taverne",
+          "box": [0, 118, 44, 54],
+          "walkTo": [54, 164],
+          "defaultVerb": "walk_to",
+          "isExit": true,
+          "faceDir": -1,
+          "exit": {
+            "targetScene": "cantina",
+            "spawn": [354, 158],
+            "facingLeft": true,
+            "lookText": "Retour au chaud dans la Taverne du Bernacle Rouillé."
+          }
+        },
+        {
+          "id": "dredger_hatch_locked",
+          "name": "Écoutille du Dragueur Léviathan",
+          "box": [326, 80, 42, 72],
+          "walkTo": [332, 162],
+          "defaultVerb": "open",
+          "faceDir": 1,
+          "visibleWhen": [{ "notFlag": "won_duel" }],
+          "interactions": [
+            {
+              "actions": [
+                { "say": { "speaker": "vane", "text": "HALTE, mangeur d'algues ! Nul ne monte à bord de mon S.S. Léviathan sans m'avoir vaincu en duel de pirates !" } },
+                { "say": { "speaker": "jules", "text": "Je crois qu'il va falloir remettre l'amiral Vane à sa place d'abord." } }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "to_dredger",
+          "name": "Entrer dans le Léviathan",
+          "box": [326, 80, 42, 72],
+          "walkTo": [332, 162],
+          "defaultVerb": "walk_to",
+          "isExit": true,
+          "faceDir": 1,
+          "visibleWhen": [{ "flag": "won_duel" }],
+          "exit": {
+            "targetScene": "dredger_core",
+            "spawn": [72, 162],
+            "facingLeft": false,
+            "lookText": "L'écoutille blindée menant droit dans les entrailles du S.S. Léviathan — grande ouverte !"
+          }
+        },
+        {
+          "id": "vane_strongbox",
+          "name": "Coffre-Fort de l'Amiral Vane",
+          "box": [42, 120, 48, 42],
+          "walkTo": [106, 158],
+          "defaultVerb": "open",
+          "faceDir": -1,
+          "interactions": [
+            {
+              "when": [{ "flag": "opened_strongbox" }],
+              "actions": [
+                { "say": { "speaker": "jules", "text": "J'ai déjà mémorisé tout le faux registre carbone de Vane. Il ne va pas faire un pli en duel !" } }
+              ]
+            },
+            {
+              "verbs": ["use", "open"],
+              "items": ["oiled_passkey"],
+              "actions": [
+                { "removeItem": "oiled_passkey" },
+                { "setFlag": "opened_strongbox" },
+                { "setFlag": "learned_comeback_mira" },
+                { "setFlag": "learned_comeback_nyx" },
+                { "setFlag": "learned_comeback_pip" },
+                { "playSfx": "fanfare" },
+                { "say": { "speaker": "jules", "text": "CLIC ! Dedans, le registre secret du « Charbon Artisanal Éco-Chic » de Vane... avec ses faux permis de pollution et ses factures de colle à perruque !" } },
+                { "say": { "speaker": "jules", "text": "JACKPOT ! Avec ces dossiers brûlants, je connais toutes les réparties fatales pour écraser l'amiral Vane en duel d'insultes !" } }
+              ]
+            },
+            {
+              "verbs": ["use", "open"],
+              "items": ["rusty_passkey"],
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Le Passe-Partout Rouillé rentre, mais le sel marin a tout grippé ! Il me faut une huile bien glissante d'abord." } }
+              ]
+            },
+            {
+              "verbs": ["open", "use"],
+              "when": [{ "hasItem": "oiled_passkey" }],
+              "actions": [
+                { "triggerHotspot": { "hotspot": "vane_strongbox", "verb": "use", "item": "oiled_passkey" } }
+              ]
+            },
+            {
+              "verbs": ["open", "use"],
+              "when": [{ "hasItem": "rusty_passkey" }],
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Trop rouillé ! Essayons de combiner le Passe-Partout Rouillé avec l'Huile Bio-Algue dans mon inventaire." } }
+              ]
+            },
+            {
+              "items": ["any_item"],
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Ça ne fera pas ciller le gros cadenas en laiton de l'amiral Vane." } }
+              ]
+            },
+            {
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Un coffre-fort cerclé de fer gravé « AMIRAL VANE — ABSOLUMENT PAS DE FRAUDE CARBONE ». Fermé à double tour !" } }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vane_npc",
+          "name": "Amiral Vane Poumon-de-Fer",
+          "box": [244, 88, 44, 72],
+          "walkTo": [206, 158],
+          "defaultVerb": "talk_to",
+          "isNpc": true,
+          "faceDir": 1,
+          "interactions": [
+            {
+              "verbs": ["look_at"],
+              "items": ["none"],
+              "actions": [
+                { "say": { "speaker": "jules", "text": "L'amiral Vane Poumon-de-Fer. Cinquante pour cent baron du charbon, cinquante pour cent brillantine, cent pour cent catastrophe écologique." } }
+              ]
+            },
+            {
+              "verbs": ["use", "give"],
+              "items": ["signal_mirror"],
+              "actions": [
+                { "setFlag": "met_vane" },
+                {
+                  "if": {
+                    "when": [
+                      { "notHasItem": "rusty_passkey" },
+                      { "notHasItem": "oiled_passkey" },
+                      { "notFlag": "opened_strongbox" }
+                    ],
+                    "then": [
+                      { "playSfx": "rimshot" },
+                      { "say": { "speaker": "vane", "text": "PAR TOUS LES FOURNEAUX ! Est-ce un miroir en argent ?! Ne bouge plus — admire ce clair de lune sur ma moustache aristocratique !" } },
+                      { "say": { "speaker": "vane", "text": "Oh Vane, quel magnifique titan industriel tu fais... *CLING*" } },
+                      { "addItem": "rusty_passkey" },
+                      { "say": { "speaker": "jules", "text": "Pendant qu'il se pâme devant son reflet, son Passe-Partout Rouillé vient de glisser de sa ceinture ! Hop, dans la poche !" } }
+                    ],
+                    "else": [
+                      { "say": { "speaker": "vane", "text": "Range donc ce miroir, flibustier ! Ma propre splendeur est déjà aveuglante !" } }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "items": ["any_item"],
+              "actions": [
+                { "say": { "speaker": "vane", "text": "Éloigne tes babioles vertes de mon manteau en soie ! Dégaine le fer ou déguerpis !" } }
+              ]
+            },
+            {
+              "actions": [
+                { "startDialogue": "vane" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dredger_hull",
+          "name": "Coque du S.S. Léviathan",
+          "box": [256, 4, 166, 72],
+          "walkTo": [316, 158],
+          "defaultVerb": "look_at",
+          "faceDir": 1,
+          "interactions": [
+            {
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Un monstre de fer riveté qui crache une fumée noire sur les récifs. Ses machines sont directement arrimées au Cœur-des-Marées !" } }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dredger_core",
+      "title": "Cœur du Dragueur Léviathan",
+      "music": "voodoo",
+      "background": "bg_gt_core.vimg",
+      "walkBounds": { "minX": 36, "maxX": 396, "minY": 154, "maxY": 171 },
+      "scaleTop": 1.34,
+      "scaleBottom": 1.48,
+      "walkPoly": [
+        [36, 171], [62, 154], [182, 154], [184, 166],
+        [240, 166], [242, 154], [396, 154], [396, 171]
+      ],
+      "navWaypoints": [[124, 162], [176, 168], [248, 168], [322, 162]],
+      "lights": [
+        { "x": 124, "y": 106, "radius": 48, "color": [255, 110, 86],  "flickerAmp": 0.16, "phase": 0.2 },
+        { "x": 212, "y": 98,  "radius": 46, "color": [116, 224, 255], "flickerAmp": 0.14, "phase": 1.4 },
+        { "x": 320, "y": 78,  "radius": 64, "color": [96, 255, 212],  "flickerAmp": 0.22, "phase": 2.2 }
+      ],
+      "particles": {
+        "count": 20,
+        "rise": true,
+        "colors": [[96, 255, 212], [255, 186, 112]]
+      },
+      "props": [
+        {
+          "type": "sparkle_ring",
+          "center": [124, 106],
+          "radiusX": 14,
+          "radiusY": 14,
+          "count": 5,
+          "speed": 2.8,
+          "color": [255, 96, 86, 210],
+          "when": [{ "notFlag": "pumps_halted" }]
+        },
+        {
+          "type": "sparkle_ring",
+          "center": [212, 100],
+          "radiusX": 14,
+          "radiusY": 10,
+          "count": 5,
+          "speed": 2.6,
+          "color": [120, 224, 255, 210],
+          "when": [{ "flag": "harmonics_aligned" }]
+        },
+        {
+          "type": "sparkle_ring",
+          "center": [320, 78],
+          "radiusX": 26,
+          "radiusY": 24,
+          "count": 7,
+          "speed": 3.0,
+          "color": [96, 255, 208, 225]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "to_pier_d",
+          "name": "Écoutille vers le Quai",
+          "box": [12, 46, 52, 108],
+          "walkTo": [66, 162],
+          "defaultVerb": "walk_to",
+          "isExit": true,
+          "faceDir": -1,
+          "exit": {
+            "targetScene": "smog_pier",
+            "spawn": [324, 160],
+            "facingLeft": true,
+            "lookText": "Retour à l'air libre sur le Quai du Smog."
+          }
+        },
+        {
+          "id": "sludge_valve",
+          "name": "Vanne de Boue Noire",
+          "box": [96, 36, 68, 114],
+          "walkTo": [130, 160],
+          "defaultVerb": "use",
+          "faceDir": 0,
+          "interactions": [
+            {
+              "when": [{ "flag": "pumps_halted" }],
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Verrouillée ! Plus une seule goutte de boue noire ne touchera le Cœur-des-Marées." } }
+              ]
+            },
+            {
+              "verbs": ["use", "close", "push", "pull"],
+              "items": ["override_ring"],
+              "actions": [
+                { "removeItem": "override_ring" },
+                { "setFlag": "pumps_halted" },
+                { "playSfx": "fanfare" },
+                { "say": { "speaker": "jules", "text": "CLONK-PSCHH ! La Chevalière de Vane vient de couper les turbines à boue noire ! Première étape réussie !" } }
+              ]
+            },
+            {
+              "verbs": ["use", "close", "pull"],
+              "when": [{ "hasItem": "override_ring" }],
+              "actions": [
+                { "triggerHotspot": { "hotspot": "sludge_valve", "verb": "use", "item": "override_ring" } }
+              ]
+            },
+            {
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Une énorme vanne d'arrêt d'urgence dotée d'une empreinte en forme d'anneau. La Chevalière de Commande de l'amiral Vane doit s'y encastrer !" } }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "harmonic_console",
+          "name": "Console Harmonique",
+          "box": [178, 86, 68, 78],
+          "walkTo": [172, 164],
+          "defaultVerb": "use",
+          "faceDir": 1,
+          "interactions": [
+            {
+              "when": [{ "flag": "harmonics_aligned" }],
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Tous les courants marins vibrent en harmonie grâce à la Charte Solaire du capitaine Mira !" } }
+              ]
+            },
+            {
+              "verbs": ["use", "open"],
+              "items": ["solar_charter"],
+              "actions": [
+                { "removeItem": "solar_charter" },
+                { "setFlag": "harmonics_aligned" },
+                { "playSfx": "fanfare" },
+                { "say": { "speaker": "jules", "text": "DZING ! Les fréquences de la Charte Solaire ont réaligné les courants de toute la planète ! Deuxième étape réussie !" } }
+              ]
+            },
+            {
+              "verbs": ["use"],
+              "when": [{ "hasItem": "solar_charter" }],
+              "actions": [
+                { "triggerHotspot": { "hotspot": "harmonic_console", "verb": "use", "item": "solar_charter" } }
+              ]
+            },
+            {
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Le régulateur de fréquences du Cœur-des-Marées ! Il faut la Charte Solaire du capitaine Mira pour réaccorder les océans d'Aurélia." } }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tide_heart",
+          "name": "Cœur-des-Marées Planétaire",
+          "box": [264, 24, 112, 126],
+          "walkTo": [322, 162],
+          "defaultVerb": "use",
+          "faceDir": 0,
+          "interactions": [
+            {
+              "verbs": ["use", "give", "open"],
+              "items": ["living_serum"],
+              "when": [{ "flag": "pumps_halted" }, { "flag": "harmonics_aligned" }],
+              "actions": [
+                { "removeItem": "living_serum" },
+                { "setFlag": "saved_planet" },
+                { "playSfx": "fanfare" },
+                { "say": { "speaker": "jules", "text": "Je verse le Sérum d'Algues Vivantes d'Oracla Nyx droit dans le cœur... ACCROCHEZ VOS TRICORNES !" } },
+                { "say": { "speaker": "jules", "text": "LA BOUE NOIRE SE DISSOUT ! Une onde émeraude traverse tous les océans d'Aurélia ! ON A SAUVÉ LA PLANÈTE !" } },
+                { "triggerEnding": true }
+              ]
+            },
+            {
+              "verbs": ["use", "give"],
+              "items": ["living_serum"],
+              "when": [{ "notFlag": "pumps_halted" }],
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Pas encore ! La Vanne de Boue Noire à gauche inonde toujours le cœur — il faut d'abord la couper avec la Chevalière de Vane !" } }
+              ]
+            },
+            {
+              "verbs": ["use", "give"],
+              "items": ["living_serum"],
+              "when": [{ "notFlag": "harmonics_aligned" }],
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Presque ! La Console Harmonique au centre est encore déréglée — je dois d'abord y insérer la Charte Solaire de Mira !" } }
+              ]
+            },
+            {
+              "verbs": ["use"],
+              "when": [{ "hasItem": "living_serum" }, { "flag": "pumps_halted" }, { "flag": "harmonics_aligned" }],
+              "actions": [
+                { "triggerHotspot": { "hotspot": "tide_heart", "verb": "use", "item": "living_serum" } }
+              ]
+            },
+            {
+              "actions": [
+                { "say": { "speaker": "jules", "text": "L'antique Cœur-des-Marées planétaire, prisonnier sous les pinces du Léviathan. Couper la vanne, aligner la console et verser le Sérum Vivant pour sauver Aurélia !" } }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "sailing_map",
+      "speaker": "jules",
+      "rootNode": "root",
+      "onStart": [
+        {
+          "actions": [
+            { "say": { "speaker": "jules", "text": "Voiles vertes hissées à bord de L'Émeraude ! Vers quelle île de l'archipel d'Aurélia mettons-nous le cap ?" } }
+          ],
+          "openNode": "root"
+        }
+      ],
+      "nodes": {
+        "root": {
+          "choices": [
+            {
+              "label": "Cap sur Port-Cendre (Crique de la Voile Verte)",
+              "actions": [
+                { "playSfx": "splash" },
+                { "enterScene": { "scene": "emerald_cove", "spawn": [288, 154], "facingLeft": true } }
+              ]
+            },
+            {
+              "label": "Cap sur l'Atoll de l'Épave Solaire (Plage du Galion)",
+              "actions": [
+                { "playSfx": "splash" },
+                { "enterScene": { "scene": "shipwreck_beach", "spawn": [134, 164], "facingLeft": false } }
+              ]
+            },
+            {
+              "label": "Cap sur le Rocher du Phare Solaire (Falaise du Phare)",
+              "actions": [
+                { "playSfx": "splash" },
+                { "enterScene": { "scene": "lighthouse_cliff", "spawn": [72, 162], "facingLeft": false } }
+              ]
+            },
+            {
+              "label": "Rester à quai pour l'instant.",
+              "actions": [
+                { "say": { "speaker": "jules", "text": "Très bien, l'ancre reste mouillée !" } }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mira",
+      "speaker": "mira",
+      "rootNode": "root",
+      "onStart": [
+        {
+          "when": [{ "flag": "got_charter" }],
+          "actions": [
+            { "say": { "speaker": "mira", "text": "Le Phare brille, tu as la Charte Solaire, le Sérum Vivant et la Chevalière de Vane ! Monte dans le Léviathan et sauve Aurélia !" } }
+          ],
+          "openNode": "root"
+        },
+        {
+          "when": [{ "notFlag": "met_mira" }],
+          "actions": [
+            { "setFlag": "met_mira" },
+            { "say": { "speaker": "mira", "text": "Capitaine Jules Sterling... le célèbre chasseur de trésors ? Ne me dis pas que tu t'inquiètes soudain pour l'avenir de la planète." } },
+            { "say": { "speaker": "jules", "text": "Un océan bouillant gâche le goût du rhum, Mira. Compte sur moi avec les Corsaires d'Émeraude." } }
+          ],
+          "openNode": "root"
+        }
+      ],
+      "nodes": {
+        "root": {
+          "choices": [
+            {
+              "label": "Comment arrêter le Dragueur Léviathan avant minuit ?",
+              "nextNode": "plan",
+              "actions": [
+                { "say": { "speaker": "mira", "text": "Trois grandes épreuves sur tout l'archipel : préparer le Sérum Vivant avec Nyx, vaincre Vane en duel, et rallumer le Phare Solaire pour guider nos navires ! Alors je te confierai la Charte Solaire." } }
+              ]
+            },
+            {
+              "label": "As-tu du matériel ou un secret pour contrer l'amiral Vane ?",
+              "when": [{ "notFlag": "got_mirror" }],
+              "nextNode": "root",
+              "actions": [
+                { "setFlag": "got_mirror" },
+                { "setFlag": "learned_comeback_mira" },
+                { "addItem": "signal_mirror" },
+                { "playSfx": "pickup" },
+                { "say": { "speaker": "mira", "text": "Prends mon Miroir de Signalisation — il servira aussi bien à éblouir Vane qu'à rallumer le Phare Solaire ! Et s'il vante son cuirassé, dis-lui qu'il se fait doubler par les algues dérivantes !" } }
+              ]
+            },
+            {
+              "label": "Sérum prêt, Phare rallumé ET Vane vaincu ! Prête pour la Charte Solaire ?",
+              "when": [{ "flag": "brewed_serum" }, { "flag": "won_duel" }, { "flag": "lit_lighthouse" }, { "notFlag": "got_charter" }],
+              "actions": [
+                { "setFlag": "got_charter" },
+                { "addItem": "solar_charter" },
+                { "playSfx": "fanfare" },
+                { "say": { "speaker": "mira", "text": "Par toutes les marées montantes, j'ai vu le faisceau du Phare Solaire depuis la fenêtre ! Tu as le Sérum, le Phare ET la Chevalière d'Ironlung !" } },
+                { "say": { "speaker": "mira", "text": "Prends la Charte Solaire des Marées, capitaine Jules. Embarque dans ce dragueur et rends son lendemain à Aurélia !" } }
+              ]
+            },
+            {
+              "label": "Peux-tu me confier la Charte Solaire maintenant ?",
+              "when": [{ "notFlag": "got_charter" }],
+              "nextNode": "root",
+              "actions": [
+                {
+                  "if": {
+                    "when": [{ "flag": "brewed_serum" }, { "flag": "won_duel" }, { "flag": "lit_lighthouse" }],
+                    "then": [
+                      { "setFlag": "got_charter" },
+                      { "addItem": "solar_charter" },
+                      { "playSfx": "fanfare" },
+                      { "say": { "speaker": "mira", "text": "Tu as accompli les trois grandes épreuves de l'archipel ! Prends la Charte Solaire et file dans le Cœur du Dragueur !" } }
+                    ],
+                    "else": [
+                      { "say": { "speaker": "mira", "text": "Pas encore ! Il me faut trois preuves : le Sérum Vivant d'Oracla Nyx, ta victoire en duel contre Vane, ET le Phare Solaire rallumé !" } }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Je m'en charge, Capitaine.",
+              "actions": [
+                { "say": { "speaker": "mira", "text": "Bon vent et marées vertes sur l'archipel, Jules !" } }
+              ]
+            }
+          ]
+        },
+        "plan": {
+          "choices": [
+            {
+              "label": "Comment rallumer le Phare Solaire ?",
+              "nextNode": "root",
+              "actions": [
+                { "say": { "speaker": "mira", "text": "Descends vers ton sloop L'Émeraude depuis le Belvédère ! Explore l'Atoll de l'Épave Solaire (mangroves & galion) et les Catacombes sous le Sanctuaire de Nyx pour retrouver le Cristal de Marée du Phare." } }
+              ]
+            },
+            {
+              "label": "Où trouver Oracla Nyx et quoi lui apporter ?",
+              "nextNode": "root",
+              "actions": [
+                { "say": { "speaker": "mira", "text": "Suis le sentier moussu à l'ouest du Belvédère jusqu'au Sanctuaire d'Émeraude. Apporte-lui de l'Algue-Soleil et une gourde de mon Grog Épicé Solaire !" } }
+              ]
+            },
+            {
+              "label": "Qu'est-ce que Pip le perroquet fabrique sur son perchoir ?",
+              "nextNode": "root",
+              "actions": [
+                { "say": { "speaker": "mira", "text": "Pip cache des flacons brillants — dont une fiole d'Huile Bio-Algue pure. Sers-lui un peu de Grog Solaire du tonneau pour le convaincre !" } }
+              ]
+            },
+            {
+              "label": "Revenons à notre mission.",
+              "nextNode": "root",
+              "actions": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "nyx",
+      "speaker": "nyx",
+      "rootNode": "root",
+      "onStart": [
+        {
+          "when": [{ "notFlag": "met_nyx" }],
+          "actions": [
+            { "setFlag": "met_nyx" },
+            { "say": { "speaker": "nyx", "text": "Bienvenue dans le dernier récif vivant, capitaine Jules. L'océan lui-même m'a murmuré qu'un pirate têtu viendrait réparer ce que les barons ont brisé." } }
+          ],
+          "openNode": "root"
+        }
+      ],
+      "nodes": {
+        "root": {
+          "choices": [
+            {
+              "label": "Comment préparer le Sérum d'Algues Vivantes ?",
+              "when": [{ "notFlag": "brewed_serum" }],
+              "nextNode": "root",
+              "actions": [
+                { "say": { "speaker": "nyx", "text": "Apporte-moi de l'Algue-Soleil du Belvédère et du Grog Épicé Solaire de la taverne de Mira, puis verse-les dans mon Chaudron Vivant." } }
+              ]
+            },
+            {
+              "label": "J'ai l'Algue-Soleil et le Grog Épicé Solaire juste ici !",
+              "when": [{ "notFlag": "brewed_serum" }, { "hasAllItems": ["sun_kelp", "spiced_grog"] }],
+              "actions": [
+                { "removeItem": "sun_kelp" },
+                { "removeItem": "spiced_grog" },
+                { "addItem": "copper_canteen" },
+                { "setFlag": "brewed_serum" },
+                { "addItem": "living_serum" },
+                { "playSfx": "potion" },
+                { "say": { "speaker": "nyx", "text": "Magnifique ! Regarde les spores d'émeraude s'éveiller ! Prends ce Sérum d'Algues Vivantes — et voici ta gourde vide." } }
+              ]
+            },
+            {
+              "label": "Que cache l'arche lumineuse derrière toi ?",
+              "nextNode": "root",
+              "actions": [
+                { "say": { "speaker": "nyx", "text": "Elle mène aux Catacombes de Corail Chantant ! Si tu y plantes une Graine de Mangrove Sacrée venue de l'Atoll de l'Épave, les orgues libéreront l'ancienne Clé de Corail." } }
+              ]
+            },
+            {
+              "label": "As-tu une répartie mystique pour déstabiliser l'amiral Vane ?",
+              "when": [{ "notFlag": "learned_comeback_nyx" }],
+              "nextNode": "root",
+              "actions": [
+                { "setFlag": "learned_comeback_nyx" },
+                { "say": { "speaker": "nyx", "text": "Si Vane prétend que les esprits marins s'inclinent devant son smog, réponds-lui que les récifs trouvent que son aura sent le charbon mouillé et la faillite !" } }
+              ]
+            },
+            {
+              "label": "Je protégerai les récifs, Oracla.",
+              "actions": [
+                { "say": { "speaker": "nyx", "text": "Que les grands courants guident ta lame, Jules." } }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "pip",
+      "speaker": "pip",
+      "rootNode": "root",
+      "nodes": {
+        "root": {
+          "choices": [
+            {
+              "label": "Tu caches quelque chose d'utile sur ton perchoir, Pip ?",
+              "when": [{ "notFlag": "bribed_pip" }],
+              "nextNode": "root",
+              "actions": [
+                { "say": { "speaker": "pip", "text": "CRÔA ! De l'Huile Bio-Algue pure ! Dégrippe n'importe quelle serrure rouillée ! Je te l'échange contre du Grog Épicé Solaire du tonneau !" } }
+              ]
+            },
+            {
+              "label": "Tiens, une rasade de Grog Épicé Solaire pour toi !",
+              "when": [{ "notFlag": "bribed_pip" }, { "hasItem": "spiced_grog" }],
+              "actions": [
+                { "removeItem": "spiced_grog" },
+                { "addItem": "copper_canteen" },
+                { "setFlag": "bribed_pip" },
+                { "setFlag": "learned_comeback_pip" },
+                { "addItem": "bio_oil" },
+                { "playSfx": "rimshot" },
+                { "say": { "speaker": "pip", "text": "CRÔA ! Délicieux ! Tiens ta gourde vide, mon Huile Bio-Algue, ET un secret : la perruque de Vane tient au goudron de port !" } }
+              ]
+            },
+            {
+              "label": "Rappelle-moi ton dossier secret sur l'amiral Vane ?",
+              "when": [{ "flag": "bribed_pip" }],
+              "nextNode": "root",
+              "actions": [
+                { "say": { "speaker": "pip", "text": "CRÔA ! Sa crinière dorée tient au goudron et à l'optimisme ! Sers-t'en pendant le duel !" } }
+              ]
+            },
+            {
+              "label": "Ouvre l'œil, matelot à plumes.",
+              "actions": [
+                { "say": { "speaker": "pip", "text": "CRÔA ! Sauve les poissons et rallume le Phare, Jules !" } }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "vane",
+      "speaker": "vane",
+      "rootNode": "root",
+      "onStart": [
+        {
+          "when": [{ "flag": "won_duel" }],
+          "actions": [
+            { "say": { "speaker": "vane", "text": "Argh, ma dignité ! Garde ta fichue Chevalière et laisse-moi pleurer sur mes prévisions trimestrielles de charbon !" } }
+          ],
+          "openNode": "root"
+        },
+        {
+          "when": [{ "notFlag": "met_vane" }],
+          "actions": [
+            { "setFlag": "met_vane" },
+            { "say": { "speaker": "vane", "text": "Ah, encore un pirate aux pieds nus ! Admire le S.S. Léviathan — qui transforme cet océan inutile en glorieux profits bien enfumés !" } }
+          ],
+          "openNode": "root"
+        }
+      ],
+      "nodes": {
+        "root": {
+          "choices": [
+            {
+              "label": "En garde, Poumon-de-Fer ! Je te défie pour ta Chevalière !",
+              "when": [{ "notFlag": "won_duel" }],
+              "actions": [
+                { "say": { "speaker": "vane", "text": "Un duel d'acier ET de répartie cinglante ?! En garde, moussaillon parfumé au compost !" } },
+                { "startDuel": true }
+              ]
+            },
+            {
+              "label": "Tu fais bouillir toute la planète ! Ça ne te dérange pas ?",
+              "nextNode": "root",
+              "actions": [
+                { "say": { "speaker": "vane", "text": "Balivernes ! Ma brochure publicitaire appelle ça de la « Synergie Marine Artisanalement Chaude » !" } }
+              ]
+            },
+            {
+              "label": "Qu'y a-t-il dans ce coffre-fort fermé derrière toi ?",
+              "when": [{ "notFlag": "opened_strongbox" }],
+              "nextNode": "root",
+              "actions": [
+                { "say": { "speaker": "vane", "text": "STRICTEMENT PRIVÉ ! Absolument PAS de faux permis anti-pollution ni de factures de perruque — et l'unique clé reste bien à ma ceinture !" } }
+              ]
+            },
+            {
+              "label": "Je reviendrai couler ton Syndicat.",
+              "actions": [
+                { "say": { "speaker": "vane", "text": "Attention où tu marches — le quai vient d'être lustré au pétrole brut de luxe !" } }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "hints": [
+    {
+      "when": [{ "notFlag": "got_canteen" }],
+      "speaker": "jules",
+      "text": "Indice : Fouille la Caisse en Bois Flotté sur le Belvédère de Cendre pour trouver une Gourde en Cuivre !"
+    },
+    {
+      "when": [{ "notFlag": "picked_kelp" }],
+      "speaker": "jules",
+      "text": "Indice : Cueille l'Algue-Soleil Brillante qui luit près du lampadaire sur le Belvédère !"
+    },
+    {
+      "when": [{ "notFlag": "got_mirror" }],
+      "speaker": "jules",
+      "text": "Indice : Entre dans la Taverne du Bernacle Rouillé et demande au capitaine Mira son Miroir de Signalisation !"
+    },
+    {
+      "when": [{ "notFlag": "bribed_pip" }, { "hasItem": "copper_canteen" }],
+      "speaker": "jules",
+      "text": "Indice : Remplis ta Gourde en Cuivre au Tonneau de Grog Solaire dans la taverne, puis offre-le à Pip !"
+    },
+    {
+      "when": [{ "notFlag": "bribed_pip" }, { "hasItem": "spiced_grog" }],
+      "speaker": "jules",
+      "text": "Indice : Donne ton Grog Épicé Solaire à Pip sur son perchoir pour obtenir son Huile Bio-Algue !"
+    },
+    {
+      "when": [{ "notFlag": "brewed_serum" }, { "hasItem": "copper_canteen" }],
+      "speaker": "jules",
+      "text": "Indice : Remplis ta Gourde au Tonneau de Grog, puis va à l'ouest du Belvédère voir Oracla Nyx !"
+    },
+    {
+      "when": [{ "notFlag": "brewed_serum" }],
+      "speaker": "jules",
+      "text": "Indice : Verse l'Algue-Soleil et le Grog Épicé Solaire dans le Chaudron Vivant d'Oracla Nyx !"
+    },
+    {
+      "when": [{ "notFlag": "saved_mangroves" }],
+      "speaker": "jules",
+      "text": "Indice : Descends à la Crique de la Voile Verte, navigue à bord de L'Émeraude vers l'Atoll de l'Épave Solaire, puis ferme la vanne polluante du Lagon des Mangroves !"
+    },
+    {
+      "when": [{ "notFlag": "got_mangrove_seed" }],
+      "speaker": "jules",
+      "text": "Indice : Cueille la Graine de Mangrove Sacrée sur l'autel lumineux du Lagon des Mangroves !"
+    },
+    {
+      "when": [{ "notFlag": "unlocked_catacombs" }],
+      "speaker": "jules",
+      "text": "Indice : Passe par l'arche du Sanctuaire d'Oracla Nyx vers les Catacombes de Corail et plante la Graine de Mangrove dans le Berceau central !"
+    },
+    {
+      "when": [{ "notFlag": "got_coral_key" }],
+      "speaker": "jules",
+      "text": "Indice : Récupère la Clé de Corail Ancienne dans la niche lumineuse à droite des Catacombes !"
+    },
+    {
+      "when": [{ "notFlag": "found_crystal" }],
+      "speaker": "jules",
+      "text": "Indice : Navigue vers l'Atoll de l'Épave Solaire, entre dans la Cale du Galion Englouti et ouvre le Coffre-Astrolabe avec la Clé de Corail !"
+    },
+    {
+      "when": [{ "notFlag": "lit_lighthouse" }],
+      "speaker": "jules",
+      "text": "Indice : Mets le cap sur le Rocher du Phare Solaire, monte au Sommet et insère le Cristal de Marée + le Miroir de Mira dans la Lentille de Fresnel !"
+    },
+    {
+      "when": [{ "notFlag": "opened_strongbox" }, { "notHasItem": "rusty_passkey" }, { "notHasItem": "oiled_passkey" }],
+      "speaker": "jules",
+      "text": "Indice : Va sur le Quai du Smog à l'est de la Taverne et utilise le Miroir de Mira sur l'amiral Vane !"
+    },
+    {
+      "when": [{ "hasItem": "rusty_passkey" }, { "hasItem": "bio_oil" }],
+      "speaker": "jules",
+      "text": "Indice : Combine le Passe-Partout Rouillé avec l'Huile Bio-Algue dans ton inventaire !"
+    },
+    {
+      "when": [{ "hasItem": "oiled_passkey" }],
+      "speaker": "jules",
+      "text": "Indice : Utilise le Passe-Partout Huilé sur le Coffre-Fort de Vane pour découvrir ses secrets de duel !"
+    },
+    {
+      "when": [{ "notFlag": "won_duel" }],
+      "speaker": "jules",
+      "text": "Indice : Défie l'amiral Vane en duel d'insultes sur le Quai du Smog pour gagner sa Chevalière !"
+    },
+    {
+      "when": [{ "notFlag": "got_charter" }],
+      "speaker": "jules",
+      "text": "Indice : Retourne voir le capitaine Mira à la Taverne — avec le Sérum, le Phare rallumé et Vane vaincu, elle te confiera la Charte Solaire !"
+    },
+    {
+      "when": [{ "notFlag": "pumps_halted" }],
+      "speaker": "jules",
+      "text": "Indice : Entre dans le Dragueur Léviathan depuis le Quai et utilise la Chevalière sur la Vanne de Boue Noire !"
+    },
+    {
+      "when": [{ "notFlag": "harmonics_aligned" }],
+      "speaker": "jules",
+      "text": "Indice : Dans le Cœur du Dragueur, insère la Charte Solaire des Marées dans la Console Harmonique !"
+    },
+    {
+      "when": [{ "notFlag": "saved_planet" }],
+      "speaker": "jules",
+      "text": "Indice : Verse le Sérum d'Algues Vivantes dans le Cœur-des-Marées Planétaire pour sauver Aurélia !"
+    }
+  ]
+}

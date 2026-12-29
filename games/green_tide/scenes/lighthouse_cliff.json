@@ -1,0 +1,234 @@
+{
+  "id": "lighthouse_cliff",
+  "title": "Falaise du Phare Solaire",
+  "music": "pier",
+  "background": "bg_gt_cliff.vimg",
+  "walkBounds": {
+    "minX": 26,
+    "maxX": 404,
+    "minY": 144,
+    "maxY": 171
+  },
+  "scaleTop": 1.2,
+  "scaleBottom": 1.4,
+  "walkPoly": [
+    [
+      26,
+      152
+    ],
+    [
+      104,
+      146
+    ],
+    [
+      286,
+      144
+    ],
+    [
+      322,
+      154
+    ],
+    [
+      380,
+      162
+    ],
+    [
+      404,
+      171
+    ],
+    [
+      26,
+      171
+    ]
+  ],
+  "navWaypoints": [
+    [
+      96,
+      160
+    ],
+    [
+      216,
+      158
+    ],
+    [
+      336,
+      162
+    ]
+  ],
+  "waterRects": [
+    [
+      90,
+      82,
+      152,
+      26
+    ]
+  ],
+  "lights": [
+    {
+      "x": 310,
+      "y": 72,
+      "radius": 44,
+      "color": [
+        255,
+        204,
+        118
+      ],
+      "flickerAmp": 0.14,
+      "phase": 0.6
+    },
+    {
+      "x": 374,
+      "y": 74,
+      "radius": 44,
+      "color": [
+        255,
+        204,
+        118
+      ],
+      "flickerAmp": 0.14,
+      "phase": 1.9
+    }
+  ],
+  "particles": {
+    "count": 16,
+    "rise": true,
+    "colors": [
+      [
+        128,
+        255,
+        214
+      ],
+      [
+        255,
+        224,
+        140
+      ]
+    ]
+  },
+  "props": [
+    {
+      "type": "sparkle_ring",
+      "center": [
+        344,
+        42
+      ],
+      "radiusX": 20,
+      "radiusY": 10,
+      "count": 6,
+      "speed": 2.8,
+      "color": [
+        108,
+        255,
+        206,
+        215
+      ],
+      "when": [
+        {
+          "flag": "lit_lighthouse"
+        }
+      ]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "cliff_boat",
+      "name": "Embarcadère vers L'Émeraude (Naviguer)",
+      "box": [
+        0,
+        112,
+        84,
+        56
+      ],
+      "walkTo": [
+        56,
+        162
+      ],
+      "defaultVerb": "use",
+      "faceDir": -1,
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "La barque de la falaise pour remonter à bord de L'Émeraude et voguer vers une autre île."
+              }
+            }
+          ]
+        },
+        {
+          "actions": [
+            {
+              "startDialogue": "sailing_map"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "to_lighthouse_top",
+      "name": "Porte du Phare Solaire",
+      "box": [
+        324,
+        58,
+        44,
+        78
+      ],
+      "walkTo": [
+        342,
+        162
+      ],
+      "defaultVerb": "walk_to",
+      "isExit": true,
+      "faceDir": 0,
+      "exit": {
+        "targetScene": "lighthouse_lantern",
+        "spawn": [
+          148,
+          162
+        ],
+        "facingLeft": false,
+        "lookText": "La lourde porte en chêne qui mène à l'escalier en colimaçon vers le Sommet du Phare Solaire."
+      }
+    },
+    {
+      "id": "lighthouse_plaque",
+      "name": "Plaque Solaire en Laiton",
+      "box": [
+        380,
+        74,
+        34,
+        42
+      ],
+      "walkTo": [
+        374,
+        166
+      ],
+      "defaultVerb": "look_at",
+      "faceDir": 1,
+      "interactions": [
+        {
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Gravé dans le laiton : « Phare Solaire d'Aurélia — Lorsque brille son Cristal de Marée, nulle flotte de smog ne peut éclipser la mer libre. »"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "backgroundColor": [
+    16,
+    20,
+    46
+  ]
+}

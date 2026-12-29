@@ -1,0 +1,93 @@
+{
+  "id": "pip",
+  "speaker": "pip",
+  "rootNode": "root",
+  "nodes": {
+    "root": {
+      "choices": [
+        {
+          "label": "Tu caches quelque chose d'utile sur ton perchoir, Pip ?",
+          "when": [
+            {
+              "notFlag": "bribed_pip"
+            }
+          ],
+          "nextNode": "root",
+          "actions": [
+            {
+              "say": {
+                "speaker": "pip",
+                "text": "CRÔA ! De l'Huile Bio-Algue pure ! Dégrippe n'importe quelle serrure rouillée ! Je te l'échange contre du Grog Épicé Solaire du tonneau !"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Tiens, une rasade de Grog Épicé Solaire pour toi !",
+          "when": [
+            {
+              "notFlag": "bribed_pip"
+            },
+            {
+              "hasItem": "spiced_grog"
+            }
+          ],
+          "actions": [
+            {
+              "removeItem": "spiced_grog"
+            },
+            {
+              "addItem": "copper_canteen"
+            },
+            {
+              "setFlag": "bribed_pip"
+            },
+            {
+              "setFlag": "learned_comeback_pip"
+            },
+            {
+              "addItem": "bio_oil"
+            },
+            {
+              "playSfx": "rimshot"
+            },
+            {
+              "say": {
+                "speaker": "pip",
+                "text": "CRÔA ! Délicieux ! Tiens ta gourde vide, mon Huile Bio-Algue, ET un secret : la perruque de Vane tient au goudron de port !"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Rappelle-moi ton dossier secret sur l'amiral Vane ?",
+          "when": [
+            {
+              "flag": "bribed_pip"
+            }
+          ],
+          "nextNode": "root",
+          "actions": [
+            {
+              "say": {
+                "speaker": "pip",
+                "text": "CRÔA ! Sa crinière dorée tient au goudron et à l'optimisme ! Sers-t'en pendant le duel !"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Ouvre l'œil, matelot à plumes.",
+          "actions": [
+            {
+              "say": {
+                "speaker": "pip",
+                "text": "CRÔA ! Sauve les poissons et rallume le Phare, Jules !"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

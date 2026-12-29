@@ -1,0 +1,495 @@
+{
+  "id": "harbor_overlook",
+  "title": "Belvédère de Cendre",
+  "music": "overlook",
+  "background": "bg_gt_overlook.vimg",
+  "walkBounds": {
+    "minX": 12,
+    "maxX": 380,
+    "minY": 132,
+    "maxY": 170
+  },
+  "scaleTop": 1.28,
+  "scaleBottom": 1.54,
+  "walkPoly": [
+    [
+      12,
+      138
+    ],
+    [
+      48,
+      138
+    ],
+    [
+      52,
+      146
+    ],
+    [
+      114,
+      146
+    ],
+    [
+      122,
+      138
+    ],
+    [
+      134,
+      144
+    ],
+    [
+      198,
+      144
+    ],
+    [
+      208,
+      134
+    ],
+    [
+      262,
+      134
+    ],
+    [
+      266,
+      140
+    ],
+    [
+      288,
+      140
+    ],
+    [
+      294,
+      134
+    ],
+    [
+      324,
+      132
+    ],
+    [
+      350,
+      148
+    ],
+    [
+      380,
+      170
+    ],
+    [
+      12,
+      170
+    ]
+  ],
+  "navWaypoints": [
+    [
+      96,
+      156
+    ],
+    [
+      216,
+      156
+    ],
+    [
+      332,
+      158
+    ]
+  ],
+  "waterRects": [
+    [
+      104,
+      66,
+      40,
+      26
+    ],
+    [
+      194,
+      62,
+      62,
+      30
+    ]
+  ],
+  "lights": [
+    {
+      "x": 144,
+      "y": 40,
+      "radius": 48,
+      "color": [
+        255,
+        206,
+        118
+      ],
+      "flickerAmp": 0.14,
+      "phase": 0.4
+    },
+    {
+      "x": 168,
+      "y": 114,
+      "radius": 48,
+      "color": [
+        96,
+        255,
+        198
+      ],
+      "flickerAmp": 0.18,
+      "phase": 1.7
+    },
+    {
+      "x": 356,
+      "y": 82,
+      "radius": 44,
+      "color": [
+        255,
+        178,
+        102
+      ],
+      "flickerAmp": 0.12,
+      "phase": 2.9
+    }
+  ],
+  "particles": {
+    "count": 16,
+    "rise": true,
+    "colors": [
+      [
+        128,
+        255,
+        204
+      ],
+      [
+        255,
+        218,
+        140
+      ]
+    ]
+  },
+  "props": [
+    {
+      "type": "sparkle_ring",
+      "center": [
+        168,
+        114
+      ],
+      "radiusX": 16,
+      "radiusY": 8,
+      "count": 5,
+      "speed": 2.4,
+      "color": [
+        112,
+        255,
+        196,
+        210
+      ],
+      "when": [
+        {
+          "notFlag": "picked_kelp"
+        }
+      ]
+    },
+    {
+      "type": "sparkle_ring",
+      "center": [
+        84,
+        122
+      ],
+      "radiusX": 14,
+      "radiusY": 7,
+      "count": 4,
+      "speed": 2.2,
+      "color": [
+        255,
+        218,
+        122,
+        195
+      ],
+      "when": [
+        {
+          "notFlag": "got_canteen"
+        }
+      ]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "to_sanctuary",
+      "name": "Sentier vers le Sanctuaire",
+      "box": [
+        0,
+        68,
+        52,
+        74
+      ],
+      "walkTo": [
+        28,
+        146
+      ],
+      "defaultVerb": "walk_to",
+      "isExit": true,
+      "faceDir": -1,
+      "exit": {
+        "targetScene": "kelp_sanctuary",
+        "spawn": [
+          384,
+          160
+        ],
+        "facingLeft": true,
+        "lookText": "Un sentier moussu baigné d'émeraude qui descend vers le Sanctuaire d'Oracla Nyx."
+      }
+    },
+    {
+      "id": "to_cove",
+      "name": "Descente vers la Crique & L'Émeraude",
+      "box": [
+        0,
+        144,
+        62,
+        30
+      ],
+      "walkTo": [
+        42,
+        164
+      ],
+      "defaultVerb": "walk_to",
+      "isExit": true,
+      "faceDir": -1,
+      "exit": {
+        "targetScene": "emerald_cove",
+        "spawn": [
+          86,
+          162
+        ],
+        "facingLeft": false,
+        "lookText": "Un escalier en pierre qui descend vers la Crique de la Voile Verte, où mouille mon sloop L'Émeraude."
+      }
+    },
+    {
+      "id": "to_cantina",
+      "name": "Taverne du Bernacle Rouillé",
+      "box": [
+        360,
+        50,
+        52,
+        108
+      ],
+      "walkTo": [
+        352,
+        160
+      ],
+      "defaultVerb": "walk_to",
+      "isExit": true,
+      "faceDir": 1,
+      "exit": {
+        "targetScene": "cantina",
+        "spawn": [
+          68,
+          158
+        ],
+        "facingLeft": false,
+        "lookText": "Une lumière chaude filtre de la Taverne du Bernacle Rouillé — le repaire secret des Corsaires d'Émeraude."
+      }
+    },
+    {
+      "id": "driftwood_crate",
+      "name": "Caisse en Bois Flotté",
+      "box": [
+        58,
+        100,
+        52,
+        42
+      ],
+      "walkTo": [
+        94,
+        154
+      ],
+      "defaultVerb": "open",
+      "faceDir": -1,
+      "interactions": [
+        {
+          "verbs": [
+            "pick_up",
+            "open",
+            "use"
+          ],
+          "when": [
+            {
+              "notFlag": "got_canteen"
+            }
+          ],
+          "actions": [
+            {
+              "setFlag": "got_canteen"
+            },
+            {
+              "addItem": "copper_canteen"
+            },
+            {
+              "playSfx": "pickup"
+            },
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Aha ! Une solide Gourde en Cuivre — zéro déchet, réutilisable et taillée pour un pirate écolo !"
+              }
+            }
+          ]
+        },
+        {
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Plus que des cartes trempées et un tract intitulé « 101 bonnes excuses pour rejeter de la suie dans le lagon »."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kelp_bloom",
+      "name": "Algue-Soleil Brillante",
+      "box": [
+        130,
+        82,
+        74,
+        54
+      ],
+      "walkTo": [
+        168,
+        152
+      ],
+      "defaultVerb": "pick_up",
+      "faceDir": 0,
+      "interactions": [
+        {
+          "verbs": [
+            "pick_up",
+            "use",
+            "pull"
+          ],
+          "when": [
+            {
+              "notFlag": "picked_kelp"
+            }
+          ],
+          "actions": [
+            {
+              "setFlag": "picked_kelp"
+            },
+            {
+              "addItem": "sun_kelp"
+            },
+            {
+              "playSfx": "pickup"
+            },
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Cueillie délicatement sans abîmer les racines pour qu'elle repousse ! Oracla Nyx va adorer cette Algue-Soleil."
+              }
+            }
+          ]
+        },
+        {
+          "when": [
+            {
+              "flag": "picked_kelp"
+            }
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Les pousses restantes brillent doucement sous la lune. Vive la récolte durable !"
+              }
+            }
+          ]
+        },
+        {
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Une rare touffe d'Algue-Soleil bioluminescente qui résiste à la marée noire. Je devrais en prélever une fronde."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tide_beacon",
+      "name": "Baromètre des Marées",
+      "box": [
+        258,
+        66,
+        32,
+        58
+      ],
+      "walkTo": [
+        274,
+        148
+      ],
+      "defaultVerb": "look_at",
+      "faceDir": 0,
+      "interactions": [
+        {
+          "verbs": [
+            "use",
+            "push"
+          ],
+          "actions": [
+            {
+              "playSfx": "click"
+            },
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "ALERTE : « Pression thermique CRITIQUE. Phare Solaire éteint. Pompage du Dragueur Léviathan actif sur le Quai Est. »"
+              }
+            }
+          ]
+        },
+        {
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Un vieux baromètre marin en laiton dont l'aiguille bloque dans le rouge. L'océan a pris douze degrés depuis l'arrivée de Vane."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polluted_sea",
+      "name": "Mer d'Azur Enfumée",
+      "box": [
+        120,
+        22,
+        200,
+        56
+      ],
+      "walkTo": [
+        224,
+        146
+      ],
+      "defaultVerb": "look_at",
+      "faceDir": 0,
+      "interactions": [
+        {
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Là-bas dans la baie, le S.S. Léviathan crache des nuages de suie vers les étoiles. Heureusement que L'Émeraude est prêt dans la crique en bas !"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "backgroundColor": [
+    16,
+    20,
+    46
+  ]
+}

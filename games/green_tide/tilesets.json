@@ -1,0 +1,77 @@
+{
+  "tilesets": [
+    {
+      "id": "main_tiles",
+      "image": "tiles_island_harbor.vimg",
+      "tileW": 16,
+      "tileH": 16,
+      "columns": 8,
+      "tiles": {
+        "1": {
+          "solid": true
+        },
+        "2": {
+          "solid": true,
+          "water": true,
+          "animated": {
+            "frames": [
+              2,
+              3
+            ],
+            "fps": 2.2
+          }
+        },
+        "3": {
+          "solid": true,
+          "water": true,
+          "animated": {
+            "frames": [
+              3,
+              2
+            ],
+            "fps": 2.2
+          }
+        },
+        "4": {
+          "solid": true
+        },
+        "5": {
+          "solid": false
+        },
+        "6": {
+          "solid": false
+        },
+        "7": {
+          "solid": true
+        },
+        "8": {
+          "solid": true
+        },
+        "9": {
+          "solid": false
+        },
+        "10": {
+          "solid": true
+        },
+        "11": {
+          "solid": false
+        },
+        "12": {
+          "solid": true
+        },
+        "13": {
+          "solid": false
+        },
+        "14": {
+          "solid": true
+        },
+        "15": {
+          "solid": true
+        },
+        "16": {
+          "solid": false
+        }
+      }
+    }
+  ]
+}

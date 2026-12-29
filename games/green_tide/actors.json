@@ -1,0 +1,149 @@
+{
+  "actors": [
+    {
+      "id": "jules",
+      "name": "CAPT. JULES",
+      "sprite": "spr_julian.vimg",
+      "frameW": 28,
+      "frameH": 48,
+      "portrait": "port_julian.vimg",
+      "speechColor": [
+        255,
+        248,
+        224
+      ],
+      "borderColor": [
+        244,
+        198,
+        92
+      ],
+      "portraitRight": false,
+      "idleFrame": 0,
+      "idleAltFrame": 1,
+      "idleCyclePeriod": 4.8,
+      "idleAltThreshold": 4.0,
+      "talkFrame": 5,
+      "walkFrames": [
+        2,
+        3,
+        4,
+        3
+      ],
+      "duelFrame": 6,
+      "speechOffsetY": -76
+    },
+    {
+      "id": "mira",
+      "name": "CAPT. MIRA",
+      "sprite": "spr_scarlett.vimg",
+      "frameW": 28,
+      "frameH": 48,
+      "portrait": "port_scarlett.vimg",
+      "speechColor": [
+        255,
+        138,
+        168
+      ],
+      "borderColor": [
+        238,
+        96,
+        136
+      ],
+      "portraitRight": true,
+      "idleFrame": 0,
+      "idleAltFrame": 1,
+      "idleCyclePeriod": 5.2,
+      "idleAltThreshold": 4.2,
+      "talkFrame": 2,
+      "speechPos": [
+        252,
+        52
+      ]
+    },
+    {
+      "id": "nyx",
+      "name": "ORACLA NYX",
+      "sprite": "spr_isolde.vimg",
+      "frameW": 28,
+      "frameH": 48,
+      "portrait": "port_isolde.vimg",
+      "speechColor": [
+        152,
+        255,
+        214
+      ],
+      "borderColor": [
+        102,
+        240,
+        200
+      ],
+      "portraitRight": true,
+      "idleFrame": 0,
+      "idleAltFrame": 1,
+      "idleCyclePeriod": 5.4,
+      "idleAltThreshold": 4.2,
+      "talkFrame": 2,
+      "speechPos": [
+        278,
+        52
+      ]
+    },
+    {
+      "id": "vane",
+      "name": "AMIRAL VANE",
+      "sprite": "spr_lorenzo.vimg",
+      "frameW": 32,
+      "frameH": 48,
+      "portrait": "port_lorenzo.vimg",
+      "speechColor": [
+        255,
+        214,
+        108
+      ],
+      "borderColor": [
+        255,
+        184,
+        76
+      ],
+      "portraitRight": true,
+      "idleFrame": 0,
+      "idleAltFrame": 0,
+      "talkFrame": 1,
+      "duelFrame": 2,
+      "duelAttackFrame": 2,
+      "duelHitFrame": 3,
+      "speechPos": [
+        204,
+        56
+      ]
+    },
+    {
+      "id": "pip",
+      "name": "PIP",
+      "sprite": "spr_parrot.vimg",
+      "frameW": 18,
+      "frameH": 24,
+      "portrait": "",
+      "speechColor": [
+        102,
+        240,
+        222
+      ],
+      "borderColor": [
+        102,
+        240,
+        222
+      ],
+      "portraitRight": false,
+      "idleFrame": 0,
+      "idleAltFrame": 1,
+      "idleCyclePeriod": 3.0,
+      "idleAltThreshold": 2.5,
+      "talkFrame": 1,
+      "speechPos": [
+        104,
+        34
+      ]
+    }
+  ]
+}

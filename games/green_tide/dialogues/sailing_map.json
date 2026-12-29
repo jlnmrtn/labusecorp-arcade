@@ -1,0 +1,89 @@
+{
+  "id": "sailing_map",
+  "speaker": "jules",
+  "rootNode": "root",
+  "onStart": [
+    {
+      "actions": [
+        {
+          "say": {
+            "speaker": "jules",
+            "text": "Voiles vertes hissées à bord de L'Émeraude ! Vers quelle île de l'archipel d'Aurélia mettons-nous le cap ?"
+          }
+        }
+      ],
+      "openNode": "root"
+    }
+  ],
+  "nodes": {
+    "root": {
+      "choices": [
+        {
+          "label": "Cap sur Port-Cendre (Crique de la Voile Verte)",
+          "actions": [
+            {
+              "playSfx": "splash"
+            },
+            {
+              "enterScene": {
+                "scene": "emerald_cove",
+                "spawn": [
+                  288,
+                  154
+                ],
+                "facingLeft": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Cap sur l'Atoll de l'Épave Solaire (Plage du Galion)",
+          "actions": [
+            {
+              "playSfx": "splash"
+            },
+            {
+              "enterScene": {
+                "scene": "shipwreck_beach",
+                "spawn": [
+                  134,
+                  164
+                ],
+                "facingLeft": false
+              }
+            }
+          ]
+        },
+        {
+          "label": "Cap sur le Rocher du Phare Solaire (Falaise du Phare)",
+          "actions": [
+            {
+              "playSfx": "splash"
+            },
+            {
+              "enterScene": {
+                "scene": "lighthouse_cliff",
+                "spawn": [
+                  72,
+                  162
+                ],
+                "facingLeft": false
+              }
+            }
+          ]
+        },
+        {
+          "label": "Rester à quai pour l'instant.",
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Très bien, l'ancre reste mouillée !"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

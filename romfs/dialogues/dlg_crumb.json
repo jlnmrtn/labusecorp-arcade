@@ -1,0 +1,61 @@
+{
+  "id": "dlg_crumb",
+  "speaker": "crumb",
+  "rootNode": "root",
+  "onStart": [
+    {
+      "actions": [
+        {
+          "say": {
+            "speaker": "crumb",
+            "text": "Alors, livreur ? Vous me remettez le Colis Zéro à l'amiable, ou vous osez croiser la jurisprudence avec Maître Viktor Crumb ?"
+          }
+        }
+      ],
+      "openNode": "root"
+    }
+  ],
+  "nodes": {
+    "root": {
+      "choices": [
+        {
+          "label": "En garde ! Duel Juridique « Clause & Effet » !",
+          "actions": [
+            {
+              "say": {
+                "speaker": "crumb",
+                "text": "HAHAHA ! Un coursier qui plaide contre le Cabinet Crumb, Crumb & Petit-Crumb ! Ouvrez vos codes, la séance est ouverte !"
+              }
+            },
+            {
+              "startDuel": true
+            }
+          ]
+        },
+        {
+          "label": "Pourquoi le Maire Vane tient-il tant à cette caisse ?",
+          "actions": [
+            {
+              "say": {
+                "speaker": "crumb",
+                "text": "Secret professionnel, Plume ! Disons simplement que quand la ville paie quatorze minutes de trop chaque heure, mes honoraires sont toujours à l'heure !"
+              }
+            }
+          ],
+          "nextNode": "root"
+        },
+        {
+          "label": "Je vérifie deux-trois lois et je reviens vous pulvériser.",
+          "actions": [
+            {
+              "say": {
+                "speaker": "crumb",
+                "text": "Je facture le temps d'attente à 400 crédits la minute !"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

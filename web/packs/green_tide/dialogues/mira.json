@@ -1,0 +1,242 @@
+{
+  "id": "mira",
+  "speaker": "mira",
+  "rootNode": "root",
+  "onStart": [
+    {
+      "when": [
+        {
+          "flag": "got_charter"
+        }
+      ],
+      "actions": [
+        {
+          "say": {
+            "speaker": "mira",
+            "text": "Le Phare brille, tu as la Charte Solaire, le Sérum Vivant et la Chevalière de Vane ! Monte dans le Léviathan et sauve Aurélia !"
+          }
+        }
+      ],
+      "openNode": "root"
+    },
+    {
+      "when": [
+        {
+          "notFlag": "met_mira"
+        }
+      ],
+      "actions": [
+        {
+          "setFlag": "met_mira"
+        },
+        {
+          "say": {
+            "speaker": "mira",
+            "text": "Capitaine Jules Sterling... le célèbre chasseur de trésors ? Ne me dis pas que tu t'inquiètes soudain pour l'avenir de la planète."
+          }
+        },
+        {
+          "say": {
+            "speaker": "jules",
+            "text": "Un océan bouillant gâche le goût du rhum, Mira. Compte sur moi avec les Corsaires d'Émeraude."
+          }
+        }
+      ],
+      "openNode": "root"
+    }
+  ],
+  "nodes": {
+    "root": {
+      "choices": [
+        {
+          "label": "Comment arrêter le Dragueur Léviathan avant minuit ?",
+          "nextNode": "plan",
+          "actions": [
+            {
+              "say": {
+                "speaker": "mira",
+                "text": "Trois grandes épreuves sur tout l'archipel : préparer le Sérum Vivant avec Nyx, vaincre Vane en duel, et rallumer le Phare Solaire pour guider nos navires ! Alors je te confierai la Charte Solaire."
+              }
+            }
+          ]
+        },
+        {
+          "label": "As-tu du matériel ou un secret pour contrer l'amiral Vane ?",
+          "when": [
+            {
+              "notFlag": "got_mirror"
+            }
+          ],
+          "nextNode": "root",
+          "actions": [
+            {
+              "setFlag": "got_mirror"
+            },
+            {
+              "setFlag": "learned_comeback_mira"
+            },
+            {
+              "addItem": "signal_mirror"
+            },
+            {
+              "playSfx": "pickup"
+            },
+            {
+              "say": {
+                "speaker": "mira",
+                "text": "Prends mon Miroir de Signalisation — il servira aussi bien à éblouir Vane qu'à rallumer le Phare Solaire ! Et s'il vante son cuirassé, dis-lui qu'il se fait doubler par les algues dérivantes !"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Sérum prêt, Phare rallumé ET Vane vaincu ! Prête pour la Charte Solaire ?",
+          "when": [
+            {
+              "flag": "brewed_serum"
+            },
+            {
+              "flag": "won_duel"
+            },
+            {
+              "flag": "lit_lighthouse"
+            },
+            {
+              "notFlag": "got_charter"
+            }
+          ],
+          "actions": [
+            {
+              "setFlag": "got_charter"
+            },
+            {
+              "addItem": "solar_charter"
+            },
+            {
+              "playSfx": "fanfare"
+            },
+            {
+              "say": {
+                "speaker": "mira",
+                "text": "Par toutes les marées montantes, j'ai vu le faisceau du Phare Solaire depuis la fenêtre ! Tu as le Sérum, le Phare ET la Chevalière d'Ironlung !"
+              }
+            },
+            {
+              "say": {
+                "speaker": "mira",
+                "text": "Prends la Charte Solaire des Marées, capitaine Jules. Embarque dans ce dragueur et rends son lendemain à Aurélia !"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Peux-tu me confier la Charte Solaire maintenant ?",
+          "when": [
+            {
+              "notFlag": "got_charter"
+            }
+          ],
+          "nextNode": "root",
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "flag": "brewed_serum"
+                  },
+                  {
+                    "flag": "won_duel"
+                  },
+                  {
+                    "flag": "lit_lighthouse"
+                  }
+                ],
+                "then": [
+                  {
+                    "setFlag": "got_charter"
+                  },
+                  {
+                    "addItem": "solar_charter"
+                  },
+                  {
+                    "playSfx": "fanfare"
+                  },
+                  {
+                    "say": {
+                      "speaker": "mira",
+                      "text": "Tu as accompli les trois grandes épreuves de l'archipel ! Prends la Charte Solaire et file dans le Cœur du Dragueur !"
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "say": {
+                      "speaker": "mira",
+                      "text": "Pas encore ! Il me faut trois preuves : le Sérum Vivant d'Oracla Nyx, ta victoire en duel contre Vane, ET le Phare Solaire rallumé !"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "label": "Je m'en charge, Capitaine.",
+          "actions": [
+            {
+              "say": {
+                "speaker": "mira",
+                "text": "Bon vent et marées vertes sur l'archipel, Jules !"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "plan": {
+      "choices": [
+        {
+          "label": "Comment rallumer le Phare Solaire ?",
+          "nextNode": "root",
+          "actions": [
+            {
+              "say": {
+                "speaker": "mira",
+                "text": "Descends vers ton sloop L'Émeraude depuis le Belvédère ! Explore l'Atoll de l'Épave Solaire (mangroves & galion) et les Catacombes sous le Sanctuaire de Nyx pour retrouver le Cristal de Marée du Phare."
+              }
+            }
+          ]
+        },
+        {
+          "label": "Où trouver Oracla Nyx et quoi lui apporter ?",
+          "nextNode": "root",
+          "actions": [
+            {
+              "say": {
+                "speaker": "mira",
+                "text": "Suis le sentier moussu à l'ouest du Belvédère jusqu'au Sanctuaire d'Émeraude. Apporte-lui de l'Algue-Soleil et une gourde de mon Grog Épicé Solaire !"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Qu'est-ce que Pip le perroquet fabrique sur son perchoir ?",
+          "nextNode": "root",
+          "actions": [
+            {
+              "say": {
+                "speaker": "mira",
+                "text": "Pip cache des flacons brillants — dont une fiole d'Huile Bio-Algue pure. Sers-lui un peu de Grog Solaire du tonneau pour le convaincre !"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Revenons à notre mission.",
+          "nextNode": "root",
+          "actions": []
+        }
+      ]
+    }
+  }
+}

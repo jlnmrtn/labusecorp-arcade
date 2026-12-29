@@ -1,0 +1,810 @@
+{
+  "id": "penthouse_foyer",
+  "title": "Vestibule du Penthouse 99",
+  "music": "noir_cyber",
+  "background": "bg_cs_penthouse.vimg",
+  "backgroundColor": [
+    32,
+    16,
+    38
+  ],
+  "walkBounds": {
+    "minX": 36,
+    "maxX": 380,
+    "minY": 142,
+    "maxY": 168
+  },
+  "walkPoly": [
+    [
+      36,
+      154
+    ],
+    [
+      64,
+      142
+    ],
+    [
+      352,
+      142
+    ],
+    [
+      380,
+      154
+    ],
+    [
+      380,
+      168
+    ],
+    [
+      36,
+      168
+    ]
+  ],
+  "scaleTop": 1.08,
+  "scaleBottom": 1.26,
+  "navWaypoints": [
+    [
+      68,
+      156
+    ],
+    [
+      174,
+      156
+    ],
+    [
+      268,
+      156
+    ],
+    [
+      356,
+      156
+    ]
+  ],
+  "lights": [
+    {
+      "x": 204,
+      "y": 82,
+      "radius": 78,
+      "color": [
+        255,
+        162,
+        232
+      ],
+      "flickerAmp": 0.08,
+      "phase": 0.7
+    },
+    {
+      "x": 368,
+      "y": 88,
+      "radius": 48,
+      "color": [
+        255,
+        212,
+        114
+      ],
+      "flickerAmp": 0.06,
+      "phase": 2.2
+    }
+  ],
+  "particles": {
+    "count": 18,
+    "rise": true,
+    "colors": [
+      [
+        255,
+        188,
+        240
+      ],
+      [
+        255,
+        232,
+        168
+      ]
+    ]
+  },
+  "actors": [
+    {
+      "actor": "crumb",
+      "x": 284,
+      "y": 152,
+      "flipH": true,
+      "isDuelOpponent": true,
+      "duelBaseX": 252,
+      "duelY": 154,
+      "when": [
+        {
+          "notFlag": "won_duel"
+        }
+      ]
+    },
+    {
+      "actor": "vexia",
+      "x": 212,
+      "y": 150,
+      "flipH": true,
+      "when": [
+        {
+          "flag": "freed_vexia"
+        }
+      ]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "exit_lobby_from_penthouse",
+      "name": "Ascenseur VIP (Retour Hall)",
+      "box": [
+        6,
+        46,
+        56,
+        108
+      ],
+      "walkTo": [
+        56,
+        154
+      ],
+      "defaultVerb": "walk_to",
+      "isExit": true,
+      "exit": {
+        "targetScene": "spire_lobby",
+        "spawn": [
+          212,
+          154
+        ],
+        "facingLeft": false,
+        "lookText": "L'Ascenseur VIP pour redescendre au hall (utile si j'ai besoin d'un indice juridique ou d'un objet en bas)."
+      },
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "L'Ascenseur VIP pour redescendre au hall (utile si j'ai besoin d'un indice juridique ou d'un objet en bas)."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crumb_hs",
+      "name": "Maître Viktor Crumb",
+      "box": [
+        266,
+        82,
+        36,
+        72
+      ],
+      "walkTo": [
+        224,
+        154
+      ],
+      "defaultVerb": "talk_to",
+      "isNpc": true,
+      "visibleWhen": [
+        {
+          "notFlag": "won_duel"
+        }
+      ],
+      "interactions": [
+        {
+          "verbs": [
+            "use",
+            "give"
+          ],
+          "items": [
+            "parcel_zero"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "crumb",
+                "text": "Ah ! Vous capitulez enfin ? Donnez-moi cette caisse — ou osez m'affronter sur le terrain juridique !"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use",
+            "give"
+          ],
+          "items": [
+            "wiretap_clamp"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Gardons cette pièce à conviction pour le pulvériser pendant le duel juridique !"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Maître Viktor Crumb. Avocat-requin du Maire Vane. Costard rayé, mocassins à 4 000 crédits et sourire d'avis d'imposition."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "talk_to"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "startDialogue": "dlg_crumb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zen_door",
+      "name": "Porte Zen (Baronne Vexia)",
+      "box": [
+        168,
+        46,
+        74,
+        86
+      ],
+      "walkTo": [
+        204,
+        150
+      ],
+      "defaultVerb": "look_at",
+      "visibleWhen": [
+        {
+          "notFlag": "freed_vexia"
+        }
+      ],
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Derrière ce verre dépoli rose pastel, la Baronne Vexia agite furieusement sa tasse de tisane à la camomille. A.U.R.A. verrouille la porte."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "talk_to"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "vexia",
+                "text": "Arthur ! Débarrassez-vous de Crumb, puis leurrez le Capteur Bio A.U.R.A. juste à droite de la porte !"
+              }
+            },
+            {
+              "say": {
+                "speaker": "aura",
+                "text": "Sérénité insuffisante : en attente d'une mélodie analogique 432 Hz et d'aromathérapie camomille bio simultanées."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "open"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Verrouillée magnétiquement par A.U.R.A. Je dois convaincre le Capteur Bio à côté que le zen absolu règne ici."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vexia_hs",
+      "name": "Baronne Vexia Vance",
+      "box": [
+        194,
+        80,
+        36,
+        72
+      ],
+      "walkTo": [
+        166,
+        154
+      ],
+      "defaultVerb": "talk_to",
+      "isNpc": true,
+      "visibleWhen": [
+        {
+          "flag": "freed_vexia"
+        }
+      ],
+      "interactions": [
+        {
+          "verbs": [
+            "use",
+            "give"
+          ],
+          "items": [
+            "parcel_zero"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "flag": "got_signature"
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "vexia",
+                      "text": "Le Colis Zéro est déjà ouvert — en route pour le Clocher du Toit !"
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "removeItem": "parcel_zero"
+                  },
+                  {
+                    "removeItem": "clipboard"
+                  },
+                  {
+                    "addItem": "signed_clipboard"
+                  },
+                  {
+                    "addItem": "master_pendulum"
+                  },
+                  {
+                    "setFlag": "got_signature"
+                  },
+                  {
+                    "playSfx": "fanfare"
+                  },
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Un Colis Zéro certifié — ni secoué, ni complimenté ! Signez juste sur les pointillés, Madame la Baronne."
+                    }
+                  },
+                  {
+                    "say": {
+                      "speaker": "vexia",
+                      "text": "Avec un plaisir absolu ! *SCRITCH-SCRATCH !*"
+                    }
+                  },
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "De la vraie encre ! Ma retraite est SAUVÉE ! Adieu pour toujours, NutriPâte Saveur Neutre !"
+                    }
+                  },
+                  {
+                    "say": {
+                      "speaker": "vexia",
+                      "text": "Et voici le cœur du colis : le Balancier Maître de 1924 ! Utilisons le Badge du Toit que Crumb a laissé tomber et allons réinstaller l'heure juste !"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use",
+            "give"
+          ],
+          "items": [
+            "clipboard"
+          ],
+          "actions": [
+            {
+              "triggerHotspot": {
+                "hotspot": "vexia_hs",
+                "verb": "use",
+                "item": "parcel_zero"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "La Baronne Vexia Vance, Auditrice Générale de Néo-Verveine — libérée de sa prison-spa et prête à faire tomber le Maire !"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "talk_to"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "startDialogue": "dlg_vexia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aura_sensor",
+      "name": "Capteur Bio A.U.R.A.",
+      "box": [
+        244,
+        82,
+        20,
+        30
+      ],
+      "walkTo": [
+        254,
+        150
+      ],
+      "defaultVerb": "look_at",
+      "visibleWhen": [
+        {
+          "notFlag": "freed_vexia"
+        }
+      ],
+      "interactions": [
+        {
+          "verbs": [
+            "use",
+            "give"
+          ],
+          "items": [
+            "music_box"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "aura",
+                "text": "50 % serein ! Mélodie 432 Hz détectée, mais aromathérapie camomille bio manquante."
+              }
+            },
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Je dois combiner la boîte à musique avec la brume de camomille pour tout déclencher en même temps !"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use",
+            "give"
+          ],
+          "items": [
+            "zen_mist"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "aura",
+                "text": "50 % serein ! Notes de camomille détectées, mais mélodie analogique 432 Hz manquante."
+              }
+            },
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Je dois la combiner avec une boîte à musique suisse analogique !"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use",
+            "give"
+          ],
+          "items": [
+            "spa_rig"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "notFlag": "won_duel"
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "crumb",
+                      "text": "Hors de question ! Affrontez-moi d'abord, Plume !"
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "removeItem": "spa_rig"
+                  },
+                  {
+                    "setFlag": "freed_vexia"
+                  },
+                  {
+                    "playSfx": "potion"
+                  },
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Voici le sommet de l'ingénierie ouvrière : boîte à musique suisse + spray camomille ! Régale-toi, A.U.R.A. !"
+                    }
+                  },
+                  {
+                    "say": {
+                      "speaker": "aura",
+                      "text": "*DRING-DLING... PSSSSHH !* Oh... sublime. 432 hertz purs ET camomille bio ! Équilibre du cortisol atteint. Namasté. Ouverture de la Porte Zen."
+                    }
+                  },
+                  {
+                    "playSfx": "door"
+                  },
+                  {
+                    "say": {
+                      "speaker": "vexia",
+                      "text": "ENFIN ! Une minute de plus de chants de baleines synthétiques et j'auditais tout l'océan ! Parlez-moi ou remettez-moi le Colis Zéro, Arthur !"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Le Capteur Biométrique d'A.U.R.A. Écran : « À L'ÉCOUTE D'UNE MÉLODIE 432 Hz & D'UN ARÔME CAMOMILLE BIO SIMULTANÉS »."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "notFlag": "won_duel"
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "crumb",
+                      "text": "Bas les pattes devant la domotique, coursier ! Nous avons d'abord un duel juridique à trancher !"
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Il lui faut une berceuse analogique 432 Hz ET de la brume camomille en même temps. Je dois combiner les deux !"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rooftop_door",
+      "name": "Porte Blindée du Clocher",
+      "box": [
+        362,
+        42,
+        54,
+        110
+      ],
+      "walkTo": [
+        356,
+        154
+      ],
+      "defaultVerb": "open",
+      "isExit": true,
+      "interactions": [
+        {
+          "verbs": [
+            "use",
+            "give"
+          ],
+          "items": [
+            "rooftop_keycard"
+          ],
+          "actions": [
+            {
+              "triggerHotspot": {
+                "hotspot": "rooftop_door",
+                "verb": "open"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Lourde porte blindée menant au Clocher du Toit et au Chronomètre Civique Maître. Exige un Badge d'Accès au Toit."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "open"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "notFlag": "won_duel"
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "crumb",
+                      "text": "Vous n'irez nulle part, livreur ! C'est moi qui détiens le Badge du Toit !"
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "if": {
+                      "when": [
+                        {
+                          "notFlag": "got_signature"
+                        }
+                      ],
+                      "then": [
+                        {
+                          "say": {
+                            "speaker": "artie",
+                            "text": "Minute — je ne monte pas sur le toit avant d'avoir libéré la Baronne Vexia, livré le Colis Zéro et décroché ma signature !"
+                          }
+                        }
+                      ],
+                      "else": [
+                        {
+                          "playSfx": "door"
+                        },
+                        {
+                          "say": {
+                            "speaker": "artie",
+                            "text": "*BIP-CLIC !* Badge du Toit accepté ! Allons remettre 1924 au sommet de Néo-Verveine !"
+                          }
+                        },
+                        {
+                          "enterScene": {
+                            "scene": "rooftop_clocktower",
+                            "spawn": [
+                              66,
+                              152
+                            ],
+                            "facingLeft": false
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "walk_to"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "triggerHotspot": {
+                "hotspot": "rooftop_door",
+                "verb": "open"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "triggerHotspot": {
+                "hotspot": "rooftop_door",
+                "verb": "open"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

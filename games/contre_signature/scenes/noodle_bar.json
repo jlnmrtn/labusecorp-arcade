@@ -1,0 +1,479 @@
+{
+  "id": "noodle_bar",
+  "title": "Bouillon de Minuit & Octets",
+  "music": "noir_lounge",
+  "background": "bg_cs_noodle.vimg",
+  "backgroundColor": [
+    26,
+    14,
+    12
+  ],
+  "walkBounds": {
+    "minX": 28,
+    "maxX": 398,
+    "minY": 144,
+    "maxY": 168
+  },
+  "walkPoly": [
+    [
+      28,
+      146
+    ],
+    [
+      160,
+      144
+    ],
+    [
+      174,
+      150
+    ],
+    [
+      348,
+      150
+    ],
+    [
+      360,
+      146
+    ],
+    [
+      398,
+      152
+    ],
+    [
+      398,
+      168
+    ],
+    [
+      28,
+      168
+    ]
+  ],
+  "scaleTop": 1.18,
+  "scaleBottom": 1.38,
+  "navWaypoints": [
+    [
+      62,
+      156
+    ],
+    [
+      170,
+      156
+    ],
+    [
+      280,
+      156
+    ],
+    [
+      368,
+      156
+    ]
+  ],
+  "lights": [
+    {
+      "x": 208,
+      "y": 54,
+      "radius": 68,
+      "color": [
+        255,
+        168,
+        76
+      ],
+      "flickerAmp": 0.1,
+      "phase": 0.8
+    },
+    {
+      "x": 112,
+      "y": 78,
+      "radius": 44,
+      "color": [
+        255,
+        118,
+        72
+      ],
+      "flickerAmp": 0.12,
+      "phase": 2.3
+    }
+  ],
+  "particles": {
+    "count": 20,
+    "rise": true,
+    "colors": [
+      [
+        255,
+        232,
+        200
+      ],
+      [
+        255,
+        198,
+        142
+      ]
+    ]
+  },
+  "actors": [
+    {
+      "actor": "mako",
+      "x": 286,
+      "y": 154,
+      "flipH": true
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "exit_pawn",
+      "name": "Porte Arrière (Tic-Tac Brocante)",
+      "box": [
+        24,
+        16,
+        56,
+        126
+      ],
+      "walkTo": [
+        56,
+        152
+      ],
+      "defaultVerb": "walk_to",
+      "isExit": true,
+      "exit": {
+        "targetScene": "pawn_shop",
+        "spawn": [
+          368,
+          154
+        ],
+        "facingLeft": true,
+        "lookText": "Une porte en fer étroite décorée d'une petite montre à gousset en laiton. Mène chez Tic-Tac Brocante & Curiosités."
+      },
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Une porte en fer étroite décorée d'une petite montre à gousset en laiton. Mène chez Tic-Tac Brocante & Curiosités."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "corkboard",
+      "name": "Tableau d'Affichage",
+      "box": [
+        104,
+        16,
+        74,
+        76
+      ],
+      "walkTo": [
+        140,
+        150
+      ],
+      "defaultVerb": "look_at",
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Des tracts épinglés : « CHAT PERDU (Répond au nom de Dépréciation) », « CONDUIT CRYO EN FUITE PRÈS DU CASIER #19 AU MÉTRO — NE PAS LÉCHER »."
+              }
+            },
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Et un fanzine dessiné à la main par Trixie : « QUI A VOLÉ 14 MINUTES ?! — Rendez-vous dans le Hall du Métro ! »"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "soup_kettle",
+      "name": "Marmite Connectée IntelliBouillon",
+      "box": [
+        184,
+        28,
+        48,
+        60
+      ],
+      "walkTo": [
+        208,
+        154
+      ],
+      "defaultVerb": "look_at",
+      "interactions": [
+        {
+          "verbs": [
+            "use",
+            "give"
+          ],
+          "items": [
+            "faraday_wrap"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "flag": "fixed_kettle"
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Elle est déjà parfaitement blindée."
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "removeItem": "faraday_wrap"
+                  },
+                  {
+                    "setFlag": "fixed_kettle"
+                  },
+                  {
+                    "addItem": "ticket_002"
+                  },
+                  {
+                    "addItem": "chili_broth"
+                  },
+                  {
+                    "playSfx": "potion"
+                  },
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "On enveloppe la marmite dans la toile de cuivre Faraday de Grigori. Adieu, fausse horloge Wi-Fi du Maire Vane !"
+                    }
+                  },
+                  {
+                    "say": {
+                      "speaker": "mako",
+                      "text": "OUAIS ! Le Wi-Fi est mort et le brûleur bleu repart ! Mon émulsion de douze heures est SAUVÉE ! Artie, t'es un saint culinaire !"
+                    }
+                  },
+                  {
+                    "say": {
+                      "speaker": "mako",
+                      "text": "Tiens : mon vieux Ticket OmniPoste #0042 ET un thermos de mon Bouillon Piment-Fantôme ! Gaffe : ça fait fondre les engelures, la mauvaise humeur et l'acier municipal !"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "flag": "fixed_kettle"
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Enveloppée dans la toile de cuivre Faraday de Grigori ! Le voyant Wi-Fi affiche « AUCUN SIGNAL » et le tonkotsu frémit comme un océan doré."
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Une « IntelliBouillon 9000 ». Son voyant Wi-Fi clignote avec arrogance : « MINUTEUR 12h00 ATTEINT — FEU COUPÉ ». Mako jure qu'il manque 14 minutes !"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "flag": "fixed_kettle"
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Mieux vaut ne pas toucher, le bouillon atteint le nirvana."
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Impossible d'éteindre le Wi-Fi : il faudrait envelopper toute l'antenne dans un blindage en cuivre anti-ondes."
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mako_hs",
+      "name": "Chef Mako",
+      "box": [
+        266,
+        74,
+        40,
+        78
+      ],
+      "walkTo": [
+        244,
+        152
+      ],
+      "defaultVerb": "talk_to",
+      "isNpc": true,
+      "interactions": [
+        {
+          "verbs": [
+            "use",
+            "give"
+          ],
+          "items": [
+            "parcel_zero"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "mako",
+                "text": "Du velours cacheté qui ronronne en si bémol ? Va montrer ça au Vieux Grigori juste derrière ma porte à gauche : il connaît tout ce qui fait tic-tac !"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use",
+            "give"
+          ],
+          "items": [
+            "faraday_wrap"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "mako",
+                "text": "Oh, génial ! De la toile de cuivre Faraday ! Pose-la directement sur ma Marmite Connectée juste à côté !"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Chef Mako. Ancien architecte cloud reconverti dans le vrai ramen pour fuir la tech... et rattrapé par une marmite Wi-Fi."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "talk_to"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "startDialogue": "dlg_mako"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exit_alley_from_noodle",
+      "name": "Sortie vers Ruelle Pluie-Fine",
+      "box": [
+        356,
+        52,
+        66,
+        104
+      ],
+      "walkTo": [
+        372,
+        152
+      ],
+      "defaultVerb": "walk_to",
+      "isExit": true,
+      "exit": {
+        "targetScene": "raindrop_alley",
+        "spawn": [
+          64,
+          152
+        ],
+        "facingLeft": false,
+        "lookText": "Retour dans la pluie néon de Ruelle Pluie-Fine."
+      },
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Retour dans la pluie néon de Ruelle Pluie-Fine."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

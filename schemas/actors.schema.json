@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://velvet-engine.local/schemas/actors.schema.json",
+  "title": "Actors (actors.json)",
+  "type": "object",
+  "required": ["actors"],
+  "properties": {
+    "actors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "sprite"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+          "name": { "type": "string" },
+          "sprite": { "type": "string" },
+          "frameW": { "type": "integer", "default": 28 },
+          "frameH": { "type": "integer", "default": 48 },
+          "portrait": { "type": "string" },
+          "speechColor": { "$ref": "common.schema.json#/$defs/rgb" },
+          "borderColor": { "$ref": "common.schema.json#/$defs/rgb" },
+          "portraitRight": { "type": "boolean" },
+          "idleFrame": { "type": "integer", "default": 0 },
+          "idleAltFrame": { "type": "integer" },
+          "idleCyclePeriod": { "type": "number" },
+          "idleAltThreshold": { "type": "number" },
+          "talkFrame": { "type": "integer" },
+          "walkFrames": { "type": "array", "items": { "type": "integer" } },
+          "duelFrame": { "type": "integer" },
+          "duelAttackFrame": { "type": "integer" },
+          "duelHitFrame": { "type": "integer" },
+          "speechOffsetY": { "type": "integer", "default": -52 },
+          "speechPos": { "$ref": "common.schema.json#/$defs/point" }
+        }
+      }
+    }
+  }
+}

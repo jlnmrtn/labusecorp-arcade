@@ -1,0 +1,142 @@
+{
+  "id": "harbor_dock",
+  "title": "Lantern Isle Dock (Tilemap Demo)",
+  "music": "pier",
+  "backgroundColor": [16, 20, 46],
+  "walkBounds": { "minX": 24, "maxX": 402, "minY": 116, "maxY": 166 },
+  "scaleTop": 0.92,
+  "scaleBottom": 1.04,
+  "navWaypoints": [[120, 144], [250, 144], [344, 144]],
+  "lights": [
+    { "x": 88,  "y": 100, "radius": 42, "color": [255, 210, 110], "flickerAmp": 0.14, "phase": 0.4 },
+    { "x": 312, "y": 100, "radius": 42, "color": [255, 210, 110], "flickerAmp": 0.14, "phase": 2.1 }
+  ],
+  "particles": {
+    "count": 14,
+    "rise": false,
+    "colors": [[255, 232, 150], [120, 220, 255]]
+  },
+  "tileLayers": [
+    {
+      "name": "base_map",
+      "tileset": "island_tiles",
+      "offsetX": 0,
+      "offsetY": 0,
+      "foreground": false,
+      "collision": false,
+      "rows": [
+        [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,4,4,4,4,4,4],
+        [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,4,4,4,4,4,4],
+        [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,4,4,4,4,4,4],
+        [2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,4,4,4,4,4,4],
+        [3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,4,4,4,4,4,4],
+        [2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,4,4,7,4,4,4],
+        [12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,4,4,7,4,4,4],
+        [5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],
+        [5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],
+        [5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],
+        [5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5]
+      ]
+    },
+    {
+      "name": "decor_props",
+      "tileset": "island_tiles",
+      "offsetX": 0,
+      "offsetY": 0,
+      "foreground": false,
+      "collision": false,
+      "rows": [
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,9,0,0,0,0,0,0,0,0,0,0,0,0,0,9,0,0,0,0,0,0,0],
+        [0,0,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+      ]
+    }
+  ],
+  "actors": [
+    { "actor": "keeper", "x": 236, "y": 134, "flipH": true, "shadow": true }
+  ],
+  "props": [
+    {
+      "type": "sparkle_ring",
+      "center": [40, 118],
+      "radiusX": 10,
+      "radiusY": 6,
+      "count": 4,
+      "speed": 3.0,
+      "color": [255, 224, 118, 190],
+      "when": [{ "notFlag": "found_key" }]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "lantern_crate",
+      "name": "Supply Crate",
+      "box": [30, 110, 22, 22],
+      "walkTo": [64, 136],
+      "defaultVerb": "pick_up",
+      "faceDir": -1,
+      "interactions": [
+        {
+          "verbs": ["pick_up", "open", "use"],
+          "when": [{ "notFlag": "found_key" }],
+          "actions": [
+            { "setFlag": "found_key" },
+            { "addItem": "brass_key" },
+            { "say": { "speaker": "hero", "text": "Found the Lighthouse Key tucked inside the wooden crate!" } }
+          ]
+        },
+        {
+          "actions": [
+            { "say": { "speaker": "hero", "text": "A salt-worn wooden dock crate. Completely empty now." } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lighthouse_keeper",
+      "name": "Lighthouse Keeper",
+      "box": [220, 86, 32, 52],
+      "walkTo": [196, 138],
+      "defaultVerb": "talk_to",
+      "isNpc": true,
+      "faceDir": 1,
+      "interactions": [
+        {
+          "verbs": ["look_at"],
+          "items": ["none"],
+          "actions": [
+            { "say": { "speaker": "hero", "text": "The veteran Lighthouse Keeper, scanning the misty tile-built harbor." } }
+          ]
+        },
+        {
+          "actions": [
+            { "startDialogue": "keeper" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "to_lighthouse",
+      "name": "Lighthouse Door",
+      "box": [364, 78, 24, 38],
+      "walkTo": [376, 132],
+      "defaultVerb": "walk_to",
+      "isExit": true,
+      "faceDir": 1,
+      "exit": {
+        "targetScene": "lighthouse_interior",
+        "spawn": [88, 144],
+        "facingLeft": false,
+        "lookText": "An arched wooden door leading inside the Lighthouse."
+      }
+    }
+  ]
+}

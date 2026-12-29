@@ -1,0 +1,380 @@
+{
+  "id": "manor_mystery",
+  "title": "Midnight Manor",
+  "subtitle": "A GOTHIC TILEMAP MYSTERY",
+  "tagline": "GENERATED FROM A SINGLE AGENT BLUEPRINT",
+  "theme": "haunted_manor",
+  "lang": "en",
+  "playerActor": "detective",
+  "startScene": "courtyard",
+  "startSpawn": [112, 144],
+  "introLines": [
+    "Midnight at Blackwood Manor... Somewhere inside lies the missing Moonstone Relic."
+  ],
+  "progressFlags": ["found_note", "unlocked_vault"],
+  "ending": {
+    "title": "CASE CLOSED!",
+    "body": "With the glowing relic secured and the butler's secret uncovered, the manor's curse lifts under the silver moon.",
+    "leftPortrait": "detective",
+    "rightPortrait": "butler",
+    "centerSymbol": "*"
+  },
+  "actors": [
+    {
+      "id": "detective",
+      "name": "DETECTIVE",
+      "sprite": "spr_julian.vimg",
+      "frameW": 28,
+      "frameH": 48,
+      "portrait": "port_julian.vimg",
+      "speechColor": [255, 248, 224],
+      "borderColor": [244, 198, 92],
+      "portraitRight": false,
+      "idleFrame": 0,
+      "idleAltFrame": 1,
+      "idleCyclePeriod": 4.8,
+      "idleAltThreshold": 4.0,
+      "talkFrame": 5,
+      "walkFrames": [2, 3, 4, 3],
+      "speechOffsetY": -52
+    },
+    {
+      "id": "butler",
+      "name": "BUTLER",
+      "sprite": "spr_lorenzo.vimg",
+      "frameW": 32,
+      "frameH": 48,
+      "portrait": "port_lorenzo.vimg",
+      "speechColor": [198, 152, 255],
+      "borderColor": [198, 152, 255],
+      "portraitRight": true,
+      "idleFrame": 0,
+      "idleAltFrame": 0,
+      "talkFrame": 1,
+      "speechPos": [236, 62]
+    }
+  ],
+  "items": [
+    {
+      "id": "silver_key",
+      "name": "Silver Vault Key",
+      "icon": "icon_key.vimg",
+      "lookDesc": "A tarnished silver key engraved with a crescent moon."
+    },
+    {
+      "id": "ghost_oil",
+      "name": "Spectral Oil",
+      "icon": "icon_oil.vimg",
+      "lookDesc": "A glowing phial of antique lock oil."
+    },
+    {
+      "id": "polished_key",
+      "name": "Polished Moon Key",
+      "icon": "icon_oiled_key.vimg",
+      "lookDesc": "Gleaming silver! Ready to unlock the manor vault."
+    }
+  ],
+  "combinations": [
+    {
+      "items": ["silver_key", "ghost_oil"],
+      "actions": [
+        { "removeItem": "silver_key" },
+        { "removeItem": "ghost_oil" },
+        { "addItem": "polished_key" },
+        { "playSfx": "fanfare" },
+        { "say": { "speaker": "detective", "text": "Shines like moonlight! Now this key will turn any ancient lock." } }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "courtyard",
+      "title": "Blackwood Courtyard",
+      "music": "voodoo",
+      "walkBounds": { "minX": 24, "maxX": 402, "minY": 116, "maxY": 166 },
+      "lights": [
+        { "x": 88,  "y": 100, "radius": 44, "color": [128, 255, 207], "flickerAmp": 0.16, "phase": 0.2 },
+        { "x": 296, "y": 100, "radius": 44, "color": [198, 152, 255], "flickerAmp": 0.14, "phase": 1.8 }
+      ],
+      "asciiLayers": [
+        {
+          "name": "ground",
+          "rows": [
+            "SSSSSSSSSSSSSSSSSSSSS######",
+            "SSSSSSSSSSSSSSSSSSSSS######",
+            "SSSSSSSSSSSSSSSSSSSSS##W#W#",
+            "~=~=~=~=~=~=~=~=~=~=~######",
+            "=~=~=~=~=~=~=~=~=~=~=######",
+            "~=~=~=~=~=~=~=~=~=~=~##D###",
+            "---------------------##D###",
+            "___________________________",
+            "gggg_______________________",
+            "gggg_______________________",
+            "___________________________"
+          ]
+        },
+        {
+          "name": "decor",
+          "rows": [
+            "...........................",
+            "...........................",
+            "...........................",
+            "...........................",
+            "...........................",
+            "...........................",
+            ".....L............L........",
+            "..B.........f..............",
+            "...........................",
+            "...........................",
+            "..........................."
+          ]
+        }
+      ],
+      "actors": [
+        { "actor": "butler", "x": 248, "y": 138, "flipH": true, "shadow": true }
+      ],
+      "props": [
+        {
+          "type": "sparkle_ring",
+          "center": [40, 118],
+          "radiusX": 10,
+          "radiusY": 6,
+          "count": 4,
+          "speed": 3.0,
+          "color": [198, 152, 255, 190],
+          "when": [{ "notFlag": "found_note" }]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "garden_crate",
+          "name": "Weathered Chest",
+          "box": [30, 110, 22, 22],
+          "walkTo": [64, 136],
+          "defaultVerb": "pick_up",
+          "faceDir": -1,
+          "interactions": [
+            {
+              "verbs": ["pick_up", "open", "use"],
+              "when": [{ "notFlag": "found_note" }],
+              "actions": [
+                { "setFlag": "found_note" },
+                { "addItem": "silver_key" },
+                { "say": { "speaker": "detective", "text": "Aha! A tarnished Silver Vault Key hidden inside!" } }
+              ]
+            },
+            {
+              "actions": [
+                { "say": { "speaker": "detective", "text": "Nothing left in the chest besides cobwebs." } }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "manor_butler",
+          "name": "Lord's Butler",
+          "box": [232, 90, 34, 52],
+          "walkTo": [204, 140],
+          "defaultVerb": "talk_to",
+          "isNpc": true,
+          "faceDir": 1,
+          "interactions": [
+            {
+              "verbs": ["look_at"],
+              "items": ["none"],
+              "actions": [
+                { "say": { "speaker": "detective", "text": "He looks far too calm for a haunted midnight." } }
+              ]
+            },
+            {
+              "actions": [{ "startDialogue": "butler" }]
+            }
+          ]
+        },
+        {
+          "id": "to_foyer",
+          "name": "Manor Front Door",
+          "box": [364, 78, 24, 38],
+          "walkTo": [376, 132],
+          "defaultVerb": "walk_to",
+          "isExit": true,
+          "faceDir": 1,
+          "exit": {
+            "targetScene": "foyer",
+            "spawn": [88, 144],
+            "facingLeft": false,
+            "lookText": "Heavy oak doors leading into the Blackwood Foyer."
+          }
+        }
+      ]
+    },
+    {
+      "id": "foyer",
+      "title": "Blackwood Vault Foyer",
+      "music": "voodoo",
+      "walkBounds": { "minX": 48, "maxX": 376, "minY": 116, "maxY": 160 },
+      "lights": [
+        { "x": 280, "y": 116, "radius": 52, "color": [128, 255, 207], "flickerAmp": 0.16, "phase": 0.0 }
+      ],
+      "asciiLayers": [
+        {
+          "name": "ground",
+          "rows": [
+            "###########################",
+            "###########################",
+            "########W#########W########",
+            "###########################",
+            "###########################",
+            "###D#######################",
+            "###D#######################",
+            "##,,,,,,,,,,,,,,,,,,,,,,,##",
+            "##,,,,,,,,,RRRRR,,,,,,,,,##",
+            "##,,,,,,,,,RRRRR,,,,,,,,,##",
+            "##,,,,,,,,,,,,,,,,,,,,,,,##"
+          ]
+        },
+        {
+          "name": "decor",
+          "rows": [
+            "...........................",
+            "...........................",
+            "...........................",
+            "...........................",
+            "...........................",
+            ".........L.................",
+            ".................C.........",
+            "......................f....",
+            "...........................",
+            "...........................",
+            "..........................."
+          ]
+        },
+        {
+          "name": "overhead",
+          "foreground": true,
+          "rows": [
+            "TTTTTTTTTTTTTTTTTTTTTTTTTTT"
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "to_courtyard",
+          "name": "Exit to Courtyard",
+          "box": [44, 78, 24, 38],
+          "walkTo": [64, 134],
+          "defaultVerb": "walk_to",
+          "isExit": true,
+          "faceDir": -1,
+          "exit": {
+            "targetScene": "courtyard",
+            "spawn": [364, 140],
+            "facingLeft": true,
+            "lookText": "Back out into the misty courtyard."
+          }
+        },
+        {
+          "id": "vault_pedestal",
+          "name": "Moonstone Vault",
+          "box": [268, 92, 24, 24],
+          "walkTo": [278, 132],
+          "defaultVerb": "use",
+          "faceDir": 1,
+          "interactions": [
+            {
+              "verbs": ["use", "open"],
+              "items": ["polished_key"],
+              "actions": [
+                { "removeItem": "polished_key" },
+                { "setFlag": "unlocked_vault" },
+                { "playSfx": "fanfare" },
+                { "say": { "speaker": "detective", "text": "The Polished Moon Key glides smoothly — the vault opens and the Moonstone Relic is safe!" } },
+                { "triggerEnding": true }
+              ]
+            },
+            {
+              "verbs": ["use", "open"],
+              "items": ["silver_key"],
+              "actions": [
+                { "say": { "speaker": "detective", "text": "Too tarnished! I need some oil to polish this key first." } }
+              ]
+            },
+            {
+              "actions": [
+                { "say": { "speaker": "detective", "text": "An ancient moon-engraved vault mechanism. Needs a gleaming silver key." } }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "butler",
+      "speaker": "butler",
+      "rootNode": "root",
+      "onStart": [
+        {
+          "when": [{ "notFlag": "met_butler" }],
+          "actions": [
+            { "setFlag": "met_butler" },
+            { "say": { "speaker": "butler", "text": "Good evening, Detective. Looking for the Moonstone Vault?" } }
+          ],
+          "openNode": "root"
+        }
+      ],
+      "nodes": {
+        "root": {
+          "choices": [
+            {
+              "label": "Do you have anything to clean a tarnished key?",
+              "when": [{ "notFlag": "got_oil" }],
+              "nextNode": "root",
+              "actions": [
+                { "setFlag": "got_oil" },
+                { "addItem": "ghost_oil" },
+                { "say": { "speaker": "butler", "text": "Indeed! Take this phial of Spectral Oil — combine it with your key in your inventory." } }
+              ]
+            },
+            {
+              "label": "Where is the vault key hidden?",
+              "nextNode": "root",
+              "actions": [
+                { "say": { "speaker": "butler", "text": "Check the weathered chest on the left side of the courtyard." } }
+              ]
+            },
+            {
+              "label": "I'll investigate the foyer.",
+              "actions": [
+                { "say": { "speaker": "butler", "text": "Mind the ghostly drafts, Detective." } }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "hints": [
+    {
+      "when": [{ "notFlag": "found_note" }],
+      "speaker": "detective",
+      "text": "Hint: Search the weathered chest on the left of the courtyard!"
+    },
+    {
+      "when": [{ "notHasItem": "polished_key" }, { "notHasItem": "ghost_oil" }],
+      "speaker": "detective",
+      "text": "Hint: Ask the Butler for something to polish the tarnished key!"
+    },
+    {
+      "when": [{ "notHasItem": "polished_key" }],
+      "speaker": "detective",
+      "text": "Hint: Combine the Silver Vault Key with Spectral Oil in your inventory!"
+    },
+    {
+      "when": [{ "notFlag": "unlocked_vault" }],
+      "speaker": "detective",
+      "text": "Hint: Go inside the Manor Foyer and use the Polished Moon Key on the Vault!"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://velvet-engine.local/schemas/tilesets.schema.json",
+  "title": "Tilesets (tilesets.json)",
+  "type": "object",
+  "required": ["tilesets"],
+  "properties": {
+    "tilesets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "image", "tileW", "tileH"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+          "image": { "type": "string" },
+          "tileW": { "type": "integer", "default": 16 },
+          "tileH": { "type": "integer", "default": 16 },
+          "columns": { "type": "integer", "default": 8 },
+          "tiles": {
+            "type": "object",
+            "description": "Map of 1-based tile GID string -> tile metadata",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "solid": { "type": "boolean" },
+                "water": { "type": "boolean" },
+                "animated": {
+                  "type": "object",
+                  "required": ["frames"],
+                  "properties": {
+                    "frames": { "type": "array", "items": { "type": "integer", "minimum": 1 } },
+                    "fps": { "type": "number", "default": 2.5 }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

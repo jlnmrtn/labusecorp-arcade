@@ -1,0 +1,252 @@
+{
+  "id": "shipwreck_beach",
+  "title": "Plage du Galion Échoué",
+  "music": "overlook",
+  "background": "bg_gt_beach.vimg",
+  "walkBounds": {
+    "minX": 104,
+    "maxX": 408,
+    "minY": 124,
+    "maxY": 171
+  },
+  "scaleTop": 1.08,
+  "scaleBottom": 1.38,
+  "walkPoly": [
+    [
+      104,
+      162
+    ],
+    [
+      174,
+      144
+    ],
+    [
+      220,
+      128
+    ],
+    [
+      268,
+      124
+    ],
+    [
+      372,
+      126
+    ],
+    [
+      408,
+      142
+    ],
+    [
+      408,
+      171
+    ],
+    [
+      104,
+      171
+    ]
+  ],
+  "navWaypoints": [
+    [
+      144,
+      162
+    ],
+    [
+      244,
+      148
+    ],
+    [
+      356,
+      152
+    ]
+  ],
+  "waterRects": [
+    [
+      62,
+      92,
+      76,
+      22
+    ]
+  ],
+  "lights": [
+    {
+      "x": 104,
+      "y": 14,
+      "radius": 52,
+      "color": [
+        224,
+        240,
+        255
+      ],
+      "flickerAmp": 0.08,
+      "phase": 0.2
+    },
+    {
+      "x": 216,
+      "y": 98,
+      "radius": 44,
+      "color": [
+        96,
+        255,
+        206
+      ],
+      "flickerAmp": 0.16,
+      "phase": 1.4
+    },
+    {
+      "x": 382,
+      "y": 82,
+      "radius": 40,
+      "color": [
+        182,
+        255,
+        134
+      ],
+      "flickerAmp": 0.2,
+      "phase": 2.4
+    }
+  ],
+  "particles": {
+    "count": 18,
+    "rise": true,
+    "colors": [
+      [
+        152,
+        255,
+        182
+      ],
+      [
+        255,
+        232,
+        142
+      ]
+    ]
+  },
+  "hotspots": [
+    {
+      "id": "beach_dinghy",
+      "name": "Canot vers L'Émeraude (Naviguer)",
+      "box": [
+        18,
+        108,
+        108,
+        58
+      ],
+      "walkTo": [
+        122,
+        166
+      ],
+      "defaultVerb": "use",
+      "faceDir": -1,
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Mon canot amarré au pieu pour rejoindre L'Émeraude au mouillage et mettre les voiles vers une autre île."
+              }
+            }
+          ]
+        },
+        {
+          "actions": [
+            {
+              "startDialogue": "sailing_map"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "to_galleon_hold",
+      "name": "Brèche du Galion Englouti",
+      "box": [
+        172,
+        72,
+        54,
+        56
+      ],
+      "walkTo": [
+        212,
+        138
+      ],
+      "defaultVerb": "walk_to",
+      "isExit": true,
+      "faceDir": 0,
+      "exit": {
+        "targetScene": "galleon_hold",
+        "spawn": [
+          92,
+          158
+        ],
+        "facingLeft": false,
+        "lookText": "Une large brèche dans la coque moussue menant directement dans la cale de l'ancien galion."
+      }
+    },
+    {
+      "id": "to_mangrove",
+      "name": "Sentier vers les Mangroves",
+      "box": [
+        364,
+        74,
+        62,
+        92
+      ],
+      "walkTo": [
+        388,
+        152
+      ],
+      "defaultVerb": "walk_to",
+      "isExit": true,
+      "faceDir": 1,
+      "exit": {
+        "targetScene": "mangrove_lagoon",
+        "spawn": [
+          48,
+          162
+        ],
+        "facingLeft": false,
+        "lookText": "Un sentier bordé de lucioles qui s'enfonce dans le Lagon des Mangroves Bioluminescentes."
+      }
+    },
+    {
+      "id": "galleon_hull_look",
+      "name": "Épave du Galion Solaire",
+      "box": [
+        138,
+        14,
+        162,
+        62
+      ],
+      "walkTo": [
+        248,
+        144
+      ],
+      "defaultVerb": "look_at",
+      "faceDir": 0,
+      "interactions": [
+        {
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "L'épave légendaire du Sol-Dorado — un vieux galion qui transportait jadis les cristaux prismatiques du Phare Solaire !"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "backgroundColor": [
+    16,
+    20,
+    46
+  ]
+}

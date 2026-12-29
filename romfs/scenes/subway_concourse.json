@@ -1,0 +1,692 @@
+{
+  "id": "subway_concourse",
+  "title": "Hall du Métro Secteur 9",
+  "music": "noir_alley",
+  "background": "bg_cs_subway.vimg",
+  "backgroundColor": [
+    10,
+    22,
+    30
+  ],
+  "walkBounds": {
+    "minX": 44,
+    "maxX": 398,
+    "minY": 144,
+    "maxY": 168
+  },
+  "walkPoly": [
+    [
+      44,
+      152
+    ],
+    [
+      110,
+      145
+    ],
+    [
+      170,
+      145
+    ],
+    [
+      176,
+      149
+    ],
+    [
+      220,
+      149
+    ],
+    [
+      228,
+      144
+    ],
+    [
+      346,
+      144
+    ],
+    [
+      398,
+      152
+    ],
+    [
+      398,
+      168
+    ],
+    [
+      44,
+      168
+    ]
+  ],
+  "scaleTop": 1.08,
+  "scaleBottom": 1.26,
+  "navWaypoints": [
+    [
+      64,
+      156
+    ],
+    [
+      156,
+      156
+    ],
+    [
+      274,
+      156
+    ],
+    [
+      368,
+      156
+    ]
+  ],
+  "lights": [
+    {
+      "x": 152,
+      "y": 46,
+      "radius": 62,
+      "color": [
+        88,
+        240,
+        255
+      ],
+      "flickerAmp": 0.16,
+      "phase": 0.6
+    },
+    {
+      "x": 288,
+      "y": 78,
+      "radius": 52,
+      "color": [
+        128,
+        212,
+        255
+      ],
+      "flickerAmp": 0.1,
+      "phase": 2.4
+    }
+  ],
+  "particles": {
+    "count": 18,
+    "rise": false,
+    "colors": [
+      [
+        128,
+        236,
+        255
+      ],
+      [
+        210,
+        244,
+        255
+      ]
+    ]
+  },
+  "actors": [
+    {
+      "actor": "trixie",
+      "x": 96,
+      "y": 154,
+      "flipH": false
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "exit_alley_from_subway",
+      "name": "Escaliers vers Ruelle Pluie-Fine",
+      "box": [
+        4,
+        42,
+        56,
+        112
+      ],
+      "walkTo": [
+        54,
+        156
+      ],
+      "defaultVerb": "walk_to",
+      "isExit": true,
+      "exit": {
+        "targetScene": "raindrop_alley",
+        "spawn": [
+          146,
+          152
+        ],
+        "facingLeft": false,
+        "lookText": "Remonter vers la pluie tiède de Ruelle Pluie-Fine."
+      },
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Remonter vers la pluie tiède de Ruelle Pluie-Fine."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ticket_kiosk",
+      "name": "Borne Tickets Métro",
+      "box": [
+        122,
+        48,
+        50,
+        90
+      ],
+      "walkTo": [
+        146,
+        152
+      ],
+      "defaultVerb": "pick_up",
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "flag": "took_metro_token"
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "L'écran affiche toujours « TOUS LES TRAINS RETARDÉS DE 14 MINUTES ». Bac retour-monnaie vide."
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Écran : « TOUS LES TRAINS RETARDÉS DE 14 MINUTES ». Tiens — quelque chose de doré brille dans le bac retour-monnaie !"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "pick_up"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "flag": "took_metro_token"
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "J'ai déjà récupéré le jeton qui brillait là-dedans."
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "setFlag": "took_metro_token"
+                  },
+                  {
+                    "addItem": "metro_token"
+                  },
+                  {
+                    "playSfx": "pickup"
+                  },
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Bingo ! Un authentique Jeton de Métro à 1 Crédit ! Enfin la roue tourne à hauteur de cent centimes."
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "triggerHotspot": {
+                "hotspot": "ticket_kiosk",
+                "verb": "pick_up"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trixie_hs",
+      "name": "Trixie (Cyber-Journaliste)",
+      "box": [
+        78,
+        84,
+        36,
+        72
+      ],
+      "walkTo": [
+        132,
+        156
+      ],
+      "defaultVerb": "talk_to",
+      "isNpc": true,
+      "interactions": [
+        {
+          "verbs": [
+            "use",
+            "give"
+          ],
+          "items": [
+            "mayor_dossier"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "flag": "learned_charter_trixie"
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "trixie",
+                      "text": "J'ai déjà tout scanné, fonce là-haut !"
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "removeItem": "mayor_dossier"
+                  },
+                  {
+                    "setFlag": "learned_charter_trixie"
+                  },
+                  {
+                    "setFlag": "learned_aura_override"
+                  },
+                  {
+                    "playSfx": "fanfare"
+                  },
+                  {
+                    "say": {
+                      "speaker": "trixie",
+                      "text": "*SNIF !* Ça sent le ramen nucléaire de Mako ! YES ! Mon dossier est intact ! Garde le Pass Maintenance pour le Sous-Sol B2 !"
+                    }
+                  },
+                  {
+                    "say": {
+                      "speaker": "trixie",
+                      "text": "Et mémorise ça pour Viktor Crumb : l'Article 9-C de la Charte Municipale interdit tout changement d'heure après le coucher du soleil ! Ton badge n'a JAMAIS expiré !"
+                    }
+                  },
+                  {
+                    "say": {
+                      "speaker": "trixie",
+                      "text": "Dernier tuyau : pour tromper A.U.R.A. et ouvrir la Porte Zen de Vexia, il faut envoyer EN MÊME TEMPS une mélodie analogique 432 Hz et de la brume de camomille bio !"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Trixie, rédactrice en chef du fanzine anti-corruption Chrono-Fuites. Fonctionne à 80 % au café noir et 20 % à la rancune civique."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "talk_to"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "startDialogue": "dlg_trixie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "janitor_cart",
+      "name": "Chariot d'Entretien",
+      "box": [
+        174,
+        90,
+        56,
+        52
+      ],
+      "walkTo": [
+        202,
+        152
+      ],
+      "defaultVerb": "pick_up",
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "flag": "took_gloves"
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Juste un seau d'eau de serpillère étrangement violette. J'ai déjà pris les gants isolants."
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Un chariot de ménage abandonné avec une paire de gros Gants en Caoutchouc Isolants jaunes posés sur le bord."
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "pick_up"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "flag": "took_gloves"
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Je ne prends pas le seau d'eau violette, j'ai des limites."
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "setFlag": "took_gloves"
+                  },
+                  {
+                    "addItem": "rubber_gloves"
+                  },
+                  {
+                    "playSfx": "pickup"
+                  },
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "D'épais Gants en Caoutchouc Isolants ! Pratique si je dois un jour affronter du câblage haute tension — ou toucher une rampe du métro."
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "locker_42",
+      "name": "Casier #19 (Gelé)",
+      "box": [
+        244,
+        58,
+        92,
+        82
+      ],
+      "walkTo": [
+        286,
+        150
+      ],
+      "defaultVerb": "open",
+      "interactions": [
+        {
+          "verbs": [
+            "use",
+            "give"
+          ],
+          "items": [
+            "chili_broth"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "flag": "opened_locker"
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "La glace a déjà fondu !"
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "removeItem": "chili_broth"
+                  },
+                  {
+                    "setFlag": "opened_locker"
+                  },
+                  {
+                    "addItem": "maint_pass"
+                  },
+                  {
+                    "addItem": "mayor_dossier"
+                  },
+                  {
+                    "playSfx": "splash"
+                  },
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "PSSSSSHHHH ! Le Bouillon Piment-Fantôme vaporise dix centimètres de glace en deux secondes !"
+                    }
+                  },
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Mes sourcils ont survécu ET le casier s'est ouvert ! Dedans : le Pass Maintenance de la Flèche et le Dossier Vane de Trixie !"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "flag": "opened_locker"
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Casier #19 dégivré et parfumé au piment-fantôme. J'ai récupéré le Pass Maintenance et le Dossier Vane."
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Casier à consigne #19. Un conduit cryo crevé au plafond a scellé la serrure dans dix centimètres de glace bleue !"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "open"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "flag": "opened_locker"
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Il est déjà ouvert et vide."
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Mes ongles viennent de déposer un préavis de grève. Il me faut quelque chose de volcaniquement brûlant pour faire fondre cette glace !"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "triggerHotspot": {
+                "hotspot": "locker_42",
+                "verb": "open"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exit_omnipost",
+      "name": "Tunnel vers Dépôt OmniPoste",
+      "box": [
+        352,
+        48,
+        70,
+        106
+      ],
+      "walkTo": [
+        372,
+        152
+      ],
+      "defaultVerb": "walk_to",
+      "isExit": true,
+      "exit": {
+        "targetScene": "omnipost_depot",
+        "spawn": [
+          62,
+          152
+        ],
+        "facingLeft": false,
+        "lookText": "Panneau beige clignotant : « DÉPÔT DE NUIT OMNIPOSTE — RAPPEL : SOURIRE EST FACTURABLE ». Je sens déjà mon âme rétrécir."
+      },
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Panneau beige clignotant : « DÉPÔT DE NUIT OMNIPOSTE — RAPPEL : SOURIRE EST FACTURABLE ». Je sens déjà mon âme rétrécir."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

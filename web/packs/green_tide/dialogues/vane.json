@@ -1,0 +1,107 @@
+{
+  "id": "vane",
+  "speaker": "vane",
+  "rootNode": "root",
+  "onStart": [
+    {
+      "when": [
+        {
+          "flag": "won_duel"
+        }
+      ],
+      "actions": [
+        {
+          "say": {
+            "speaker": "vane",
+            "text": "Argh, ma dignité ! Garde ta fichue Chevalière et laisse-moi pleurer sur mes prévisions trimestrielles de charbon !"
+          }
+        }
+      ],
+      "openNode": "root"
+    },
+    {
+      "when": [
+        {
+          "notFlag": "met_vane"
+        }
+      ],
+      "actions": [
+        {
+          "setFlag": "met_vane"
+        },
+        {
+          "say": {
+            "speaker": "vane",
+            "text": "Ah, encore un pirate aux pieds nus ! Admire le S.S. Léviathan — qui transforme cet océan inutile en glorieux profits bien enfumés !"
+          }
+        }
+      ],
+      "openNode": "root"
+    }
+  ],
+  "nodes": {
+    "root": {
+      "choices": [
+        {
+          "label": "En garde, Poumon-de-Fer ! Je te défie pour ta Chevalière !",
+          "when": [
+            {
+              "notFlag": "won_duel"
+            }
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "vane",
+                "text": "Un duel d'acier ET de répartie cinglante ?! En garde, moussaillon parfumé au compost !"
+              }
+            },
+            {
+              "startDuel": true
+            }
+          ]
+        },
+        {
+          "label": "Tu fais bouillir toute la planète ! Ça ne te dérange pas ?",
+          "nextNode": "root",
+          "actions": [
+            {
+              "say": {
+                "speaker": "vane",
+                "text": "Balivernes ! Ma brochure publicitaire appelle ça de la « Synergie Marine Artisanalement Chaude » !"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Qu'y a-t-il dans ce coffre-fort fermé derrière toi ?",
+          "when": [
+            {
+              "notFlag": "opened_strongbox"
+            }
+          ],
+          "nextNode": "root",
+          "actions": [
+            {
+              "say": {
+                "speaker": "vane",
+                "text": "STRICTEMENT PRIVÉ ! Absolument PAS de faux permis anti-pollution ni de factures de perruque — et l'unique clé reste bien à ma ceinture !"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Je reviendrai couler ton Syndicat.",
+          "actions": [
+            {
+              "say": {
+                "speaker": "vane",
+                "text": "Attention où tu marches — le quai vient d'être lustré au pétrole brut de luxe !"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,287 @@
+{
+  "id": "contre_signature",
+  "packDir": "contre_signature",
+  "totalBytes": 22911578,
+  "files": [
+    {
+      "path": "game.json",
+      "size": 8570
+    },
+    {
+      "path": "actors.json",
+      "size": 5634
+    },
+    {
+      "path": "items.json",
+      "size": 8864
+    },
+    {
+      "path": "tilesets.json",
+      "size": 1311
+    },
+    {
+      "path": "duel.json",
+      "size": 3823
+    },
+    {
+      "path": "scenes/raindrop_alley.json",
+      "size": 20997
+    },
+    {
+      "path": "scenes/spire_lobby.json",
+      "size": 20634
+    },
+    {
+      "path": "scenes/noodle_bar.json",
+      "size": 10415
+    },
+    {
+      "path": "scenes/pawn_shop.json",
+      "size": 11682
+    },
+    {
+      "path": "scenes/subway_concourse.json",
+      "size": 15837
+    },
+    {
+      "path": "scenes/omnipost_depot.json",
+      "size": 11724
+    },
+    {
+      "path": "scenes/server_basement.json",
+      "size": 9452
+    },
+    {
+      "path": "scenes/penthouse_foyer.json",
+      "size": 18785
+    },
+    {
+      "path": "scenes/rooftop_clocktower.json",
+      "size": 10459
+    },
+    {
+      "path": "dialogues/dlg_marv.json",
+      "size": 5443
+    },
+    {
+      "path": "dialogues/dlg_mako.json",
+      "size": 4025
+    },
+    {
+      "path": "dialogues/dlg_grigori.json",
+      "size": 5627
+    },
+    {
+      "path": "dialogues/dlg_trixie.json",
+      "size": 4267
+    },
+    {
+      "path": "dialogues/dlg_brenda.json",
+      "size": 5367
+    },
+    {
+      "path": "dialogues/dlg_crumb.json",
+      "size": 1660
+    },
+    {
+      "path": "dialogues/dlg_vexia.json",
+      "size": 3470
+    },
+    {
+      "path": "bg_cs_alley.vimg",
+      "size": 2004489
+    },
+    {
+      "path": "bg_cs_basement.vimg",
+      "size": 2004489
+    },
+    {
+      "path": "bg_cs_lobby.vimg",
+      "size": 2004489
+    },
+    {
+      "path": "bg_cs_noodle.vimg",
+      "size": 2004489
+    },
+    {
+      "path": "bg_cs_omnipost.vimg",
+      "size": 2004489
+    },
+    {
+      "path": "bg_cs_pawn.vimg",
+      "size": 2004489
+    },
+    {
+      "path": "bg_cs_penthouse.vimg",
+      "size": 2004489
+    },
+    {
+      "path": "bg_cs_rooftop.vimg",
+      "size": 2004489
+    },
+    {
+      "path": "bg_cs_subway.vimg",
+      "size": 2004489
+    },
+    {
+      "path": "bg_cs_title.vimg",
+      "size": 2764809
+    },
+    {
+      "path": "icon_chili_broth.vimg",
+      "size": 264
+    },
+    {
+      "path": "icon_clipboard.vimg",
+      "size": 314
+    },
+    {
+      "path": "icon_expired_badge.vimg",
+      "size": 304
+    },
+    {
+      "path": "icon_faraday_wrap.vimg",
+      "size": 334
+    },
+    {
+      "path": "icon_insulated_wrench.vimg",
+      "size": 194
+    },
+    {
+      "path": "icon_maint_pass.vimg",
+      "size": 209
+    },
+    {
+      "path": "icon_master_pendulum.vimg",
+      "size": 309
+    },
+    {
+      "path": "icon_mayor_dossier.vimg",
+      "size": 274
+    },
+    {
+      "path": "icon_metro_token.vimg",
+      "size": 444
+    },
+    {
+      "path": "icon_music_box.vimg",
+      "size": 254
+    },
+    {
+      "path": "icon_parcel_zero.vimg",
+      "size": 344
+    },
+    {
+      "path": "icon_parking_ticket.vimg",
+      "size": 284
+    },
+    {
+      "path": "icon_rooftop_keycard.vimg",
+      "size": 209
+    },
+    {
+      "path": "icon_rubber_gloves.vimg",
+      "size": 344
+    },
+    {
+      "path": "icon_signed_clipboard.vimg",
+      "size": 374
+    },
+    {
+      "path": "icon_spa_rig.vimg",
+      "size": 244
+    },
+    {
+      "path": "icon_steel_wrench.vimg",
+      "size": 239
+    },
+    {
+      "path": "icon_ticket_002.vimg",
+      "size": 189
+    },
+    {
+      "path": "icon_valid_badge.vimg",
+      "size": 309
+    },
+    {
+      "path": "icon_wiretap_clamp.vimg",
+      "size": 264
+    },
+    {
+      "path": "icon_zen_mist.vimg",
+      "size": 314
+    },
+    {
+      "path": "port_artie.vimg",
+      "size": 84681
+    },
+    {
+      "path": "port_brenda.vimg",
+      "size": 84681
+    },
+    {
+      "path": "port_crumb.vimg",
+      "size": 84681
+    },
+    {
+      "path": "port_grigori.vimg",
+      "size": 84681
+    },
+    {
+      "path": "port_mako.vimg",
+      "size": 84681
+    },
+    {
+      "path": "port_marv.vimg",
+      "size": 84681
+    },
+    {
+      "path": "port_trixie.vimg",
+      "size": 84681
+    },
+    {
+      "path": "port_vexia.vimg",
+      "size": 84681
+    },
+    {
+      "path": "spr_artie.vimg",
+      "size": 457844
+    },
+    {
+      "path": "spr_brenda.vimg",
+      "size": 97644
+    },
+    {
+      "path": "spr_crumb.vimg",
+      "size": 144169
+    },
+    {
+      "path": "spr_grigori.vimg",
+      "size": 111364
+    },
+    {
+      "path": "spr_mako.vimg",
+      "size": 105304
+    },
+    {
+      "path": "spr_marv.vimg",
+      "size": 94129
+    },
+    {
+      "path": "spr_roucoul.vimg",
+      "size": 18289
+    },
+    {
+      "path": "spr_trixie.vimg",
+      "size": 104849
+    },
+    {
+      "path": "spr_vexia.vimg",
+      "size": 96939
+    },
+    {
+      "path": "tiles_neon_alley.vimg",
+      "size": 4329
+    }
+  ]
+}

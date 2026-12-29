@@ -1,0 +1,841 @@
+{
+  "id": "spire_lobby",
+  "title": "Hall de la Flèche de Verre",
+  "music": "noir_lounge",
+  "background": "bg_cs_lobby.vimg",
+  "backgroundColor": [
+    14,
+    18,
+    34
+  ],
+  "walkBounds": {
+    "minX": 26,
+    "maxX": 398,
+    "minY": 144,
+    "maxY": 168
+  },
+  "walkPoly": [
+    [
+      26,
+      156
+    ],
+    [
+      62,
+      144
+    ],
+    [
+      258,
+      144
+    ],
+    [
+      268,
+      151
+    ],
+    [
+      346,
+      151
+    ],
+    [
+      358,
+      148
+    ],
+    [
+      398,
+      156
+    ],
+    [
+      398,
+      168
+    ],
+    [
+      26,
+      168
+    ]
+  ],
+  "scaleTop": 1.06,
+  "scaleBottom": 1.24,
+  "navWaypoints": [
+    [
+      72,
+      156
+    ],
+    [
+      186,
+      156
+    ],
+    [
+      296,
+      158
+    ],
+    [
+      372,
+      158
+    ]
+  ],
+  "lights": [
+    {
+      "x": 212,
+      "y": 76,
+      "radius": 62,
+      "color": [
+        255,
+        212,
+        124
+      ],
+      "flickerAmp": 0.06,
+      "phase": 0.5
+    },
+    {
+      "x": 312,
+      "y": 98,
+      "radius": 46,
+      "color": [
+        82,
+        232,
+        255
+      ],
+      "flickerAmp": 0.12,
+      "phase": 2.1
+    }
+  ],
+  "particles": {
+    "count": 14,
+    "rise": true,
+    "colors": [
+      [
+        255,
+        226,
+        148
+      ],
+      [
+        142,
+        238,
+        255
+      ]
+    ]
+  },
+  "actors": [
+    {
+      "actor": "marv",
+      "x": 312,
+      "y": 154,
+      "flipH": true
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "exit_alley_from_lobby",
+      "name": "Sortie vers Ruelle Pluie-Fine",
+      "box": [
+        4,
+        42,
+        56,
+        118
+      ],
+      "walkTo": [
+        48,
+        154
+      ],
+      "defaultVerb": "walk_to",
+      "isExit": true,
+      "exit": {
+        "targetScene": "raindrop_alley",
+        "spawn": [
+          364,
+          150
+        ],
+        "facingLeft": true,
+        "lookText": "La pluie chaude et les néons de Ruelle Pluie-Fine m'attendent dehors."
+      },
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "La pluie chaude et les néons de Ruelle Pluie-Fine m'attendent dehors."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "intercom",
+      "name": "Interphone du Penthouse",
+      "box": [
+        110,
+        62,
+        24,
+        48
+      ],
+      "walkTo": [
+        122,
+        150
+      ],
+      "defaultVerb": "use",
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Un interphone mural en laiton relié au Penthouse 99. Le voyant clignote en rose « PAUSE BIEN-ÊTRE »."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "flag": "freed_vexia"
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Plus besoin d'interphone : la Baronne est libre là-haut !"
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Baronne Vexia ? C'est Arthur Plume, OmniPoste. J'ai votre boîte qui ronronne !"
+                    }
+                  },
+                  {
+                    "say": {
+                      "speaker": "aura",
+                      "text": "Merci d'appeler le Penthouse 99. La Baronne profite d'une sérénité obligatoire. Veuillez laisser un message calme."
+                    }
+                  },
+                  {
+                    "say": {
+                      "speaker": "vexia",
+                      "text": "(au loin) MONTEZ VITE, ARTHUR ! CRUMB A COUPÉ L'ASCENSEUR AU SOUS-SOL B2 ! ET NE SECOUEZ PAS LA BOÎTE !"
+                    }
+                  },
+                  {
+                    "say": {
+                      "speaker": "aura",
+                      "text": "Oh là là. Quinze minutes de camomille supplémentaires."
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "talk_to"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "triggerHotspot": {
+                "hotspot": "intercom",
+                "verb": "use"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ficus",
+      "name": "Ficus en Plastique",
+      "box": [
+        136,
+        48,
+        34,
+        84
+      ],
+      "walkTo": [
+        154,
+        150
+      ],
+      "defaultVerb": "look_at",
+      "interactions": [
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Un ficus en plastique de créateur à 900 crédits. Il a encore son étiquette « Fabriqué en Secteur 4 » et une meilleure posture que moi."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "pick_up"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "J'ai déjà un colis suisse sous le bras, pas la place pour un arbre synthétique."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elevator",
+      "name": "Ascenseur VIP (Penthouse 99)",
+      "box": [
+        166,
+        44,
+        92,
+        102
+      ],
+      "walkTo": [
+        212,
+        148
+      ],
+      "defaultVerb": "use",
+      "interactions": [
+        {
+          "verbs": [
+            "use",
+            "give"
+          ],
+          "items": [
+            "valid_badge"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "notFlag": "badge_verified"
+                  }
+                ],
+                "then": [
+                  {
+                    "startDialogue": "dlg_marv"
+                  }
+                ],
+                "else": [
+                  {
+                    "triggerHotspot": {
+                      "hotspot": "elevator",
+                      "verb": "use"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "flag": "elevator_powered"
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Les portes en laiton brillent enfin au vert ! Direction Penthouse 99 !"
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Portes en laiton brossé, voyant rouge : « ERR 503 — PLUS DE COURANT. DISJONCTEUR SOUS-SOL B2 COUPÉ. » Quelqu'un ne voulait vraiment pas de visite."
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "notFlag": "badge_verified"
+                  }
+                ],
+                "then": [
+                  {
+                    "say": {
+                      "speaker": "marv",
+                      "text": "Mille excuses, Monsieur ! Le règlement interdit aux doigts non accrédités d'effleurer les boutons en laiton. Badge Coursier Classe 4 valide exigé !"
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "if": {
+                      "when": [
+                        {
+                          "notFlag": "elevator_powered"
+                        }
+                      ],
+                      "then": [
+                        {
+                          "playSfx": "click"
+                        },
+                        {
+                          "say": {
+                            "speaker": "artie",
+                            "text": "Un petit « bzzzt » pathétique. Aucun courant — il faut que je descende au Sous-Sol B2 réparer le disjoncteur !"
+                          }
+                        }
+                      ],
+                      "else": [
+                        {
+                          "playSfx": "door"
+                        },
+                        {
+                          "enterScene": {
+                            "scene": "penthouse_foyer",
+                            "spawn": [
+                              68,
+                              152
+                            ],
+                            "facingLeft": false
+                          }
+                        },
+                        {
+                          "if": {
+                            "when": [
+                              {
+                                "notFlag": "met_crumb"
+                              }
+                            ],
+                            "then": [
+                              {
+                                "setFlag": "met_crumb"
+                              },
+                              {
+                                "say": {
+                                  "speaker": "crumb",
+                                  "text": "Tiens donc. Le petit livreur — et vous avez réarmé mon disjoncteur. Comme c'est délicieusement prolétaire."
+                                }
+                              },
+                              {
+                                "say": {
+                                  "speaker": "vexia",
+                                  "text": "Arthur ! Ne l'écoutez pas ! Il m'a coincée dans cette prison-spa avec une injonction bidon !"
+                                }
+                              },
+                              {
+                                "say": {
+                                  "speaker": "aura",
+                                  "text": "Rappel, Baronne : traiter vos invités de « fouines en mocassins » prolonge votre séance de dix minutes sereines."
+                                }
+                              },
+                              {
+                                "say": {
+                                  "speaker": "crumb",
+                                  "text": "Remettez-moi le Colis Zéro, Plume ! Un pas de plus vers cette porte et je vous ensevelis sous des mises en demeure !"
+                                }
+                              },
+                              {
+                                "say": {
+                                  "speaker": "artie",
+                                  "text": "Écoutez, Maître, ma retraite est en jeu. Vous voulez cette boîte ? Parlons petites lignes."
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "open"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "triggerHotspot": {
+                "hotspot": "elevator",
+                "verb": "use"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "walk_to"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "triggerHotspot": {
+                "hotspot": "elevator",
+                "verb": "use"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "marv_hs",
+      "name": "M.A.R.V.-9 (Androïde Sécurité)",
+      "box": [
+        294,
+        84,
+        38,
+        70
+      ],
+      "walkTo": [
+        270,
+        154
+      ],
+      "defaultVerb": "talk_to",
+      "isNpc": true,
+      "interactions": [
+        {
+          "verbs": [
+            "use",
+            "give"
+          ],
+          "items": [
+            "expired_badge"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "marv",
+                "text": "*BIP-BZZT !* Oh, tragédie ! Votre badge a expiré à 01h00. Faites-le tamponner au Dépôt OmniPoste par le Hall du Métro !"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use",
+            "give"
+          ],
+          "items": [
+            "valid_badge"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "notFlag": "badge_verified"
+                  }
+                ],
+                "then": [
+                  {
+                    "setFlag": "badge_verified"
+                  },
+                  {
+                    "playSfx": "pickup"
+                  },
+                  {
+                    "say": {
+                      "speaker": "artie",
+                      "text": "Et boum ! Fraîchement tamponné par Superviseuse Brenda en personne."
+                    }
+                  },
+                  {
+                    "say": {
+                      "speaker": "marv",
+                      "text": "*DING !* Splendide ! Appel de l'Ascenseur VIP... *BZZZT-CLONK !* Oh, embarras ! Erreur 503 : le disjoncteur du Sous-Sol B2 est coupé !"
+                    }
+                  },
+                  {
+                    "say": {
+                      "speaker": "marv",
+                      "text": "Maître Viktor Crumb est monté à 00h55 avec un gros rouleau de cuivre ! Hélas, la Trappe B2 à droite exige un Pass Maintenance."
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "say": {
+                      "speaker": "marv",
+                      "text": "Votre accréditation brille toujours de mille feux, Coursier Plume !"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use",
+            "give"
+          ],
+          "items": [
+            "parcel_zero"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "marv",
+                "text": "Maître Crumb m'a ordonné de confisquer toute « caisse en velours ». Heureusement, la vôtre est « doublée de velours » — nuance juridique capitale !"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "M.A.R.V.-9, androïde de sécurité chromé. Programme n°1 : sourire poliment. Programme n°2 : ruiner les nuits des livreurs."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "talk_to"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "startDialogue": "dlg_marv"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "service_hatch",
+      "name": "Trappe Technique (Sous-Sol B2)",
+      "box": [
+        354,
+        72,
+        64,
+        78
+      ],
+      "walkTo": [
+        368,
+        152
+      ],
+      "defaultVerb": "open",
+      "isExit": true,
+      "interactions": [
+        {
+          "verbs": [
+            "use",
+            "give"
+          ],
+          "items": [
+            "maint_pass"
+          ],
+          "actions": [
+            {
+              "triggerHotspot": {
+                "hotspot": "service_hatch",
+                "verb": "open"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "look_at"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Une lourde trappe en acier : « SOUS-SOL B2 — DISJONCTEURS & CŒUR DOMOTIQUE ». Lecteur magnétique sur le côté."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "open"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "if": {
+                "when": [
+                  {
+                    "flag": "unlocked_hatch"
+                  }
+                ],
+                "then": [
+                  {
+                    "playSfx": "door"
+                  },
+                  {
+                    "enterScene": {
+                      "scene": "server_basement",
+                      "spawn": [
+                        68,
+                        152
+                      ],
+                      "facingLeft": false
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "if": {
+                      "when": [
+                        {
+                          "hasItem": "maint_pass"
+                        }
+                      ],
+                      "then": [
+                        {
+                          "setFlag": "unlocked_hatch"
+                        },
+                        {
+                          "playSfx": "door"
+                        },
+                        {
+                          "say": {
+                            "speaker": "marv",
+                            "text": "*BIP-BIP !* Pass Maintenance accepté ! Attention à votre tête sur les tuyaux illégalement brûlants, Monsieur !"
+                          }
+                        },
+                        {
+                          "enterScene": {
+                            "scene": "server_basement",
+                            "spawn": [
+                              68,
+                              152
+                            ],
+                            "facingLeft": false
+                          }
+                        }
+                      ],
+                      "else": [
+                        {
+                          "say": {
+                            "speaker": "marv",
+                            "text": "Oh, navré jusqu'aux circuits, Monsieur ! Seul un porteur de Pass Maintenance peut descendre au Sous-Sol B2."
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "walk_to"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "triggerHotspot": {
+                "hotspot": "service_hatch",
+                "verb": "open"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use"
+          ],
+          "items": [
+            "none"
+          ],
+          "actions": [
+            {
+              "triggerHotspot": {
+                "hotspot": "service_hatch",
+                "verb": "open"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

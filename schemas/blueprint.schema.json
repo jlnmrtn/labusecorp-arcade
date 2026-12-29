@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://velvet-engine.local/schemas/blueprint.schema.json",
+  "title": "Single-File Agent Game Blueprint",
+  "description": "Compact declarative spec compiled by `python3 tools/game_agent.py build-blueprint` into a complete validated game pack + baked .vimg tileset. Supports human/agent-friendly ASCII tilemaps!",
+  "type": "object",
+  "required": ["id", "title", "scenes"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+    "title": { "type": "string" },
+    "subtitle": { "type": "string" },
+    "tagline": { "type": "string" },
+    "theme": {
+      "type": "string",
+      "enum": ["island_harbor", "haunted_manor", "neon_alley", "forest_ruins"],
+      "default": "island_harbor"
+    },
+    "lang": { "type": "string", "enum": ["en", "fr"], "default": "en" },
+    "playerActor": { "type": "string", "default": "hero" },
+    "startScene": { "type": "string" },
+    "startSpawn": { "$ref": "common.schema.json#/$defs/point" },
+    "introLines": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Lines spoken by playerActor upon starting a new game"
+    },
+    "ending": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "leftPortrait": { "type": "string" },
+        "rightPortrait": { "type": "string" },
+        "centerSymbol": { "type": "string" }
+      }
+    },
+    "progressFlags": { "type": "array", "items": { "type": "string" } },
+    "actors": {
+      "type": "array",
+      "description": "Optional custom actors (defaults to hero + guide using built-in sprites)",
+      "items": { "$ref": "actors.schema.json#/properties/actors/items" }
+    },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "items.schema.json#/properties/items/items" }
+    },
+    "combinations": {
+      "type": "array",
+      "items": { "$ref": "items.schema.json#/properties/combinations/items" }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "music": { "$ref": "common.schema.json#/$defs/music" },
+          "background": { "type": "string" },
+          "backgroundColor": { "$ref": "common.schema.json#/$defs/rgb" },
+          "walkBounds": { "$ref": "scene.schema.json#/properties/walkBounds" },
+          "walkPoly": { "$ref": "scene.schema.json#/properties/walkPoly" },
+          "navWaypoints": { "$ref": "scene.schema.json#/properties/navWaypoints" },
+          "lights": { "$ref": "scene.schema.json#/properties/lights" },
+          "particles": { "$ref": "scene.schema.json#/properties/particles" },
+          "asciiLayers": {
+            "type": "array",
+            "description": "Agent-friendly ASCII tilemap layers! Default legend: '.'=empty(0), 'S'=sky(1), '~'=waterA(2), '='=waterB(3), '#'=wall(4), '_'=deck(5), ','=floor(6), 'D'=door(7), 'B'=crate(8), 'L'=lantern(9), 'C'=console(10), 'T'=beam(11), '-'=rail(12), 'g'=grass(13), 'f'=bush(14), 'W'=window(15), 'R'=rug(16).",
+            "items": {
+              "type": "object",
+              "required": ["name", "rows"],
+              "properties": {
+                "name": { "type": "string" },
+                "tileset": { "type": "string", "default": "main_tiles" },
+                "foreground": { "type": "boolean", "default": false },
+                "collision": { "type": "boolean", "default": false },
+                "legend": { "type": "object", "additionalProperties": { "type": "integer" } },
+                "rows": { "type": "array", "items": { "type": "string" } }
+              }
+            }
+          },
+          "tileLayers": { "$ref": "scene.schema.json#/properties/tileLayers" },
+          "actors": { "$ref": "scene.schema.json#/properties/actors" },
+          "props": { "$ref": "scene.schema.json#/properties/props" },
+          "hotspots": { "$ref": "scene.schema.json#/properties/hotspots" }
+        }
+      }
+    },
+    "dialogues": {
+      "type": "array",
+      "items": { "$ref": "dialogue.schema.json" }
+    },
+    "hints": { "$ref": "game.schema.json#/properties/hints" }
+  }
+}

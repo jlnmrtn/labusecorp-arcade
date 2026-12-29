@@ -1,0 +1,185 @@
+{
+  "id": "dlg_marv",
+  "speaker": "marv",
+  "rootNode": "root",
+  "onStart": [
+    {
+      "when": [
+        {
+          "flag": "elevator_powered"
+        }
+      ],
+      "actions": [
+        {
+          "say": {
+            "speaker": "marv",
+            "text": "L'Ascenseur VIP ronronne de nouveau — presque aussi mélodieusement que votre colis suspect ! Bon voyage !"
+          }
+        }
+      ],
+      "openNode": "root"
+    },
+    {
+      "when": [
+        {
+          "flag": "badge_verified"
+        }
+      ],
+      "actions": [
+        {
+          "say": {
+            "speaker": "marv",
+            "text": "Accréditation étincelante, Coursier Plume ! Hélas, l'Ascenseur VIP affiche zéro volt. Il vous faut un Pass Maintenance pour la Trappe B2."
+          }
+        }
+      ],
+      "openNode": "root"
+    },
+    {
+      "actions": [
+        {
+          "say": {
+            "speaker": "marv",
+            "text": "Salutations, estimé mammifère livreur ! Comment M.A.R.V.-9 peut-il poliment ruiner votre soirée ?"
+          }
+        }
+      ],
+      "openNode": "root"
+    }
+  ],
+  "nodes": {
+    "root": {
+      "choices": [
+        {
+          "label": "J'ai une livraison certifiée urgente pour la Baronne Vexia.",
+          "when": [
+            {
+              "notFlag": "badge_verified"
+            },
+            {
+              "notHasItem": "valid_badge"
+            }
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "marv",
+                "text": "Merveilleux ! Scan de votre Badge Classe 4... *BIP-BZZT !* Tragédie : expiré à 01h00 ! Il est 01h15."
+              }
+            },
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Il était 00h59 il y a cinq minutes ! Le Maire Vane a encore avancé les horloges !"
+              }
+            },
+            {
+              "say": {
+                "speaker": "marv",
+                "text": "Je compatis avec votre expérience linéaire du temps, Monsieur. Faites-le tamponner au Dépôt OmniPoste — passez par le Hall du Métro !"
+              }
+            }
+          ],
+          "nextNode": "root"
+        },
+        {
+          "label": "[Présenter le Badge Validé par Brenda]",
+          "when": [
+            {
+              "hasItem": "valid_badge"
+            },
+            {
+              "notFlag": "badge_verified"
+            }
+          ],
+          "actions": [
+            {
+              "setFlag": "badge_verified"
+            },
+            {
+              "playSfx": "pickup"
+            },
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Et boum. Fraîchement tamponné par Superviseuse Brenda. Laissez-moi monter au Penthouse 99."
+              }
+            },
+            {
+              "say": {
+                "speaker": "marv",
+                "text": "*DING !* Splendide ! Appel de l'Ascenseur VIP... *BZZZT-CLONK !* Oh, quel embarras : Erreur 503, alimentation coupée au Sous-Sol B2 !"
+              }
+            },
+            {
+              "say": {
+                "speaker": "marv",
+                "text": "Maître Viktor Crumb est monté à 00h55 avec une injonction et un gros rouleau de cuivre ! Hélas, la Trappe B2 exige un Pass Maintenance."
+              }
+            }
+          ],
+          "nextNode": "root"
+        },
+        {
+          "label": "Pourquoi la Baronne Vexia hurle-t-elle dans l'interphone ?",
+          "actions": [
+            {
+              "say": {
+                "speaker": "marv",
+                "text": "Son IA domotique A.U.R.A. a détecté une « Colère Légitime Non-Optimale » à l'arrivée de Maître Crumb et l'a scellée en Pause Bien-Être !"
+              }
+            },
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Sa maison connectée l'a prise en otage pour la forcer à se détendre ?"
+              }
+            },
+            {
+              "say": {
+                "speaker": "marv",
+                "text": "La satisfaction client est obligatoire, Monsieur !"
+              }
+            }
+          ],
+          "nextNode": "root"
+        },
+        {
+          "label": "C'est qui, ce Maître Viktor Crumb ?",
+          "actions": [
+            {
+              "say": {
+                "speaker": "marv",
+                "text": "L'avocat-requin du Maire Vane ! Parfum de cologne hors de prix et larmes de stagiaires. Il m'a ordonné de saisir toute « caisse en velours »."
+              }
+            },
+            {
+              "say": {
+                "speaker": "artie",
+                "text": "Ça tombe bien, moi je porte une caisse « doublée de velours », rien à voir."
+              }
+            },
+            {
+              "say": {
+                "speaker": "marv",
+                "text": "Une faille sémantique éblouissante, Monsieur ! Je détourne le regard avec une courtoisie maximale."
+              }
+            }
+          ],
+          "nextNode": "root"
+        },
+        {
+          "label": "Je file réparer toute la ville juste pour toucher ma retraite.",
+          "actions": [
+            {
+              "say": {
+                "speaker": "marv",
+                "text": "Excellente soirée bureaucratique, Monsieur !"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

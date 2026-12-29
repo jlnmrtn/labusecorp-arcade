@@ -1,0 +1,537 @@
+{
+  "id": "dredger_core",
+  "title": "Cœur du Dragueur Léviathan",
+  "music": "voodoo",
+  "background": "bg_gt_core.vimg",
+  "walkBounds": {
+    "minX": 36,
+    "maxX": 396,
+    "minY": 154,
+    "maxY": 171
+  },
+  "scaleTop": 1.34,
+  "scaleBottom": 1.48,
+  "walkPoly": [
+    [
+      36,
+      171
+    ],
+    [
+      62,
+      154
+    ],
+    [
+      182,
+      154
+    ],
+    [
+      184,
+      166
+    ],
+    [
+      240,
+      166
+    ],
+    [
+      242,
+      154
+    ],
+    [
+      396,
+      154
+    ],
+    [
+      396,
+      171
+    ]
+  ],
+  "navWaypoints": [
+    [
+      124,
+      162
+    ],
+    [
+      176,
+      168
+    ],
+    [
+      248,
+      168
+    ],
+    [
+      322,
+      162
+    ]
+  ],
+  "lights": [
+    {
+      "x": 124,
+      "y": 106,
+      "radius": 48,
+      "color": [
+        255,
+        110,
+        86
+      ],
+      "flickerAmp": 0.16,
+      "phase": 0.2
+    },
+    {
+      "x": 212,
+      "y": 98,
+      "radius": 46,
+      "color": [
+        116,
+        224,
+        255
+      ],
+      "flickerAmp": 0.14,
+      "phase": 1.4
+    },
+    {
+      "x": 320,
+      "y": 78,
+      "radius": 64,
+      "color": [
+        96,
+        255,
+        212
+      ],
+      "flickerAmp": 0.22,
+      "phase": 2.2
+    }
+  ],
+  "particles": {
+    "count": 20,
+    "rise": true,
+    "colors": [
+      [
+        96,
+        255,
+        212
+      ],
+      [
+        255,
+        186,
+        112
+      ]
+    ]
+  },
+  "props": [
+    {
+      "type": "sparkle_ring",
+      "center": [
+        124,
+        106
+      ],
+      "radiusX": 14,
+      "radiusY": 14,
+      "count": 5,
+      "speed": 2.8,
+      "color": [
+        255,
+        96,
+        86,
+        210
+      ],
+      "when": [
+        {
+          "notFlag": "pumps_halted"
+        }
+      ]
+    },
+    {
+      "type": "sparkle_ring",
+      "center": [
+        212,
+        100
+      ],
+      "radiusX": 14,
+      "radiusY": 10,
+      "count": 5,
+      "speed": 2.6,
+      "color": [
+        120,
+        224,
+        255,
+        210
+      ],
+      "when": [
+        {
+          "flag": "harmonics_aligned"
+        }
+      ]
+    },
+    {
+      "type": "sparkle_ring",
+      "center": [
+        320,
+        78
+      ],
+      "radiusX": 26,
+      "radiusY": 24,
+      "count": 7,
+      "speed": 3.0,
+      "color": [
+        96,
+        255,
+        208,
+        225
+      ]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "to_pier_d",
+      "name": "Écoutille vers le Quai",
+      "box": [
+        12,
+        46,
+        52,
+        108
+      ],
+      "walkTo": [
+        66,
+        162
+      ],
+      "defaultVerb": "walk_to",
+      "isExit": true,
+      "faceDir": -1,
+      "exit": {
+        "targetScene": "smog_pier",
+        "spawn": [
+          324,
+          160
+        ],
+        "facingLeft": true,
+        "lookText": "Retour à l'air libre sur le Quai du Smog."
+      }
+    },
+    {
+      "id": "sludge_valve",
+      "name": "Vanne de Boue Noire",
+      "box": [
+        96,
+        36,
+        68,
+        114
+      ],
+      "walkTo": [
+        130,
+        160
+      ],
+      "defaultVerb": "use",
+      "faceDir": 0,
+      "interactions": [
+        {
+          "when": [
+            {
+              "flag": "pumps_halted"
+            }
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Verrouillée ! Plus une seule goutte de boue noire ne touchera le Cœur-des-Marées."
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use",
+            "close",
+            "push",
+            "pull"
+          ],
+          "items": [
+            "override_ring"
+          ],
+          "actions": [
+            {
+              "removeItem": "override_ring"
+            },
+            {
+              "setFlag": "pumps_halted"
+            },
+            {
+              "playSfx": "fanfare"
+            },
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "CLONK-PSCHH ! La Chevalière de Vane vient de couper les turbines à boue noire ! Première étape réussie !"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use",
+            "close",
+            "pull"
+          ],
+          "when": [
+            {
+              "hasItem": "override_ring"
+            }
+          ],
+          "actions": [
+            {
+              "triggerHotspot": {
+                "hotspot": "sludge_valve",
+                "verb": "use",
+                "item": "override_ring"
+              }
+            }
+          ]
+        },
+        {
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Une énorme vanne d'arrêt d'urgence dotée d'une empreinte en forme d'anneau. La Chevalière de Commande de l'amiral Vane doit s'y encastrer !"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "harmonic_console",
+      "name": "Console Harmonique",
+      "box": [
+        178,
+        86,
+        68,
+        78
+      ],
+      "walkTo": [
+        172,
+        164
+      ],
+      "defaultVerb": "use",
+      "faceDir": 1,
+      "interactions": [
+        {
+          "when": [
+            {
+              "flag": "harmonics_aligned"
+            }
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Tous les courants marins vibrent en harmonie grâce à la Charte Solaire du capitaine Mira !"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use",
+            "open"
+          ],
+          "items": [
+            "solar_charter"
+          ],
+          "actions": [
+            {
+              "removeItem": "solar_charter"
+            },
+            {
+              "setFlag": "harmonics_aligned"
+            },
+            {
+              "playSfx": "fanfare"
+            },
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "DZING ! Les fréquences de la Charte Solaire ont réaligné les courants de toute la planète ! Deuxième étape réussie !"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use"
+          ],
+          "when": [
+            {
+              "hasItem": "solar_charter"
+            }
+          ],
+          "actions": [
+            {
+              "triggerHotspot": {
+                "hotspot": "harmonic_console",
+                "verb": "use",
+                "item": "solar_charter"
+              }
+            }
+          ]
+        },
+        {
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Le régulateur de fréquences du Cœur-des-Marées ! Il faut la Charte Solaire du capitaine Mira pour réaccorder les océans d'Aurélia."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tide_heart",
+      "name": "Cœur-des-Marées Planétaire",
+      "box": [
+        264,
+        24,
+        112,
+        126
+      ],
+      "walkTo": [
+        322,
+        162
+      ],
+      "defaultVerb": "use",
+      "faceDir": 0,
+      "interactions": [
+        {
+          "verbs": [
+            "use",
+            "give",
+            "open"
+          ],
+          "items": [
+            "living_serum"
+          ],
+          "when": [
+            {
+              "flag": "pumps_halted"
+            },
+            {
+              "flag": "harmonics_aligned"
+            }
+          ],
+          "actions": [
+            {
+              "removeItem": "living_serum"
+            },
+            {
+              "setFlag": "saved_planet"
+            },
+            {
+              "playSfx": "fanfare"
+            },
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Je verse le Sérum d'Algues Vivantes d'Oracla Nyx droit dans le cœur... ACCROCHEZ VOS TRICORNES !"
+              }
+            },
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "LA BOUE NOIRE SE DISSOUT ! Une onde émeraude traverse tous les océans d'Aurélia ! ON A SAUVÉ LA PLANÈTE !"
+              }
+            },
+            {
+              "triggerEnding": true
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use",
+            "give"
+          ],
+          "items": [
+            "living_serum"
+          ],
+          "when": [
+            {
+              "notFlag": "pumps_halted"
+            }
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Pas encore ! La Vanne de Boue Noire à gauche inonde toujours le cœur — il faut d'abord la couper avec la Chevalière de Vane !"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use",
+            "give"
+          ],
+          "items": [
+            "living_serum"
+          ],
+          "when": [
+            {
+              "notFlag": "harmonics_aligned"
+            }
+          ],
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "Presque ! La Console Harmonique au centre est encore déréglée — je dois d'abord y insérer la Charte Solaire de Mira !"
+              }
+            }
+          ]
+        },
+        {
+          "verbs": [
+            "use"
+          ],
+          "when": [
+            {
+              "hasItem": "living_serum"
+            },
+            {
+              "flag": "pumps_halted"
+            },
+            {
+              "flag": "harmonics_aligned"
+            }
+          ],
+          "actions": [
+            {
+              "triggerHotspot": {
+                "hotspot": "tide_heart",
+                "verb": "use",
+                "item": "living_serum"
+              }
+            }
+          ]
+        },
+        {
+          "actions": [
+            {
+              "say": {
+                "speaker": "jules",
+                "text": "L'antique Cœur-des-Marées planétaire, prisonnier sous les pinces du Léviathan. Couper la vanne, aligner la console et verser le Sérum Vivant pour sauver Aurélia !"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "backgroundColor": [
+    16,
+    20,
+    46
+  ]
+}

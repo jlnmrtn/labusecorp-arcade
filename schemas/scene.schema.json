@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://velvet-engine.local/schemas/scene.schema.json",
+  "title": "Scene Definition (scenes/<id>.json)",
+  "description": "Viewport is 426x174 pixels. A 16x16 tilemap covering the viewport is 27 columns x 11 rows.",
+  "type": "object",
+  "required": ["id", "title"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+    "title": { "type": "string" },
+    "music": { "$ref": "common.schema.json#/$defs/music" },
+    "background": { "type": "string", "description": "Optional 426x174 .vimg background file" },
+    "backgroundColor": { "$ref": "common.schema.json#/$defs/rgb" },
+    "walkBounds": {
+      "type": "object",
+      "properties": {
+        "minX": { "type": "integer" },
+        "maxX": { "type": "integer" },
+        "minY": { "type": "integer" },
+        "maxY": { "type": "integer" }
+      }
+    },
+    "scaleTop": { "type": "number", "default": 0.90 },
+    "scaleBottom": { "type": "number", "default": 1.05 },
+    "walkPoly": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/point" } },
+    "navWaypoints": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/point" } },
+    "waterRects": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/rect" } },
+    "lights": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["x", "y"],
+        "properties": {
+          "x": { "type": "number" },
+          "y": { "type": "number" },
+          "radius": { "type": "number" },
+          "color": { "$ref": "common.schema.json#/$defs/rgb" },
+          "flickerAmp": { "type": "number" },
+          "phase": { "type": "number" }
+        }
+      }
+    },
+    "particles": {
+      "type": "object",
+      "properties": {
+        "count": { "type": "integer" },
+        "rise": { "type": "boolean" },
+        "colors": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/rgb" } },
+        "emitter": {
+          "type": "object",
+          "properties": {
+            "xMin": { "type": "number" },
+            "xMax": { "type": "number" },
+            "y": { "type": "number" },
+            "chance": { "type": "number" }
+          }
+        }
+      }
+    },
+    "tileLayers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "tileset"],
+        "properties": {
+          "name": { "type": "string" },
+          "tileset": { "type": "string" },
+          "width": { "type": "integer" },
+          "height": { "type": "integer" },
+          "offsetX": { "type": "integer", "default": 0 },
+          "offsetY": { "type": "integer", "default": 0 },
+          "foreground": { "type": "boolean", "default": false },
+          "collision": { "type": "boolean", "default": false },
+          "rows": {
+            "type": "array",
+            "description": "2D array of 1-based tile GIDs (0 = empty)",
+            "items": { "type": "array", "items": { "type": "integer", "minimum": 0 } }
+          },
+          "data": { "type": "array", "items": { "type": "integer", "minimum": 0 } }
+        }
+      }
+    },
+    "obstacles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rect"],
+        "properties": {
+          "rect": { "$ref": "common.schema.json#/$defs/rect" },
+          "when": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/condition" } }
+        }
+      }
+    },
+    "actors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["actor", "x", "y"],
+        "properties": {
+          "actor": { "type": "string" },
+          "x": { "type": "number" },
+          "y": { "type": "number" },
+          "flipH": { "type": "boolean" },
+          "shadow": { "type": "boolean", "default": true },
+          "scaleOverride": { "type": "number" },
+          "when": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/condition" } },
+          "isDuelOpponent": { "type": "boolean" },
+          "duelBaseX": { "type": "number" },
+          "duelY": { "type": "number" }
+        }
+      }
+    },
+    "props": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": { "type": "string", "enum": ["item_icon", "sprite", "sparkle_ring", "rect_patch"] },
+          "item": { "type": "string" },
+          "image": { "type": "string" },
+          "rect": { "$ref": "common.schema.json#/$defs/rect" },
+          "center": { "$ref": "common.schema.json#/$defs/point" },
+          "radiusX": { "type": "number" },
+          "radiusY": { "type": "number" },
+          "count": { "type": "integer" },
+          "speed": { "type": "number" },
+          "color": { "$ref": "common.schema.json#/$defs/rgb" },
+          "when": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/condition" } }
+        }
+      }
+    },
+    "hotspots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "box", "walkTo"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "box": { "$ref": "common.schema.json#/$defs/rect" },
+          "walkTo": { "$ref": "common.schema.json#/$defs/point" },
+          "defaultVerb": { "$ref": "common.schema.json#/$defs/verb" },
+          "isExit": { "type": "boolean" },
+          "isNpc": { "type": "boolean" },
+          "faceDir": { "type": "integer", "enum": [-1, 0, 1] },
+          "visibleWhen": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/condition" } },
+          "exit": {
+            "type": "object",
+            "required": ["targetScene", "spawn"],
+            "properties": {
+              "targetScene": { "type": "string" },
+              "spawn": { "$ref": "common.schema.json#/$defs/point" },
+              "facingLeft": { "type": "boolean" },
+              "lookText": { "type": "string" }
+            }
+          },
+          "interactions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["actions"],
+              "properties": {
+                "verbs": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/verb" } },
+                "items": { "type": "array", "items": { "type": "string" }, "description": "Item IDs, 'none', 'any_item', or '*'" },
+                "when": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/condition" } },
+                "actions": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/action" } }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
