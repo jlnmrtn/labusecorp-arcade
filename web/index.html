@@ -2,7 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="LabuseCorp" />
+  <meta name="theme-color" content="#090812" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <title>LabuseCorp — Point &amp; Click Adventures</title>
   <meta name="description" content="Play classic SCUMM-style point-and-click adventures directly in your browser via WebAssembly." />
   <link rel="stylesheet" href="style.css" />
@@ -90,9 +96,10 @@
         <canvas id="canvas" width="1280" height="720" tabindex="0" aria-label="Game screen"></canvas>
       </div>
       <div id="fs-hover-zone" class="fs-hover-zone hidden" aria-hidden="true"></div>
-      <button id="btn-exit-fs" class="btn btn--subtle fs-exit-btn hidden" title="Exit Fullscreen (Esc)">
-        ✕ Exit Fullscreen
-      </button>
+      <div id="floating-hud" class="floating-hud">
+        <button id="btn-hud-menu" class="btn btn--subtle floating-hud__btn" title="Show / Hide Menu">☰</button>
+        <button id="btn-exit-fs" class="btn btn--subtle floating-hud__btn hidden" title="Exit Fullscreen (Esc)">✕</button>
+      </div>
 
       <!-- Loading Progress Overlay -->
       <div id="loading-overlay" class="loading-overlay hidden">
@@ -118,17 +125,22 @@
 
     <!-- Touch / Mobile Quick Controls Bar -->
     <div id="touch-bar" class="touch-bar hidden">
-      <button class="tbtn tbtn--accent" data-action="secondary" title="Smart Action / Right-Click / Cancel">
-        Right-Click / Cancel
-      </button>
-      <button class="tbtn" data-action="skip" title="Skip speech or advance">
-        Skip / Next
-      </button>
-      <button class="tbtn" data-verb="5">Look</button>
-      <button class="tbtn" data-verb="6">Talk</button>
-      <button class="tbtn" data-verb="4">Pick Up</button>
-      <button class="tbtn" data-verb="7">Use</button>
-      <button class="tbtn" data-action="pause">Pause</button>
+      <div class="touch-bar__buttons">
+        <button class="tbtn tbtn--accent" data-action="secondary" title="Smart Action / Right-Click / Cancel">
+          Smart / Cancel
+        </button>
+        <button class="tbtn" data-action="skip" title="Skip speech or advance">
+          Skip / Next
+        </button>
+        <button class="tbtn" data-verb="5">Look</button>
+        <button class="tbtn" data-verb="6">Talk</button>
+        <button class="tbtn" data-verb="4">Pick Up</button>
+        <button class="tbtn" data-verb="7">Use</button>
+        <button class="tbtn" data-action="pause">Pause</button>
+      </div>
+      <div class="touch-bar__tip">
+        ↻ Rotate for widescreen · Two-finger tap = Right-Click
+      </div>
     </div>
   </div>
 
@@ -147,8 +159,9 @@
           <h3>Mouse &amp; Touch</h3>
           <dl>
             <dt>Left Click / Tap</dt><dd>Walk, interact with active verb, choose dialogue</dd>
-            <dt>Right Click</dt><dd>Smart default action or cancel selected verb/item</dd>
+            <dt>Right Click / 2-Finger Tap</dt><dd>Smart default action or cancel selected verb/item</dd>
             <dt>Touch Drag</dt><dd>Hover hotspots to read object names</dd>
+            <dt>iPhone Fullscreen</dt><dd>Rotate landscape, or Share → Add to Home Screen</dd>
           </dl>
         </section>
         <section>

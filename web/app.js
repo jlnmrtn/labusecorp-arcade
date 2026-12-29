@@ -57,6 +57,7 @@
     btnTouchToggle: document.getElementById('btn-touch-toggle'),
     btnControls: document.getElementById('btn-controls'),
     btnFullscreen: document.getElementById('btn-fullscreen'),
+    btnHudMenu: document.getElementById('btn-hud-menu'),
     btnExitFs: document.getElementById('btn-exit-fs'),
     fsHoverZone: document.getElementById('fs-hover-zone'),
     playerBar: document.querySelector('.player-bar'),
@@ -455,12 +456,21 @@
     }
   }
 
+  function isCompactLandscape() {
+    return window.matchMedia && window.matchMedia('(max-height: 500px) and (orientation: landscape)').matches;
+  }
+
+  function isIosSafari() {
+    const ua = navigator.userAgent || '';
+    return /iP(hone|ad|od)/.test(ua) && !window.navigator.standalone;
+  }
+
   function getFullscreenElement() {
     return document.fullscreenElement || document.webkitFullscreenElement || null;
   }
 
-  function showFsHudTemporarily(ms = 2600) {
-    if (!state.isFullscreen) return;
+  function showFsHudTemporarily(ms = 3200) {
+    if (!state.isFullscreen && !isCompactLandscape()) return;
     el.playerView.classList.add('is-fs-hud-visible');
     clearTimeout(state.fsHudTimer);
     state.fsHudTimer = setTimeout(() => {
@@ -468,6 +478,18 @@
         el.playerView.classList.remove('is-fs-hud-visible');
       }
     }, ms);
+  }
+
+  function toggleFloatingHud() {
+    const open = el.playerView.classList.toggle('is-fs-hud-visible');
+    clearTimeout(state.fsHudTimer);
+    if (open) {
+      state.fsHudTimer = setTimeout(() => {
+        if (!el.playerBar.matches(':hover')) {
+          el.playerView.classList.remove('is-fs-hud-visible');
+        }
+      }, 5000);
+    }
   }
 
   function syncFullscreenUi() {
@@ -495,7 +517,7 @@
         if (res && typeof res.then === 'function') await res;
         state.pseudoFullscreen = false;
         syncFullscreenUi();
-        showToast('Fullscreen — hover top edge or press Esc to exit', 2400);
+        showToast('Fullscreen — tap ☰ or hover top edge for menu', 2400);
         return;
       } catch {
         // Fallback to pseudo-fullscreen below
@@ -503,7 +525,11 @@
     }
     state.pseudoFullscreen = true;
     syncFullscreenUi();
-    showToast('Fullscreen — hover top edge to show menu', 2400);
+    if (isIosSafari()) {
+      showToast('iPhone tip: Share → Add to Home Screen for true fullscreen', 3800);
+    } else {
+      showToast('Fullscreen — tap ☰ for menu', 2400);
+    }
   }
 
   async function exitFullscreenMode() {
@@ -540,7 +566,35 @@
     el.canvas.addEventListener('pointerdown', () => {
       resumeWebAudio();
       el.canvas.focus();
+      if (el.playerView.classList.contains('is-fs-hud-visible')) {
+        el.playerView.classList.remove('is-fs-hud-visible');
+      }
     });
+
+    // Two-finger tap on canvas -> SCUMM Secondary Action (Right-Click / Smart Action / Cancel)
+    let twoFingerStart = 0;
+    el.canvas.addEventListener(
+      'touchstart',
+      (e) => {
+        if (e.touches.length === 2) {
+          twoFingerStart = Date.now();
+        }
+      },
+      { passive: true }
+    );
+    el.canvas.addEventListener(
+      'touchend',
+      (e) => {
+        resumeWebAudio();
+        if (twoFingerStart && e.touches.length === 0 && Date.now() - twoFingerStart < 350) {
+          twoFingerStart = 0;
+          if (state.module) state.module._web_secondary_action();
+        }
+      },
+      { passive: true }
+    );
+
+    window.addEventListener('click', () => resumeWebAudio(), { passive: true });
     window.addEventListener('keydown', () => resumeWebAudio(), { passive: true });
 
     el.btnBack.addEventListener('click', () => returnToLibrary());
@@ -594,6 +648,11 @@
 
     el.btnFullscreen.addEventListener('click', () => {
       toggleFullscreenMode();
+    });
+
+    el.btnHudMenu.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleFloatingHud();
     });
 
     el.btnExitFs.addEventListener('click', () => {
@@ -703,10 +762,19 @@
       }
     });
 
-    // Auto-enable touch bar on coarse pointer devices
-    if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
-      setTouchBar(true);
+    // Auto-manage touch bar on mobile: visible in portrait, hidden in compact landscape (accessible via ☰ → 📱)
+    function syncMobileTouchBar() {
+      const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      if (!coarse) return;
+      setTouchBar(!isCompactLandscape());
     }
+    syncMobileTouchBar();
+    window.addEventListener('orientationchange', () => setTimeout(syncMobileTouchBar, 150));
+    window.addEventListener('resize', () => {
+      if (isCompactLandscape()) {
+        el.playerView.classList.remove('is-fs-hud-visible');
+      }
+    });
   }
 
   async function init() {
