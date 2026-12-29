@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="icon-192.png" />
   <title>LabuseCorp — Point &amp; Click Adventures</title>
   <meta name="description" content="Play classic SCUMM-style point-and-click adventures directly in your browser via WebAssembly." />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body>
   <div class="bg-ambient" aria-hidden="true"></div>
@@ -96,6 +96,9 @@
         <canvas id="canvas" width="1280" height="720" tabindex="0" aria-label="Game screen"></canvas>
       </div>
       <div id="fs-hover-zone" class="fs-hover-zone hidden" aria-hidden="true"></div>
+      <div id="ios-scroll-pill" class="ios-scroll-pill hidden" aria-hidden="true">
+        ↑ Swipe up here to hide browser bars
+      </div>
       <div id="floating-hud" class="floating-hud">
         <button id="btn-hud-menu" class="btn btn--subtle floating-hud__btn" title="Show / Hide Menu">☰</button>
         <button id="btn-fill-toggle" class="btn btn--subtle floating-hud__btn" title="Toggle 16:9 Fit / Full Stretch">⤢</button>
@@ -216,7 +219,7 @@
     </div>
   </div>
 
-  <script src="engine.js?v=5"></script>
-  <script src="app.js?v=5"></script>
+  <script src="engine.js?v=6"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

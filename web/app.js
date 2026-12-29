@@ -66,6 +66,7 @@
     btnFillToggle: document.getElementById('btn-fill-toggle'),
     btnExitFs: document.getElementById('btn-exit-fs'),
     fsHoverZone: document.getElementById('fs-hover-zone'),
+    iosScrollPill: document.getElementById('ios-scroll-pill'),
     playerBar: document.querySelector('.player-bar'),
     modalControls: document.getElementById('modal-controls'),
     modalSave: document.getElementById('modal-save'),
@@ -325,6 +326,7 @@
 
       document.title = `${game.title} — LabuseCorp`;
       el.loadingOverlay.classList.add('hidden');
+      syncIosScrollMode(true);
       resumeWebAudio();
       fitCanvasToStage();
       el.canvas.focus();
@@ -349,6 +351,7 @@
     }
     state.activeGame = null;
     state.mode = -1;
+    syncIosScrollMode(false);
     setUrlGameParam(null);
     document.title = 'LabuseCorp — Point & Click Adventures';
     el.playerView.classList.add('hidden');
@@ -489,7 +492,33 @@
 
   function isIosBrowser() {
     const ua = navigator.userAgent || '';
-    return /iP(hone|ad|od)/.test(ua) && !window.navigator.standalone;
+    const isIos = /iP(hone|ad|od)/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isStandalone = window.navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || (window.matchMedia && window.matchMedia('(display-mode: fullscreen)').matches);
+    return isIos && !isStandalone;
+  }
+
+  function updateIosScrollPill() {
+    if (!el.iosScrollPill) return;
+    if (!state.activeGame || !isIosBrowser()) {
+      el.iosScrollPill.classList.add('hidden');
+      return;
+    }
+    const landscape = window.innerWidth > window.innerHeight;
+    // On iPhone Safari/Chrome landscape, if innerHeight is significantly smaller than screen short side,
+    // browser bars are expanded; show the swipe-up pill to collapse them!
+    const shortScreen = Math.min(window.screen.width || 0, window.screen.height || 0);
+    const barsExpanded = landscape && shortScreen > 0 && window.innerHeight < shortScreen - 42 && window.scrollY < 30;
+    el.iosScrollPill.classList.toggle('hidden', !barsExpanded);
+  }
+
+  function syncIosScrollMode(active) {
+    const enable = !!active && isIosBrowser();
+    document.documentElement.classList.toggle('ios-browser-playing', enable);
+    document.body.classList.toggle('ios-browser-playing', enable);
+    if (!enable) {
+      window.scrollTo(0, 0);
+    }
+    updateIosScrollPill();
   }
 
   function getFullscreenElement() {
@@ -848,13 +877,27 @@
       fitCanvasToStage();
     }
     syncMobileTouchBar();
-    window.addEventListener('orientationchange', () => setTimeout(syncMobileTouchBar, 160));
+    window.addEventListener('orientationchange', () => setTimeout(() => {
+      syncMobileTouchBar();
+      updateIosScrollPill();
+    }, 160));
     window.addEventListener('resize', () => {
       if (isCompactLandscape()) {
         el.playerView.classList.remove('is-fs-hud-visible');
       }
       fitCanvasToStage();
+      updateIosScrollPill();
     });
+    window.addEventListener('scroll', () => {
+      fitCanvasToStage();
+      updateIosScrollPill();
+    }, { passive: true });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', () => {
+        fitCanvasToStage();
+        updateIosScrollPill();
+      });
+    }
     if (typeof ResizeObserver !== 'undefined' && el.canvasFrame) {
       new ResizeObserver(() => fitCanvasToStage()).observe(el.canvasFrame);
     }
