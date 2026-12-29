@@ -1,5 +1,7 @@
 # LabuseCorp Adventure Arcade
 
+**English** · [Français](README.fr.md)
+
 > Classic 90s SCUMM-style point-and-click adventures built with a modular **C++17 + SDL2** engine — playable directly in your browser via **WebAssembly**, natively on **macOS**, and on **Nintendo Switch 1 (`.nro`)**.
 
 ### Play Online (GitHub Pages)
