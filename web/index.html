@@ -79,8 +79,8 @@
         <button id="btn-controls" class="btn btn--subtle" title="Controls & Shortcuts">
           <span class="icon">?</span>
         </button>
-        <button id="btn-fullscreen" class="btn btn--subtle" title="Fullscreen">
-          <span class="icon">⛶</span>
+        <button id="btn-fullscreen" class="btn btn--toggle" title="Fullscreen (Alt+Enter)">
+          <span class="icon">⛶</span><span class="label hide-sm">Fullscreen</span>
         </button>
       </div>
     </header>
@@ -89,6 +89,10 @@
       <div class="canvas-frame">
         <canvas id="canvas" width="1280" height="720" tabindex="0" aria-label="Game screen"></canvas>
       </div>
+      <div id="fs-hover-zone" class="fs-hover-zone hidden" aria-hidden="true"></div>
+      <button id="btn-exit-fs" class="btn btn--subtle fs-exit-btn hidden" title="Exit Fullscreen (Esc)">
+        ✕ Exit Fullscreen
+      </button>
 
       <!-- Loading Progress Overlay -->
       <div id="loading-overlay" class="loading-overlay hidden">
@@ -155,6 +159,7 @@
             <dt>L / T / P / U / O / G</dt><dd>Look, Talk, Pick up, Use, Open, Give</dd>
             <dt>F5 / F9</dt><dd>Quick Save / Load Save</dd>
             <dt>H / M / F2 / Esc</dt><dd>Hint / Mute / CRT Scanlines / Pause</dd>
+            <dt>Alt + Enter</dt><dd>Toggle Fullscreen</dd>
           </dl>
         </section>
         <section>

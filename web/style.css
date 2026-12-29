@@ -457,6 +457,7 @@ html, body {
   position: relative;
   width: 100%;
   height: 100%;
+  container-type: size;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -464,11 +465,8 @@ html, body {
 
 #canvas {
   display: block;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 100%;
-  aspect-ratio: 16 / 9;
+  width: min(100cqw, calc(100cqh * 16 / 9));
+  height: min(100cqh, calc(100cqw * 9 / 16));
   background: #080410;
   border-radius: 6px;
   box-shadow: 0 20px 64px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08);
@@ -482,14 +480,82 @@ html, body {
   cursor: none;
 }
 
-/* Fullscreen polish */
-#player-view:fullscreen .stage-container {
-  padding: 0;
+/* Fullscreen & edge-to-edge scaling */
+#player-view:fullscreen,
+#player-view:-webkit-full-screen,
+#player-view.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 9999;
+  background: #000;
 }
 
-#player-view:fullscreen #canvas {
+#player-view:fullscreen .player-bar,
+#player-view:-webkit-full-screen .player-bar,
+#player-view.is-fullscreen .player-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+#player-view.is-fullscreen.is-fs-hud-visible .player-bar,
+#player-view:fullscreen.is-fs-hud-visible .player-bar,
+#player-view:-webkit-full-screen.is-fs-hud-visible .player-bar {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#player-view:fullscreen .stage-container,
+#player-view:-webkit-full-screen .stage-container,
+#player-view.is-fullscreen .stage-container {
+  padding: 0;
+  background: #000;
+}
+
+#player-view:fullscreen #canvas,
+#player-view:-webkit-full-screen #canvas,
+#player-view.is-fullscreen #canvas {
   border-radius: 0;
   box-shadow: none;
+}
+
+.fs-hover-zone {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 16px;
+  z-index: 28;
+}
+
+.fs-exit-btn {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 29;
+  background: rgba(14, 12, 28, 0.78);
+  border-color: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  opacity: 0.75;
+  transition: opacity 0.2s ease;
+}
+
+.fs-exit-btn:hover {
+  opacity: 1;
+}
+
+#player-view.is-fs-hud-visible .fs-exit-btn {
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* =========================================================
