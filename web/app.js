@@ -25,6 +25,9 @@
     touchBarOpen: false,
     isFullscreen: false,
     pseudoFullscreen: false,
+    nativeFullscreenActive: false,
+    fsEnteredAt: 0,
+    stretchFill: false,
     fsHudTimer: null,
     toastTimer: null,
   };
@@ -36,6 +39,8 @@
     launcherError: document.getElementById('launcher-error'),
     gameGrid: document.getElementById('game-grid'),
     canvas: document.getElementById('canvas'),
+    canvasFrame: document.querySelector('.canvas-frame'),
+    stageContainer: document.getElementById('stage-container'),
     activeTitle: document.getElementById('active-game-title'),
     modePill: document.getElementById('active-mode-pill'),
     loadingOverlay: document.getElementById('loading-overlay'),
@@ -58,6 +63,7 @@
     btnControls: document.getElementById('btn-controls'),
     btnFullscreen: document.getElementById('btn-fullscreen'),
     btnHudMenu: document.getElementById('btn-hud-menu'),
+    btnFillToggle: document.getElementById('btn-fill-toggle'),
     btnExitFs: document.getElementById('btn-exit-fs'),
     fsHoverZone: document.getElementById('fs-hover-zone'),
     playerBar: document.querySelector('.player-bar'),
@@ -320,6 +326,7 @@
       document.title = `${game.title} — LabuseCorp`;
       el.loadingOverlay.classList.add('hidden');
       resumeWebAudio();
+      fitCanvasToStage();
       el.canvas.focus();
       syncToolbarState();
     } catch (err) {
@@ -456,11 +463,31 @@
     }
   }
 
+  function fitCanvasToStage() {
+    if (!el.canvasFrame || !el.canvas) return;
+    const rect = el.canvasFrame.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    if (state.stretchFill && (state.isFullscreen || isCompactLandscape())) {
+      el.canvas.style.width = `${Math.floor(rect.width)}px`;
+      el.canvas.style.height = `${Math.floor(rect.height)}px`;
+      return;
+    }
+    const aspect = 16 / 9;
+    let w = rect.width;
+    let h = w / aspect;
+    if (h > rect.height) {
+      h = rect.height;
+      w = h * aspect;
+    }
+    el.canvas.style.width = `${Math.floor(w)}px`;
+    el.canvas.style.height = `${Math.floor(h)}px`;
+  }
+
   function isCompactLandscape() {
     return window.matchMedia && window.matchMedia('(max-height: 500px) and (orientation: landscape)').matches;
   }
 
-  function isIosSafari() {
+  function isIosBrowser() {
     const ua = navigator.userAgent || '';
     return /iP(hone|ad|od)/.test(ua) && !window.navigator.standalone;
   }
@@ -503,37 +530,78 @@
       el.playerView.classList.remove('is-fs-hud-visible');
       clearTimeout(state.fsHudTimer);
     }
+    requestAnimationFrame(fitCanvasToStage);
+    setTimeout(fitCanvasToStage, 120);
     if (state.activeGame) {
       el.canvas.focus();
     }
   }
 
-  async function enterFullscreenMode() {
+  function onNativeFullscreenChange() {
+    const fsEl = getFullscreenElement();
+    if (fsEl) {
+      state.nativeFullscreenActive = true;
+      state.pseudoFullscreen = false;
+      syncFullscreenUi();
+      return;
+    }
+    if (Date.now() - state.fsEnteredAt < 500) {
+      // Browser immediately rejected/cancelled native fullscreen -> fall back cleanly to pseudo-fullscreen
+      state.nativeFullscreenActive = false;
+      state.pseudoFullscreen = true;
+    } else {
+      // User exited native fullscreen (e.g. Esc)
+      state.nativeFullscreenActive = false;
+      state.pseudoFullscreen = false;
+    }
+    syncFullscreenUi();
+  }
+
+  function enterFullscreenMode() {
     const target = el.playerView;
-    const req = target.requestFullscreen || target.webkitRequestFullscreen;
+    const useTarget = !!(target.requestFullscreen || target.webkitRequestFullscreen);
+    const reqTarget = useTarget ? target : document.documentElement;
+    const req = reqTarget.requestFullscreen || reqTarget.webkitRequestFullscreen;
+
+    state.fsEnteredAt = Date.now();
+    state.nativeFullscreenActive = false;
+    state.pseudoFullscreen = true;
+    el.playerView.classList.remove('is-fs-hud-visible');
+    clearTimeout(state.fsHudTimer);
+    setTouchBar(false);
+    syncFullscreenUi();
+
     if (req) {
       try {
-        const res = req.call(target);
-        if (res && typeof res.then === 'function') await res;
-        state.pseudoFullscreen = false;
-        syncFullscreenUi();
-        showToast('Fullscreen — tap ☰ or hover top edge for menu', 2400);
-        return;
+        const res = req.call(reqTarget);
+        if (res && typeof res.then === 'function') {
+          res
+            .then(() => {
+              if (getFullscreenElement()) {
+                state.nativeFullscreenActive = true;
+                state.pseudoFullscreen = false;
+                syncFullscreenUi();
+              }
+            })
+            .catch(() => {
+              syncFullscreenUi();
+            });
+        }
       } catch {
-        // Fallback to pseudo-fullscreen below
+        syncFullscreenUi();
       }
     }
-    state.pseudoFullscreen = true;
-    syncFullscreenUi();
-    if (isIosSafari()) {
-      showToast('iPhone tip: Share → Add to Home Screen for true fullscreen', 3800);
+
+    if (isIosBrowser()) {
+      showToast('iPhone tip: Share → Add to Home Screen for fullscreen without browser bars', 3600);
     } else {
-      showToast('Fullscreen — tap ☰ for menu', 2400);
+      showToast('Fullscreen — tap ☰ or hover top edge for menu (Esc to exit)', 2400);
     }
   }
 
   async function exitFullscreenMode() {
     state.pseudoFullscreen = false;
+    state.nativeFullscreenActive = false;
     const exit = document.exitFullscreen || document.webkitExitFullscreen;
     if (getFullscreenElement() && exit) {
       try {
@@ -558,6 +626,7 @@
     state.touchBarOpen = open;
     el.touchBar.classList.toggle('hidden', !open);
     el.btnTouchToggle.classList.toggle('is-active', open);
+    requestAnimationFrame(fitCanvasToStage);
   }
 
   function bindEvents() {
@@ -655,6 +724,14 @@
       toggleFloatingHud();
     });
 
+    el.btnFillToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      state.stretchFill = !state.stretchFill;
+      el.btnFillToggle.classList.toggle('is-active', state.stretchFill);
+      fitCanvasToStage();
+      showToast(state.stretchFill ? 'Fill screen (stretched)' : '16:9 original aspect', 1600);
+    });
+
     el.btnExitFs.addEventListener('click', () => {
       exitFullscreenMode();
     });
@@ -676,8 +753,8 @@
       }
     });
 
-    document.addEventListener('fullscreenchange', syncFullscreenUi);
-    document.addEventListener('webkitfullscreenchange', syncFullscreenUi);
+    document.addEventListener('fullscreenchange', onNativeFullscreenChange);
+    document.addEventListener('webkitfullscreenchange', onNativeFullscreenChange);
 
     window.addEventListener('keydown', (e) => {
       if (state.activeGame && e.altKey && e.key === 'Enter') {
@@ -765,16 +842,22 @@
     // Auto-manage touch bar on mobile: visible in portrait, hidden in compact landscape (accessible via ☰ → 📱)
     function syncMobileTouchBar() {
       const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-      if (!coarse) return;
-      setTouchBar(!isCompactLandscape());
+      if (coarse) {
+        setTouchBar(!isCompactLandscape() && !state.isFullscreen);
+      }
+      fitCanvasToStage();
     }
     syncMobileTouchBar();
-    window.addEventListener('orientationchange', () => setTimeout(syncMobileTouchBar, 150));
+    window.addEventListener('orientationchange', () => setTimeout(syncMobileTouchBar, 160));
     window.addEventListener('resize', () => {
       if (isCompactLandscape()) {
         el.playerView.classList.remove('is-fs-hud-visible');
       }
+      fitCanvasToStage();
     });
+    if (typeof ResizeObserver !== 'undefined' && el.canvasFrame) {
+      new ResizeObserver(() => fitCanvasToStage()).observe(el.canvasFrame);
+    }
   }
 
   async function init() {
